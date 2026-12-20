@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jasmine screens: showcase component demo</title>
+<style>
+/* Demo page only. The site already declares these two families in css/site.css. */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/noto-naskh-arabic-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+html{background:#fff;color:#0a0a0a;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;font-size:1rem;line-height:1.5}
+main{max-width:76rem;margin:0 auto;padding:clamp(2.5rem,6vw,5rem) clamp(1.25rem,4vw,3rem) 6rem}
+h1{margin:0;font-size:clamp(2rem,4.4vw,3.25rem);line-height:1.05;font-weight:700;letter-spacing:-.03em;text-wrap:balance;max-width:18em}
+h2{margin:5rem 0 .5rem;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.demo-lead{margin:1rem 0 3rem;max-width:38em;font-size:1.125rem;color:#5c5c5c;text-wrap:pretty}
+.demo-sub{margin:0 0 2rem;max-width:38em;color:#5c5c5c;text-wrap:pretty}
+</style>
+<link rel="stylesheet" href="ui3-screens.css">
+<link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+<main>
+  <h1>One question at a time, from the first tap to the answer.</h1>
+  <p class="demo-lead">These are the screens of Jasmine, drawn live in the page. They run by themselves. Hold the mouse over them, or move keyboard focus in, and they wait.</p>
+
+  <div class="ui3-showcase" data-ui3-showcase data-ui3-lang="fa">
+    <img src="screens/start-1280.webp" srcset="screens/start-640.webp 640w, screens/start-1280.webp 1280w" sizes="(min-width: 60rem) 60vw, 100vw" width="1280" height="800" alt="The Jasmine start screen: the Corpus mark, the name Jasmine and one button that says Start now.">
+  </div>
+
+  <h2>Three ways a visit can end</h2>
+  <p class="demo-sub">Every result is one of three answers. Each has its own colour, icon and sentence, so the message does not depend on colour.</p>
+  <ul class="ui3-shots">
+    <li><figure class="ui3-shot">
+      <img src="screens/result-home-en-1280.webp" srcset="screens/result-home-en-640.webp 640w, screens/result-home-en-1280.webp 1280w" sizes="(min-width: 48rem) 30vw, 100vw" width="1280" height="800" loading="lazy" alt="Green result screen: You can look after this at home. Possible cause and what to do are listed below.">
+      <figcaption><strong>Look after it at home</strong>Green, with plain steps she can follow herself.</figcaption>
+    </figure></li>
+    <li><figure class="ui3-shot">
+      <img src="screens/result-clinic-en-1280.webp" srcset="screens/result-clinic-en-640.webp 640w, screens/result-clinic-en-1280.webp 1280w" sizes="(min-width: 48rem) 30vw, 100vw" width="1280" height="800" loading="lazy" alt="Amber result screen: Please see a health worker in the next few days.">
+      <figcaption><strong>See a health worker</strong>Amber, when a health worker should look within days.</figcaption>
+    </figure></li>
+    <li><figure class="ui3-shot">
+      <img src="screens/result-go-en-1280.webp" srcset="screens/result-go-en-640.webp 640w, screens/result-go-en-1280.webp 1280w" sizes="(min-width: 48rem) 30vw, 100vw" width="1280" height="800" loading="lazy" alt="Red result screen: Go to a health worker or hospital now.">
+      <figcaption><strong>Go now</strong>Red, when she should not wait.</figcaption>
+    </figure></li>
+  </ul>
+</main>
+<script src="ui3-screens.js"></script>
+<script src="showcase.js"></script>
+</body>
+</html>

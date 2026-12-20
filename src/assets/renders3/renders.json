@@ -1,0 +1,853 @@
+{
+  "base_path": "/assets/renders3/",
+  "about": "Design renders of Jasmine, the Corpus Medtech kiosk, as one enclosure: a white box that holds the computer, speaker, battery pack and power supply, with only the touchscreen, the microphone and the camera coming out of the top. Made in Blender Cycles from the CAD parts (screen, webcam, microphone, Jetson, speakerphone) plus a new enclosure. They are renders of a design, not photos of a built unit. The screen shows the new black-and-white kiosk UI; the Dari wording is the UI draft and still needs native-speaker review.",
+  "usage": "Every opaque file sits on pure white (#ffffff) and fades to white before the frame edge, so it can be placed on a white page with no box. Use the -alpha files on any other background. Set width and height from this file on every img and video. Nothing in these files is pink, cream or wood.",
+  "video": [
+    {
+      "name": "hero-loop",
+      "sources": [
+        {
+          "width": 1600,
+          "height": 1000,
+          "codec": "vp9",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "hero-loop.webm",
+          "type": "video/webm; codecs=\"vp9\"",
+          "bytes": 2017479
+        },
+        {
+          "width": 1600,
+          "height": 1000,
+          "codec": "h264",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "hero-loop.mp4",
+          "type": "video/mp4; codecs=\"avc1.640029\"",
+          "bytes": 2042810
+        }
+      ],
+      "width": 1600,
+      "height": 1000,
+      "duration_s": 12.5,
+      "loop": "seamless (last frame flows into the first)",
+      "audio": "none",
+      "alt": "Jasmine turns slowly on a white background. Its white shell lifts to show the speaker, computer, battery pack and power supply inside, then closes again, while the touchscreen runs through a health check.",
+      "placement": "Home hero. Seamless 12.5 s loop: the device turns slowly, the shell lifts and the parts inside float out and return, while the screen runs one health check from Start now to the result (Dari UI).",
+      "poster": [
+        {
+          "file": "hero-poster.webp",
+          "width": 1600,
+          "height": 1000,
+          "bytes": 37372
+        },
+        {
+          "file": "hero-poster.jpg",
+          "width": 1600,
+          "height": 1000,
+          "bytes": 85580
+        }
+      ]
+    },
+    {
+      "name": "hero-loop-en",
+      "sources": [
+        {
+          "width": 1600,
+          "height": 1000,
+          "codec": "vp9",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "hero-loop-en.webm",
+          "type": "video/webm; codecs=\"vp9\"",
+          "bytes": 2101941
+        },
+        {
+          "width": 1600,
+          "height": 1000,
+          "codec": "h264",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "hero-loop-en.mp4",
+          "type": "video/mp4; codecs=\"avc1.640029\"",
+          "bytes": 2095252
+        }
+      ],
+      "width": 1600,
+      "height": 1000,
+      "duration_s": 12.5,
+      "loop": "seamless (last frame flows into the first)",
+      "audio": "none",
+      "alt": "Jasmine turns slowly and opens to show its parts while the touchscreen runs through a health check in English.",
+      "placement": "Same film with the English UI on the screen.",
+      "poster": [
+        {
+          "file": "hero-poster.webp",
+          "width": 1600,
+          "height": 1000,
+          "bytes": 37372
+        },
+        {
+          "file": "hero-poster.jpg",
+          "width": 1600,
+          "height": 1000,
+          "bytes": 85580
+        }
+      ]
+    },
+    {
+      "name": "hero-loop-960",
+      "sources": [
+        {
+          "width": 960,
+          "height": 600,
+          "codec": "vp9",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "hero-loop-960.webm",
+          "type": "video/webm; codecs=\"vp9\"",
+          "bytes": 767966
+        },
+        {
+          "width": 960,
+          "height": 600,
+          "codec": "h264",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "hero-loop-960.mp4",
+          "type": "video/mp4; codecs=\"avc1.640029\"",
+          "bytes": 755434
+        }
+      ],
+      "width": 960,
+      "height": 600,
+      "duration_s": 12.5,
+      "loop": "seamless (last frame flows into the first)",
+      "audio": "none",
+      "alt": "Jasmine turns slowly and opens to show its parts while the touchscreen runs through a health check.",
+      "placement": "Smaller 960x600 encode of hero-loop for phones and slow connections (Dari UI).",
+      "poster": [
+        {
+          "file": "hero-poster.webp",
+          "width": 1600,
+          "height": 1000,
+          "bytes": 37372
+        },
+        {
+          "file": "hero-poster.jpg",
+          "width": 1600,
+          "height": 1000,
+          "bytes": 85580
+        }
+      ]
+    },
+    {
+      "name": "hero-loop-en-960",
+      "sources": [
+        {
+          "width": 960,
+          "height": 600,
+          "codec": "vp9",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "hero-loop-en-960.webm",
+          "type": "video/webm; codecs=\"vp9\"",
+          "bytes": 798174
+        },
+        {
+          "width": 960,
+          "height": 600,
+          "codec": "h264",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "hero-loop-en-960.mp4",
+          "type": "video/mp4; codecs=\"avc1.640029\"",
+          "bytes": 769176
+        }
+      ],
+      "width": 960,
+      "height": 600,
+      "duration_s": 12.5,
+      "loop": "seamless (last frame flows into the first)",
+      "audio": "none",
+      "alt": "Jasmine turns slowly and opens to show its parts while the touchscreen runs through a health check in English.",
+      "placement": "Smaller 960x600 encode of hero-loop-en.",
+      "poster": [
+        {
+          "file": "hero-poster.webp",
+          "width": 1600,
+          "height": 1000,
+          "bytes": 37372
+        },
+        {
+          "file": "hero-poster.jpg",
+          "width": 1600,
+          "height": 1000,
+          "bytes": 85580
+        }
+      ]
+    },
+    {
+      "name": "screen-loop",
+      "sources": [
+        {
+          "width": 1200,
+          "height": 900,
+          "codec": "vp9",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "screen-loop.webm",
+          "type": "video/webm; codecs=\"vp9\"",
+          "bytes": 330755
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "codec": "h264",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "screen-loop.mp4",
+          "type": "video/mp4; codecs=\"avc1.640029\"",
+          "bytes": 322790
+        }
+      ],
+      "width": 1200,
+      "height": 900,
+      "duration_s": 12.5,
+      "loop": "seamless (last frame flows into the first)",
+      "audio": "none",
+      "alt": "Close view of Jasmine's touchscreen stepping through a health check: start, language, a spoken answer, a yes or no question, a 1 to 10 scale, a red warning and the result.",
+      "placement": "Screen section: fixed close view of the touchscreen that plays the whole health check on a 12.5 s loop (Dari UI). Replaces the old click-through 1 2 3 4 screens.",
+      "poster": [
+        {
+          "file": "screen-loop-poster.webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 28660
+        },
+        {
+          "file": "screen-loop-poster.jpg",
+          "width": 1200,
+          "height": 900,
+          "bytes": 65905
+        }
+      ]
+    },
+    {
+      "name": "screen-loop-en",
+      "sources": [
+        {
+          "width": 1200,
+          "height": 900,
+          "codec": "vp9",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "screen-loop-en.webm",
+          "type": "video/webm; codecs=\"vp9\"",
+          "bytes": 366637
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "codec": "h264",
+          "fps": 24.0,
+          "duration_s": 12.5,
+          "file": "screen-loop-en.mp4",
+          "type": "video/mp4; codecs=\"avc1.640029\"",
+          "bytes": 346784
+        }
+      ],
+      "width": 1200,
+      "height": 900,
+      "duration_s": 12.5,
+      "loop": "seamless (last frame flows into the first)",
+      "audio": "none",
+      "alt": "Close view of Jasmine's touchscreen stepping through a health check in English.",
+      "placement": "Same close view with the English UI.",
+      "poster": [
+        {
+          "file": "screen-loop-poster.webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 28660
+        },
+        {
+          "file": "screen-loop-poster.jpg",
+          "width": 1200,
+          "height": 900,
+          "bytes": 65905
+        }
+      ]
+    }
+  ],
+  "renders": [
+    {
+      "file": "hero.webp",
+      "width": 2400,
+      "height": 1500,
+      "bytes": 58754,
+      "alt": "Jasmine, a white box the size of a small speaker, seen from the front right. A touchscreen on a short arm shows the start screen with a Start now button. A microphone and a camera stand on flexible necks, and a round speaker grille sits in the front face.",
+      "placement": "Home hero still (fallback for the hero video, same camera as its first frame). Also product page lead image.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "hero-1200.webp",
+          "width": 1200,
+          "height": 750,
+          "bytes": 22242
+        }
+      ],
+      "fallback": {
+        "file": "hero.jpg",
+        "width": 2400,
+        "height": 1500,
+        "bytes": 145593
+      },
+      "alpha_variant": {
+        "file": "hero-alpha.webp",
+        "width": 2400,
+        "height": 1500,
+        "bytes": 116780,
+        "srcset": [
+          {
+            "file": "hero-alpha-1200.webp",
+            "width": 1200,
+            "height": 750,
+            "bytes": 46292
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "eager",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "hero-left.webp",
+      "width": 2400,
+      "height": 1500,
+      "bytes": 55662,
+      "alt": "Jasmine seen from the front left: a white box with a touchscreen, a microphone and a camera on flexible necks, and a round speaker grille.",
+      "placement": "Mirror-side view of the hero. Use where the device sits on the left of the text.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "hero-left-1200.webp",
+          "width": 1200,
+          "height": 750,
+          "bytes": 21202
+        }
+      ],
+      "fallback": {
+        "file": "hero-left.jpg",
+        "width": 2400,
+        "height": 1500,
+        "bytes": 137963
+      },
+      "alpha_variant": {
+        "file": "hero-left-alpha.webp",
+        "width": 2400,
+        "height": 1500,
+        "bytes": 105272,
+        "srcset": [
+          {
+            "file": "hero-left-alpha-1200.webp",
+            "width": 1200,
+            "height": 750,
+            "bytes": 40542
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "front.webp",
+      "width": 1800,
+      "height": 1800,
+      "bytes": 37248,
+      "alt": "Jasmine from straight ahead: the touchscreen above a white box, the speaker grille centred, the microphone on the left and the camera on the right.",
+      "placement": "Product / how-it-works page, spec section, or a centred section break.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "front-900.webp",
+          "width": 900,
+          "height": 900,
+          "bytes": 13616
+        }
+      ],
+      "alpha_variant": {
+        "file": "front-alpha.webp",
+        "width": 1800,
+        "height": 1800,
+        "bytes": 70768,
+        "srcset": [
+          {
+            "file": "front-alpha-900.webp",
+            "width": 900,
+            "height": 900,
+            "bytes": 28400
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "screen.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 39652,
+      "alt": "Close view of Jasmine's touchscreen showing the start screen: the Corpus mark, the name Jasmine, and a Start now button.",
+      "placement": "Screen feature block. Variants screen-question(-en) and screen-result(-en) show later steps of the health check on the same shot.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "screen-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 15884
+        }
+      ],
+      "alpha_variant": {
+        "file": "screen-alpha.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 67524,
+        "srcset": [
+          {
+            "file": "screen-alpha-800.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 26568
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "screen-question.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 44484,
+      "alt": "Jasmine's touchscreen asking a yes or no question in Dari, with a green Yes box, a red No box and a grey Not sure box.",
+      "placement": "Screen feature block, step two (Dari).",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "screen-question-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 17530
+        }
+      ],
+      "loading": "lazy",
+      "screen_ui": "frame_0140.png"
+    },
+    {
+      "file": "screen-question-en.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 46918,
+      "alt": "Jasmine's touchscreen asking 'Is this the worst headache you have ever had?' with a green Yes box, a red No box and a grey Not sure box.",
+      "placement": "Screen feature block, step two (English).",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "screen-question-en-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 18646
+        }
+      ],
+      "loading": "lazy",
+      "screen_ui": "frame_0140.png"
+    },
+    {
+      "file": "screen-result.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 57678,
+      "alt": "Jasmine's touchscreen showing a result in Dari: a red box that tells the patient to go to a health worker or hospital now, with what to do below it.",
+      "placement": "Screen feature block, result step (Dari).",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "screen-result-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 22260
+        }
+      ],
+      "loading": "lazy",
+      "screen_ui": "frame_0270.png"
+    },
+    {
+      "file": "screen-result-en.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 61438,
+      "alt": "Jasmine's touchscreen showing a result: a red box reading 'Go to a health worker or hospital now', with a possible cause and what to do below it.",
+      "placement": "Screen feature block, result step (English).",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "screen-result-en-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 23252
+        }
+      ],
+      "loading": "lazy",
+      "screen_ui": "frame_0270.png"
+    },
+    {
+      "file": "speaker-grille.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 41732,
+      "alt": "Close view of the round speaker grille on the front of the box: black perforated metal with the speaker and its green light ring visible behind it.",
+      "placement": "Speaker / voice feature block.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "speaker-grille-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 15816
+        }
+      ],
+      "alpha_variant": {
+        "file": "speaker-grille-alpha.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 96662,
+        "srcset": [
+          {
+            "file": "speaker-grille-alpha-800.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 37824
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "camera-mic.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 38856,
+      "alt": "The top of Jasmine: the touchscreen in the middle, the microphone on a flexible neck to the left and the camera on a matching neck to the right.",
+      "placement": "Voice and camera feature block.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "camera-mic-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 14884
+        }
+      ],
+      "alpha_variant": {
+        "file": "camera-mic-alpha.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 58644,
+        "srcset": [
+          {
+            "file": "camera-mic-alpha-800.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 23294
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "camera.webp",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 23656,
+      "alt": "Close view of the camera on its flexible black neck, beside the touchscreen.",
+      "placement": "Camera feature block.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "camera-600.webp",
+          "width": 600,
+          "height": 600,
+          "bytes": 8594
+        }
+      ],
+      "alpha_variant": {
+        "file": "camera-alpha.webp",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 45434,
+        "srcset": [
+          {
+            "file": "camera-alpha-600.webp",
+            "width": 600,
+            "height": 600,
+            "bytes": 16032
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "microphone.webp",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 27396,
+      "alt": "Close view of the microphone on its flexible black neck, in front of the touchscreen.",
+      "placement": "Voice feature block.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "microphone-600.webp",
+          "width": 600,
+          "height": 600,
+          "bytes": 9758
+        }
+      ],
+      "alpha_variant": {
+        "file": "microphone-alpha.webp",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 59192,
+        "srcset": [
+          {
+            "file": "microphone-alpha-600.webp",
+            "width": 600,
+            "height": 600,
+            "bytes": 18832
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "rear.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 23382,
+      "alt": "Jasmine from behind: a plain white back with one power inlet and a row of cooling slots on the side.",
+      "placement": "Power / one-cable feature block, spec section.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "rear-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 9078
+        }
+      ],
+      "alpha_variant": {
+        "file": "rear-alpha.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 56418,
+        "srcset": [
+          {
+            "file": "rear-alpha-800.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 22644
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "side.webp",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 16792,
+      "alt": "Jasmine from the side: the box with its cooling slots, the screen tilted back on its arm, the microphone and camera necks behind each other.",
+      "placement": "Spec section or dimensions figure.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "side-600.webp",
+          "width": 600,
+          "height": 600,
+          "bytes": 6488
+        }
+      ],
+      "alpha_variant": {
+        "file": "side-alpha.webp",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 44500,
+        "srcset": [
+          {
+            "file": "side-alpha-600.webp",
+            "width": 600,
+            "height": 600,
+            "bytes": 17912
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "top.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 17760,
+      "alt": "Jasmine from directly above: the screen, the microphone and the camera all rise from the top of one rounded white box.",
+      "placement": "Spec section or small supporting image.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "top-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 6350
+        }
+      ],
+      "alpha_variant": {
+        "file": "top-alpha.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 33558,
+        "srcset": [
+          {
+            "file": "top-alpha-800.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 14090
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "exploded.webp",
+      "width": 1600,
+      "height": 2000,
+      "bytes": 61952,
+      "alt": "Jasmine with its white shell lifted off. Below it, in the air: the speaker, the small computer, the battery pack and the power supply, above the black base tray.",
+      "placement": "What is inside the box section (portrait). Same state as the open moment of the hero video.",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "exploded-800.webp",
+          "width": 800,
+          "height": 1000,
+          "bytes": 23320
+        }
+      ],
+      "alpha_variant": {
+        "file": "exploded-alpha.webp",
+        "width": 1600,
+        "height": 2000,
+        "bytes": 128428,
+        "srcset": [
+          {
+            "file": "exploded-alpha-800.webp",
+            "width": 800,
+            "height": 1000,
+            "bytes": 50640
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    },
+    {
+      "file": "exploded-wide.webp",
+      "width": 2400,
+      "height": 1500,
+      "bytes": 66688,
+      "alt": "Jasmine opened up, landscape view: the shell with screen, microphone and camera raised above the speaker, computer, battery pack and power supply.",
+      "placement": "What is inside the box section (landscape).",
+      "background": "white (#ffffff), soft contact shadow, fades to pure white before the frame edge",
+      "srcset": [
+        {
+          "file": "exploded-wide-1200.webp",
+          "width": 1200,
+          "height": 750,
+          "bytes": 25118
+        }
+      ],
+      "alpha_variant": {
+        "file": "exploded-wide-alpha.webp",
+        "width": 2400,
+        "height": 1500,
+        "bytes": 130744,
+        "srcset": [
+          {
+            "file": "exploded-wide-alpha-1200.webp",
+            "width": 1200,
+            "height": 750,
+            "bytes": 50734
+          }
+        ],
+        "background": "transparent; the floor shadow is in the alpha channel"
+      },
+      "loading": "lazy",
+      "screen_ui": "start-screen.png"
+    }
+  ],
+  "video_usage": "<video autoplay muted loop playsinline preload=\"metadata\" poster=\"/assets/renders3/hero-poster.webp\" width=\"1600\" height=\"1000\" aria-label=\"(alt text)\"> with the webm source first, then the mp4. The poster is the film's first frame, so the swap from poster to video does not jump. Under prefers-reduced-motion: reduce, show the poster (or hero.webp) and do not autoplay. The background is white and fades to pure white at the frame edge. If a device decodes video white a shade off #ffffff, add a soft CSS mask to the video edge (mask-image: radial-gradient(closest-side, #000 82%, transparent)) so no box can show.",
+  "other": [
+    {
+      "file": "hero-poster.webp",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 37372,
+      "alt": "Jasmine, a white box the size of a small speaker, seen from the front right. A touchscreen on a short arm shows the start screen with a Start now button. A microphone and a camera stand on flexible necks, and a round speaker grille sits in the front face.",
+      "placement": "poster attribute of the hero video (its first frame, 1600x1000)"
+    },
+    {
+      "file": "hero-poster.jpg",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 85580,
+      "alt": "Jasmine, a white box the size of a small speaker, seen from the front right. A touchscreen on a short arm shows the start screen with a Start now button. A microphone and a camera stand on flexible necks, and a round speaker grille sits in the front face.",
+      "placement": "jpg fallback of the poster"
+    },
+    {
+      "file": "screen-loop-poster.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 28660,
+      "alt": "Close view of Jasmine's touchscreen showing the start screen: the Corpus mark, the name Jasmine, and a Start now button.",
+      "placement": "poster attribute of the screen-loop video (its first frame)"
+    },
+    {
+      "file": "og-image.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 65801,
+      "alt": "The Corpus Medtech mark and name beside a render of Jasmine, a white box with a touchscreen, microphone and camera.",
+      "placement": "og:image / twitter:image, 1200x630"
+    }
+  ],
+  "model": {
+    "note": "The 3D source (Blender file and GLB) is kept outside the site at /tmp/brief2/cad-v3/jasmine_v3.blend and jasmine_v3.glb. The GLB does not carry the shader-cut grille holes."
+  }
+}
