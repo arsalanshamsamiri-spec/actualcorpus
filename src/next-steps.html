@@ -3,352 +3,415 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roadmap and funding: Corpus Medtech</title>
-<meta name="description" content="One kiosk costs $930 in parts and then only electricity. See what is built, what the pilot needs, and how funding moves Corpus into clinics.">
-<meta name="theme-color" content="#fdfcfa">
-<meta name="color-scheme" content="light dark">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Roadmap and funding: Corpus Medtech">
-<meta property="og:description" content="One kiosk costs $930 in parts and then only electricity. See what is built, what the pilot needs, and how funding moves Corpus into clinics.">
-<meta property="og:image" content="https://actualcorpus.vercel.app/assets/renders/og-image.jpg">
-<meta property="og:url" content="https://actualcorpus.vercel.app/next-steps.html">
-<meta name="twitter:card" content="summary_large_image">
+<title>Roadmap: from prototype to clinic</title>
+<meta name="description" content="What is built, what comes next, and what it costs. One Jasmine is about $930 in parts, then only electricity.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://actualcorpus.vercel.app/next-steps.html">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Corpus Medtech">
+<meta property="og:url" content="https://actualcorpus.vercel.app/next-steps.html">
+<meta property="og:title" content="Roadmap: from prototype to clinic">
+<meta property="og:description" content="What is built, what comes next, and what it costs. One Jasmine is about $930 in parts, then only electricity.">
+<meta property="og:image" content="https://actualcorpus.vercel.app/assets/renders3/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Corpus Medtech mark and name beside a render of Jasmine, a white box with a touchscreen, microphone and camera.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roadmap: from prototype to clinic">
+<meta name="twitter:description" content="What is built, what comes next, and what it costs. One Jasmine is about $930 in parts, then only electricity.">
+<meta name="twitter:image" content="https://actualcorpus.vercel.app/assets/renders3/og-image.jpg">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/pages-opus.css">
+<style>
+.ns-steps{display:grid;gap:var(--s-7)}
+@media (min-width:60rem){.ns-steps{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.ns-steps__intro{position:sticky;top:7rem}}
+.ns-steps .timeline__stop h3{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3)}
+.ns-steps .timeline__stop p{max-width:36rem}
+.status{display:inline-flex;align-items:center;min-height:1.5rem;padding:.1rem .65rem;border-radius:999px;border:1px solid var(--line-strong);font-size:var(--fs-caption);font-weight:650;letter-spacing:0;line-height:1.2;color:var(--muted)}
+.status--done{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.status--next{border-color:var(--ink);color:var(--ink)}
+.ns-cols{display:grid;gap:var(--s-6)}
+@media (min-width:48rem){.ns-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,1rem + 2vw,3rem)}}
+.ns-cols > div{border-block-start:2px solid var(--ink);padding-block-start:var(--s-5)}
+.ns-cols h3{font-size:var(--fs-h3);max-width:16ch}
+.ns-cols p{margin-block-start:var(--s-3);color:var(--ink-2);font-size:var(--fs-small);max-width:30rem}
+.ns-cost{display:grid;gap:clamp(2rem,1.4rem + 2.4vw,3.5rem)}
+@media (min-width:64rem){.ns-cost{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ns-cost .bar{grid-template-columns:8.75rem minmax(0,1fr) 3.1rem}
+.ns-cost__left{display:grid;gap:var(--s-6);align-content:start}
+@media (max-width:40rem){.ns-cost .bar{grid-template-columns:minmax(0,1fr) auto;row-gap:.3rem}.ns-cost .bar__label{grid-column:1;grid-row:1}.ns-cost .bar__value{grid-column:2;grid-row:1}.ns-cost .bar__track{grid-column:1/-1;grid-row:2;height:.75rem}}
+.ns-cost .table{width:100%}
+.ns-cost .table .is-sub th,.ns-cost .table .is-sub td{font-weight:700;border-block-end-color:var(--ink)}
+.ns-cost .table tbody + tbody tr:first-child th,.ns-cost .table tbody + tbody tr:first-child td{padding-block-start:1.25rem}
+.ns-ask .card{justify-content:flex-start}
+.ns-ask .card .btn{margin-block-start:auto;align-self:flex-start}
+.ns-ask .card p{color:var(--ink-2)}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="logo-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="300"><rect width="300" height="300" fill="#fff"/><path d="M150 104.5H300V195.5H150Z"/><path d="M49 78L107 78L107 121L150 121L150 179L107 179L107 222L49 222L49 179L6 179L6 121L49 121Z"/></mask>
+  </defs>
+  <symbol id="logo-mark" viewBox="0 0 300 300"><path class="logo-c" fill-rule="evenodd" mask="url(#logo-cut)" d="M285 150C285 248.73 242.88 293.5 150 293.5C57.12 293.5 15 248.73 15 150C15 51.27 57.12 6.5 150 6.5C242.88 6.5 285 51.27 285 150ZM222.5 150C222.5 212.61 199.88 241 150 241C100.12 241 77.5 212.61 77.5 150C77.5 87.39 100.12 59 150 59C199.88 59 222.5 87.39 222.5 150Z"/><path class="logo-cross" d="M58 87L98 87L98 130L141 130L141 170L98 170L98 213L58 213L58 170L15 170L15 130L58 130Z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-mark" viewBox="0 0 14 14"><path d="M6 0h2v2H6zM4 2h6v2H4zM2 4h10v2H2zM0 6h6v2H0zM8 6h6v2H8zM2 8h10v2H2zM4 10h6v2H4zM6 12h2v2H6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></symbol>
 </svg>
-<header class="site-header" data-theme="light">
-  <div class="wrap site-header__bar">
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
     <a class="brand" href="/" aria-label="Corpus Medtech home">
-      <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
-      <span class="brand__name">Corpus<span class="brand__rest"> Medtech</span></span>
+      <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="brand__name">Corpus <span>Medtech</span></span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <ul class="nav__list">
-        <li><a class="nav__link" href="/about.html">About</a></li>
-        <li><a class="nav__link" href="/how-it-works.html">How it works</a></li>
-        <li><a class="nav__link" href="/results.html">What we built</a></li>
-        <li><a class="nav__link" href="/language.html">Her language</a></li>
-        <li><a class="nav__link" href="/next-steps.html" aria-current="page">Roadmap</a></li>
-        <li><a class="nav__link" href="/notes.html">Notes</a></li>
-        <li><a class="nav__link" href="/faq.html">FAQ</a></li>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/about.html">About</a></li>
+        <li><a class="site-nav__link" href="/how-it-works.html">How it works</a></li>
+        <li><a class="site-nav__link" href="/results.html">Results</a></li>
+        <li><a class="site-nav__link" href="/language.html">Language</a></li>
+        <li><a class="site-nav__link" href="/next-steps.html" aria-current="page">Roadmap</a></li>
+        <li><a class="site-nav__link" href="/notes.html">Notes</a></li>
+        <li><a class="site-nav__link" href="/faq.html">FAQ</a></li>
       </ul>
     </nav>
-    <a class="btn btn--solid btn--sm" href="/donate.html">Donate</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
-      <span class="menu-toggle__bars" aria-hidden="true"></span>
-      <span class="menu-toggle__label">Menu</span>
-    </button>
-  </div>
-  <div class="site-menu" id="site-menu" data-theme="light" hidden>
-    <nav aria-label="All pages">
-      <ul class="site-menu__list">
-        <li><a class="site-menu__link" href="/">Home</a></li>
-        <li><a class="site-menu__link" href="/about.html">About</a></li>
-        <li><a class="site-menu__link" href="/how-it-works.html">How it works</a></li>
-        <li><a class="site-menu__link" href="/results.html">What we built</a></li>
-        <li><a class="site-menu__link" href="/language.html">Her language</a></li>
-        <li><a class="site-menu__link" href="/next-steps.html" aria-current="page">Roadmap</a></li>
-        <li><a class="site-menu__link" href="/notes.html">Notes</a></li>
-        <li><a class="site-menu__link" href="/faq.html">FAQ</a></li>
-      </ul>
-    </nav>
-    <div class="site-menu__foot">
-      <a class="btn btn--solid btn--block" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="site-header__actions">
+      <a class="btn btn--dark btn--sm" href="/donate.html">Donate</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span data-nav-label>Menu</span>
+      </button>
     </div>
   </div>
 </header>
+<div class="site-menu" id="site-menu" hidden>
+  <nav aria-label="Main, mobile">
+    <ul class="site-menu__list">
+      <li><a class="site-menu__link" href="/about.html">About<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/how-it-works.html">How it works<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/results.html">Results<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/language.html">Language<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/next-steps.html" aria-current="page">Roadmap<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/notes.html">Notes<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/faq.html">FAQ<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </nav>
+  <p class="site-menu__cta"><a class="btn btn--primary btn--lg" href="/donate.html">Support Jasmine</a></p>
+</div>
+
 <main id="main">
-
-  <section class="band page-hero" data-theme="light" aria-labelledby="page-title">
-    <div class="wrap">
-      <h1 class="display" id="page-title" style="max-width:15em">One room first, then the clinics that serve women every day</h1>
-      <p class="lead" style="max-width:38em">The software is built and tested on simulated patients. The next step is one kiosk, in one women’s room, under the eye of nurses and a clinician. What that pilot shows decides how fast Corpus grows.</p>
-      <div class="cluster">
-        <a class="btn btn--solid" href="/donate.html">Fund the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--line" href="#cost">See what one kiosk costs</a>
-      </div>
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <h1 id="page-title" data-words>From prototype to the women's room</h1>
+    <p class="lead">The software works and is tested on simulated patients. Next, doctors and native speakers check it, and the first Jasmine gets built. Each step below has to finish before the one after it starts.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/donate.html">Support Jasmine</a>
+      <a class="btn btn--ghost" href="#cost">See what one costs<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-  </section>
-
-  <section class="band band--flush-top" data-theme="light" aria-label="Kabul">
-    <figure class="photo-band">
-      <div class="photo-band__frame" data-reveal>
-        <img src="/assets/photos/kabul-skyline-2009.webp" width="2400" height="1607" fetchpriority="high" decoding="async" alt="Kabul in 2009: Soviet-era apartment blocks of the Microrayon district in front of a hillside packed with houses.">
-      </div>
-      <div class="wrap"><figcaption class="figcaption">Kabul, where the first supervised pilot is planned. <span class="credit">Photo: Olgamielnikiewicz, <a href="/credits.html">CC BY-SA 4.0</a></span></figcaption></div>
+    <figure class="render page-hero__media">
+      <img src="/assets/renders3/hero-left-1200.webp" srcset="/assets/renders3/hero-left-1200.webp 1200w, /assets/renders3/hero-left.webp 2400w" sizes="(min-width: 80rem) 76rem, 100vw" width="2400" height="1500" fetchpriority="high" decoding="async" alt="Render of Jasmine from the front left: one white box with a speaker grille, a touchscreen, microphone and camera.">
     </figure>
-  </section>
+  </div>
+</section>
 
-  <section class="band" data-theme="light" id="timeline" aria-labelledby="road-title">
-    <div class="wrap stack stack-lg">
-      <div class="section-head">
-        <h2 class="h2" id="road-title">Five stops from the workshop to district health posts</h2>
+<section class="section section--rule" aria-labelledby="steps-title">
+  <div class="wrap ns-steps">
+    <div class="ns-steps__intro stack" data-reveal>
+      <h2 id="steps-title">Four steps, in order</h2>
+      <p class="lead">There are no dates on this page on purpose. Each step depends on the one before it, and on the people who join to do it.</p>
+      <p class="small muted">Black is finished. The red dot is the step we are raising money for now.</p>
+    </div>
+    <ol class="timeline" data-reveal style="--i:1">
+      <li class="timeline__stop is-done"><span class="timeline__dot" aria-hidden="true"></span>
+        <h3>The prototype <span class="status status--done">Done</span></h3>
+        <p>Speech recognition retrained for Pashto and Dari, a 50-condition engine with 51 danger rules, an on-device AI, 2,208 questions in three languages, the HEARD research paper and a full kiosk design in CAD. All of it is built to run on one small computer, and all of it has been tested on simulated patients.</p>
+      </li>
+      <li class="timeline__stop is-next"><span class="timeline__dot" aria-hidden="true"></span>
+        <h3>Medical and language review <span class="status status--next">Next</span></h3>
+        <p>A doctor or midwife reviews every condition, danger rule and line of advice. Native speakers check the Dari and Pashto. Test cases written by doctors replace the ones the founder wrote.</p>
+      </li>
+      <li class="timeline__stop"><span class="timeline__dot" aria-hidden="true"></span>
+        <h3>The first Jasmine <span class="status status--next">Next</span></h3>
+        <p>Build the first box from the parts list, about $930. Then test it with recorded speech from Afghan women, once an ethics review approves the study.</p>
+      </li>
+      <li class="timeline__stop"><span class="timeline__dot" aria-hidden="true"></span>
+        <h3>Clinics that serve women <span class="status">Later</span></h3>
+        <p>Clinics run by NGOs and charities where female health workers are scarce. We will approach them with the review results and the first unit's test results, and not before.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<figure class="photo-wide photo-wide--inset" data-reveal>
+  <div class="photo"><img src="/assets/photos3/brazil-river-health-boat.webp" width="1920" height="1440" loading="lazy" decoding="async" style="object-position:50% 55%" alt="A floating basic health unit that serves riverside communities on the Tocantins River in Itupiranga, Brazil."></div>
+  <figcaption class="wrap"><strong>Itupiranga, Brazil.</strong> A floating health unit serves riverside communities on the Tocantins River. <span class="credit">Photo: <a href="/credits.html#photos">Hallel, CC BY-SA 4.0</a></span></figcaption>
+</figure>
+
+<section class="section" aria-labelledby="model-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 id="model-title">Clinics buy it. Women use it free.</h2>
+      <p class="lead">The woman at the screen never pays. The money comes from the clinic, or from whoever funds the clinic.</p>
+    </div>
+    <div class="ns-cols">
+      <div data-reveal>
+        <h3>Clinics and NGOs buy Jasmine</h3>
+        <p>The parts cost about $930. It needs no internet plan and sends no cloud bill, so after the box is paid for, the running cost is electricity.</p>
       </div>
-      <div class="road">
-        <ol class="timeline">
-          <li class="timeline__stop" data-state="done"><span class="pill">Done</span><h3>The workshop</h3><p class="timeline__what">Speech recognition retrained, a 50-condition engine with 51 danger rules, an on-device AI, 2,208 questions in three languages, the HEARD research paper and a full kiosk design. Built and tested on one computer.</p></li>
-          <li class="timeline__stop" data-state="next"><span class="pill">Next</span><h3>Review</h3><p class="timeline__what">A doctor or midwife reviews every condition, danger rule and line of advice. Native speakers check the Dari and Pashto. Recorded-speech tests go through ethics review first.</p></li>
-          <li class="timeline__stop" data-state="next"><span class="pill">Next</span><h3>The pilot</h3><p class="timeline__what">One kiosk in a women’s private room at a health facility in Kabul, run under the supervision of nurses and other medical staff. Planned for February 2027.</p></li>
-          <li class="timeline__stop"><span class="pill">Planned</span><h3>NGO clinics</h3><p class="timeline__what">Clinics run by NGOs and charities that serve women and buy equipment with donor money. We will approach them with what the pilot shows: how many women used it, where it sent them, and what staff thought.</p></li>
-          <li class="timeline__stop"><span class="pill">Later</span><h3>District health posts</h3><p class="timeline__what">Small posts with no female doctor at all, where a first answer matters most.</p></li>
-        </ol>
-        <div class="road__media stack">
-          <figure class="figure figure--render ">
-          <div class="figure__frame ">
-            <img class="render render--white" src="/assets/renders/top.webp" srcset="/assets/renders/top-700.webp 700w, /assets/renders/top.webp 1400w" sizes="(min-width: 56rem) 40vw, 100vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Top-down render of the 520 by 320 mm plywood base with the microphone, accessory tray, stand, speakerphone and Jetson case laid out, and the battery backup at the left.">
-          </div>
-          <figcaption>Render of the finished workshop design from above, ready to build.</figcaption>
-        </figure>
-          <figure class="figure ">
-          <div class="figure__frame ratio-4x3" data-reveal>
-            <img src="/assets/photos/herat-old-city-friday-mosque.webp" width="1920" height="1440" loading="lazy" decoding="async" alt="Herat&#x27;s old city of mud-brick roofs, with the blue-tiled minarets of the Friday Mosque rising behind.">
-          </div>
-          <figcaption>Herat, one of the Afghan cities Corpus is designed for. <span class="credit">Photo: Employee of the U.S. State Department, <a href="/credits.html">Public domain</a></span></figcaption>
-        </figure>
-        </div>
+      <div data-reveal style="--i:1">
+        <h3>Donors fund it like clinic equipment</h3>
+        <p>Grants and NGO health budgets can cover the box, the same way they cover other clinic equipment. The women who use it pay nothing.</p>
+      </div>
+      <div data-reveal style="--i:2">
+        <h3>A support plan could come later</h3>
+        <p>Once clinics rely on it, a yearly plan could pay for updates, new conditions and repairs.</p>
       </div>
     </div>
-  </section>
+    <p class="note mt-7"><strong>These are targets.</strong> Nothing is for sale yet, and no clinic has bought or used Jasmine.</p>
+  </div>
+</section>
 
-  <section class="band band--flush-top" data-theme="light" id="model" aria-labelledby="model-title">
-    <div class="wrap stack stack-lg">
-      <div class="section-head chart-block">
-        <h2 class="h2" id="model-title">Clinics buy the kiosk. Women use it free.</h2>
-      </div>
-      <div class="ruled ruled--3">
-        <div class="ruled__item"><h3 class="h3">Clinics and NGOs buy the kiosk</h3><p class="muted">The parts cost about $930, and it needs no internet plan or cloud bill.</p></div>
-        <div class="ruled__item"><h3 class="h3">Donors pay, the way they pay for other clinic equipment</h3><p class="muted">Grants and NGO health budgets cover the kiosk, so the women who use it pay nothing.</p></div>
-        <div class="ruled__item"><h3 class="h3">A support plan could come later</h3><p class="muted">A yearly plan could pay for updates, new conditions and repairs once clinics depend on it.</p></div>
-      </div>
-      <p class="fine">These are targets. Results from the pilot will set the pace.</p>
+<section class="section section--rule" aria-labelledby="rooms-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 id="rooms-title">Built for rooms like these</h2>
+      <p class="lead">Health posts, village clinics and mobile units: places with a waiting room, a power socket and no internet you can count on. Jasmine has not been used in any of the places pictured here.</p>
     </div>
-  </section>
-
-  <div class="weave" data-weave data-theme="light" aria-hidden="true">
-    <div class="weave__pick"></div>
-    <div class="weave__row" style="--i:0;--n:1"></div>
-    <div class="weave__row" style="--i:1;--n:3"></div>
-    <div class="weave__row" style="--i:2;--n:5"></div>
-    <div class="weave__row" style="--i:3;--n:7"></div>
-    <div class="weave__row" style="--i:4;--n:9"></div>
-    <div class="weave__row" style="--i:5;--n:11"></div>
-    <div class="weave__row weave__row--full" style="--i:6"></div>
+    <div class="mosaic mosaic--4">
+      <figure class="figure" data-reveal>
+        <div class="photo"><img src="/assets/photos3/tibet-midwife-clinic.webp" width="1400" height="1050" loading="lazy" decoding="async" style="object-position:32% 40%" alt="A midwife at a village clinic in Damxung County, Tibet, beside shelves of medicines."></div>
+        <figcaption><strong>Damxung County, Tibet.</strong> A midwife at her village clinic. <span class="credit">Photo: <a href="/credits.html#photos">DFAT, CC BY 2.0</a></span></figcaption>
+      </figure>
+      <figure class="figure" data-reveal style="--i:1">
+        <div class="photo"><img src="/assets/photos3/vanuatu-midwife-norsup-hospital.webp" width="960" height="640" loading="lazy" decoding="async" style="object-position:58% 40%" alt="A midwife at Norsup Hospital on Malekula Island, Vanuatu."></div>
+        <figcaption><strong>Malekula Island, Vanuatu.</strong> A midwife at Norsup Hospital. <span class="credit">Photo: <a href="/credits.html#photos">DFAT, CC BY 4.0</a></span></figcaption>
+      </figure>
+      <figure class="figure" data-reveal style="--i:2">
+        <div class="photo"><img src="/assets/photos3/central-african-republic-clinic-medicines.webp" width="1400" height="1050" loading="lazy" decoding="async" style="object-position:38% 45%" alt="A Red Cross medic sorts medicines at a table in a reopened clinic in Kaga Bandoro, Central African Republic."></div>
+        <figcaption><strong>Kaga Bandoro, Central African Republic.</strong> A medic sorts medicines in a reopened clinic. <span class="credit">Photo: <a href="/credits.html#photos">DFID, CC BY 2.0</a></span></figcaption>
+      </figure>
+      <figure class="figure" data-reveal style="--i:3">
+        <div class="photo"><img src="/assets/photos3/ethiopia-health-extension-workers.webp" width="1400" height="932" loading="lazy" decoding="async" style="object-position:42% 40%" alt="Two women register for health services with workers at a government health post in Ethiopia."></div>
+        <figcaption><strong>Ethiopia.</strong> Two women register at a government health post. <span class="credit">Photo: <a href="/credits.html#photos">USAID Ethiopia, CC BY 2.0</a></span></figcaption>
+      </figure>
+    </div>
   </div>
 
-  <section class="band" data-theme="dark" id="cost" aria-labelledby="cost-title">
-    <div class="wrap stack stack-lg">
-      <div class="section-head">
-        <h2 class="h2" id="cost-title">$930 in parts. After that, only electricity.</h2>
-        <p class="lead">The Jetson computer is a third of the cost. Everything else is a screen, a way to hear and speak, backup power and a few clinical tools.</p>
-      </div>
-      <div class="grid" style="align-items:start">
-        <div class="col-1-7">
-          <figure class="chart ">
-          <h3 class="chart__t">What one kiosk costs</h3>
-          <p class="chart__k">One kiosk costs about $930 in parts, and nothing to run but electricity. The computer is a third of that.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="What one kiosk costs. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 638" role="img" aria-labelledby="kiosk-cost-dk-t kiosk-cost-dk-d" class="cc"><title id="kiosk-cost-dk-t">What one kiosk costs</title><desc id="kiosk-cost-dk-d">Bar chart of parts cost per kiosk, $930 in all. Kiosk hardware $740: Jetson Orin Nano computer $300, touchscreen $90, speakerphone $80, backup power $80, webcam $60, screen stand $30, SSD $25, case $25, ring light $20, DisplayPort to HDMI adapter $15, USB stick $10, plug adapter $5. Setup and clinical tools $110: blood pressure cuff $40, keyboard, mouse and memory card for setup $30, private headset $25, thermometer $15. Spare parts and shipping $80.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
-.cc .m{fill:var(--chart-muted,#ABA69E)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#FC622A)}
-.cc .x{fill:var(--chart-context,#6F6B66)}
-.cc .tr{fill:var(--chart-track,#4A2618)}
-.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
-</style><g transform="translate(0,4)"><text x="0.0" y="22.0" font-size="16" class="b">Kiosk hardware</text><text x="634.0" y="22.0" font-size="16" text-anchor="end" class="b tn">$740</text><line x1="0.0" y1="30.0" x2="640.0" y2="30.0" class="g"/><text x="228.0" y="51.0" font-size="14" text-anchor="end">Jetson Orin Nano computer</text><path d="M240.0,38.0h346.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-346.0z" class="a"/><text x="598.0" y="51.0" font-size="14" class="b tn">$300</text><text x="228.0" y="77.0" font-size="14" text-anchor="end">10.1-inch touchscreen</text><path d="M240.0,64.0h101.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-101.0z" class="a"/><text x="353.0" y="77.0" font-size="14" class="b tn">$90</text><text x="228.0" y="103.0" font-size="14" text-anchor="end">Speakerphone</text><path d="M240.0,90.0h89.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-89.3z" class="a"/><text x="341.3" y="103.0" font-size="14" class="b tn">$80</text><text x="228.0" y="129.0" font-size="14" text-anchor="end">Backup power (UPS)</text><path d="M240.0,116.0h89.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-89.3z" class="a"/><text x="341.3" y="129.0" font-size="14" class="b tn">$80</text><text x="228.0" y="155.0" font-size="14" text-anchor="end">Webcam</text><path d="M240.0,142.0h66.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-66.0z" class="a"/><text x="318.0" y="155.0" font-size="14" class="b tn">$60</text><text x="228.0" y="181.0" font-size="14" text-anchor="end">Screen stand</text><path d="M240.0,168.0h31.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-31.0z" class="a"/><text x="283.0" y="181.0" font-size="14" class="b tn">$30</text><text x="228.0" y="207.0" font-size="14" text-anchor="end">SSD storage</text><path d="M240.0,194.0h25.2a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-25.2z" class="a"/><text x="277.2" y="207.0" font-size="14" class="b tn">$25</text><text x="228.0" y="233.0" font-size="14" text-anchor="end">Case</text><path d="M240.0,220.0h25.2a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-25.2z" class="a"/><text x="277.2" y="233.0" font-size="14" class="b tn">$25</text><text x="228.0" y="259.0" font-size="14" text-anchor="end">Ring light</text><path d="M240.0,246.0h19.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-19.3z" class="a"/><text x="271.3" y="259.0" font-size="14" class="b tn">$20</text><text x="228.0" y="285.0" font-size="14" text-anchor="end">DisplayPort to HDMI adapter</text><path d="M240.0,272.0h13.5a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-13.5z" class="a"/><text x="265.5" y="285.0" font-size="14" class="b tn">$15</text><text x="228.0" y="311.0" font-size="14" text-anchor="end">USB stick</text><path d="M240.0,298.0h7.7a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-7.7z" class="a"/><text x="259.7" y="311.0" font-size="14" class="b tn">$10</text><text x="228.0" y="337.0" font-size="14" text-anchor="end">Plug adapter</text><path d="M240.0,324.0h1.8a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-1.8z" class="a"/><text x="253.8" y="337.0" font-size="14" class="b tn">$5</text><text x="0.0" y="382.0" font-size="16" class="b">Setup and clinical tools</text><text x="634.0" y="382.0" font-size="16" text-anchor="end" class="b tn">$110</text><line x1="0.0" y1="390.0" x2="640.0" y2="390.0" class="g"/><text x="228.0" y="411.0" font-size="14" text-anchor="end">Blood pressure cuff</text><path d="M240.0,398.0h42.7a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-42.7z" class="a"/><text x="294.7" y="411.0" font-size="14" class="b tn">$40</text><text x="228.0" y="437.0" font-size="14" text-anchor="end">Keyboard, mouse, memory card</text><path d="M240.0,424.0h31.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-31.0z" class="a"/><text x="283.0" y="437.0" font-size="14" class="b tn">$30</text><text x="228.0" y="463.0" font-size="14" text-anchor="end">Private headset</text><path d="M240.0,450.0h25.2a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-25.2z" class="a"/><text x="277.2" y="463.0" font-size="14" class="b tn">$25</text><text x="228.0" y="489.0" font-size="14" text-anchor="end">Thermometer</text><path d="M240.0,476.0h13.5a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-13.5z" class="a"/><text x="265.5" y="489.0" font-size="14" class="b tn">$15</text><text x="0.0" y="534.0" font-size="16" class="b">Spares and shipping</text><text x="634.0" y="534.0" font-size="16" text-anchor="end" class="b tn">$80</text><line x1="0.0" y1="542.0" x2="640.0" y2="542.0" class="g"/><text x="228.0" y="563.0" font-size="14" text-anchor="end">Spare parts and shipping</text><path d="M240.0,550.0h89.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-89.3z" class="a"/><text x="341.3" y="563.0" font-size="14" class="b tn">$80</text><line x1="0.0" y1="592.0" x2="640.0" y2="592.0" class="g"/><text x="0.0" y="618.0" font-size="17" class="b">Total per kiosk</text><text x="634.0" y="618.0" font-size="22" text-anchor="end" class="b">$930</text></g></svg></div>
-          <figcaption>Estimated prices from the parts list. A second spare computer ($249) was cut to stay under $1,000.<span class="chart__s">Source: Corpus kiosk parts list and grant budget</span></figcaption>
-        </figure>
-        </div>
-        <div class="col-8-12 stack">
-          <dl class="ledger costs" aria-label="Itemised kiosk costs">
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">NVIDIA Jetson Orin Nano computer</dt><dd class="ledger__value">$300</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">10.1-inch touchscreen</dt><dd class="ledger__value">$90</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Speakerphone, so she can talk to it</dt><dd class="ledger__value">$80</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Backup power supply (UPS) for power cuts</dt><dd class="ledger__value">$80</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Webcam</dt><dd class="ledger__value">$60</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Stand</dt><dd class="ledger__value">$30</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Storage drive (SSD)</dt><dd class="ledger__value">$25</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Case</dt><dd class="ledger__value">$25</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Ring light</dt><dd class="ledger__value">$20</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">DisplayPort to HDMI cable</dt><dd class="ledger__value">$15</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">USB stick</dt><dd class="ledger__value">$10</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Plug adapter</dt><dd class="ledger__value">$5</dd></div>
-            <div class="ledger__row ledger__row--pair ledger__row--sub"><dt class="ledger__key">Kiosk subtotal</dt><dd class="ledger__value">$740</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Setup: keyboard, mouse and memory card</dt><dd class="ledger__value">$30</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Blood pressure cuff</dt><dd class="ledger__value">$40</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Headset for private listening</dt><dd class="ledger__value">$25</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Thermometer</dt><dd class="ledger__value">$15</dd></div>
-            <div class="ledger__row ledger__row--pair ledger__row--sub"><dt class="ledger__key">Setup and clinical tools subtotal</dt><dd class="ledger__value">$110</dd></div>
-            <div class="ledger__row ledger__row--pair ledger__row--sub"><dt class="ledger__key">Spare parts and shipping</dt><dd class="ledger__value">$80</dd></div>
-            <div class="ledger__row ledger__row--pair ledger__row--total"><dt class="ledger__key">Total</dt><dd class="ledger__value">$930</dd></div>
-          </dl>
-          <p class="fine">Prices are estimates from the project’s buy sheet and include a buffer for shipping into Afghanistan and price changes. A spare computer ($249) was left out to keep the first kiosk under $1,000.</p>
-          <p><a class="btn btn--line" href="/donate.html#gifts">See what each gift buys <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </div>
-      </div>
+  <div class="photo-band mt-8" data-photo-band>
+    <div class="photo-band__viewport" tabindex="0" role="region" aria-label="Photographs of clinics and health workers in five countries">
+      <ul class="photo-band__track">
+        <li class="photo-band__item"><div class="photo"><img src="/assets/photos3/nepal-pharmacist-medicines.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Pharmacist Durga K. C. picks out medicine from a medicine box at a health post in Pokhara, Nepal."></div><p class="caption"><strong>Pokhara, Nepal.</strong> Pharmacist Durga K. C. picks out medicine at a health post. <span class="credit">Photo: <a href="/credits.html#photos">DFAT, CC BY 4.0</a></span></p></li>
+        <li class="photo-band__item"><div class="photo"><img src="/assets/photos3/tonga-nurse-stethoscope.webp" width="960" height="640" loading="lazy" decoding="async" alt="Nurse Molimoli Pole listens to an older man's breathing at Nukunuku Health Centre, Tonga."></div><p class="caption"><strong>Nukunuku, Tonga.</strong> Nurse Molimoli Pole listens to a patient's breathing. <span class="credit">Photo: <a href="/credits.html#photos">DFAT, CC BY 4.0</a></span></p></li>
+        <li class="photo-band__item"><div class="photo"><img src="/assets/photos3/ethiopia-midwives-dila.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Midwives in white coats at the Dila Health Center, Ethiopia."></div><p class="caption"><strong>Dila, Ethiopia.</strong> Midwives at the Dila Health Center. <span class="credit">Photo: <a href="/credits.html#photos">USAID Ethiopia, CC BY 2.0</a></span></p></li>
+        <li class="photo-band__item"><div class="photo"><img src="/assets/photos3/brazil-mobile-clinic-consultation.webp" width="1400" height="933" loading="lazy" decoding="async" alt="A doctor at a laptop sees a father and his two children inside a mobile health unit in Porto Alegre, Brazil."></div><p class="caption"><strong>Porto Alegre, Brazil.</strong> A doctor sees a family inside a mobile health unit. <span class="credit">Photo: <a href="/credits.html#photos">Cristine Rochol/PMPA, free licence</a></span></p></li>
+        <li class="photo-band__item"><div class="photo"><img src="/assets/photos3/sierra-leone-health-workers.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Health workers Isatu Jalloh and Adama Samura, in green scrubs, on a break at a treatment centre in Makeni, Sierra Leone."></div><p class="caption"><strong>Makeni, Sierra Leone.</strong> Health workers Isatu Jalloh and Adama Samura on a break. <span class="credit">Photo: <a href="/credits.html#photos">DFID, CC BY 2.0</a></span></p></li>
+      </ul>
     </div>
-  </section>
-
-  <section class="band band--flush-top" data-theme="dark" id="ask" aria-labelledby="ask-title">
-    <div class="wrap stack stack-lg">
-      <div class="section-head chart-block">
-        <h2 class="h2" id="ask-title">Three ways to move the pilot forward</h2>
-      </div>
-      <div class="ruled ruled--3">
-        <div class="ruled__item">
-          <h3 class="h3">Fund the first kiosk</h3>
-          <p class="muted">$930 buys every part on the list above. Any amount helps, and the donate page shows what each gift pays for.</p>
-          <a class="btn btn--solid" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="ruled__item">
-          <h3 class="h3">Join as a clinical reviewer</h3>
-          <p class="muted">We need an Afghan doctor or midwife to review the 50 conditions, the 51 danger rules and the advice library before any woman uses the kiosk.</p>
-          <a class="btn btn--line" href="/donate.html#contact">Offer clinical review</a>
-        </div>
-        <div class="ruled__item">
-          <h3 class="h3">Partner on the pilot or the next sites</h3>
-          <p class="muted">If you run or fund women’s health services in Afghanistan, we want to talk about the pilot and the clinics after it.</p>
-          <a class="btn btn--line" href="/donate.html#contact">Talk about a partnership</a>
-        </div>
-      </div>
+    <div class="wrap photo-band__controls">
+      <p class="small max-prose">The world will be short of 11 million health workers by 2030, and women are 67% of the health and social workforce. <span class="muted">Source: <a href="/credits.html#sources">WHO</a>.</span></p>
+      <button class="photo-band__toggle" type="button" data-band-toggle aria-pressed="false">
+        <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
+        <span data-band-label>Pause photos</span>
+      </button>
     </div>
-  </section>
-
-  <section class="band band--flush-top" data-theme="dark" id="cities" aria-labelledby="cities-title">
-    <div class="wrap">
-      <div class="section-head chart-block">
-        <h2 class="h2" id="cities-title">After Kabul, the cities Corpus is designed for</h2>
-        <p class="muted">After the pilot, the plan moves to NGO clinics and then to district health posts. Herat, Mazar-i-Sharif, Kandahar and Jalalabad are some of the cities Corpus is designed for. No kiosk is installed in any of them yet.</p>
-      </div>
-    </div>
-    <div class="gallery gallery--cities" data-scroll-x role="group" aria-label="Photographs of Afghan cities. Scroll sideways for more." style="margin-block-start:var(--space-7)">
-      <figure class="figure ">
-          <div class="figure__frame ratio-4x5">
-            <img src="/assets/photos/herat-city-winter.webp" width="1232" height="821" loading="lazy" decoding="async" alt="Central Herat from above in January 2011, a snow-dusted park with traffic and shops around it.">
-          </div>
-          <figcaption>Herat in January. <span class="credit">Photo: Todd Huffman from Phoenix, AZ, <a href="/credits.html">CC BY 2.0</a></span></figcaption>
-        </figure>
-      <figure class="figure ">
-          <div class="figure__frame ratio-4x5">
-            <img src="/assets/photos/mazar-blue-mosque.webp" width="2400" height="1019" loading="lazy" decoding="async" alt="The Blue Mosque of Mazar-i-Sharif, its turquoise domes and tiled walls above a wide white courtyard.">
-          </div>
-          <figcaption>The Blue Mosque, Mazar-i-Sharif. <span class="credit">Photo: Sgt. Kimberly Lamb (U.S. Armed Forces), <a href="/credits.html">Public domain</a></span></figcaption>
-        </figure>
-      <figure class="figure ">
-          <div class="figure__frame ratio-4x5">
-            <img src="/assets/photos/kandahar-aerial-2013.webp" width="2400" height="1594" loading="lazy" decoding="async" alt="Kandahar from the air in 2013: a dense grid of mud-brick compounds stretching toward rocky peaks.">
-          </div>
-          <figcaption>Kandahar from the air. <span class="credit">Photo: Karla Marshall, <a href="/credits.html">Public domain</a></span></figcaption>
-        </figure>
-      <figure class="figure ">
-          <div class="figure__frame ratio-4x5">
-            <img src="/assets/photos/jalalabad-aerial.webp" width="1232" height="816" loading="lazy" decoding="async" alt="Jalalabad from the air in 2012: low houses and trees spread across the plain toward the mountains.">
-          </div>
-          <figcaption>Jalalabad from the air. <span class="credit">Photo: Bryan Battaglia (U.S. Armed Forces), <a href="/credits.html">Public domain</a></span></figcaption>
-        </figure>
-      <figure class="figure ">
-          <div class="figure__frame ratio-4x5">
-            <img src="/assets/photos/kandahar-arghandab-valley.webp" width="1400" height="932" loading="lazy" decoding="async" alt="Green irrigated fields and jagged peaks just south-west of Kandahar, with the city under the haze beyond.">
-          </div>
-          <figcaption>Fields south-west of Kandahar. <span class="credit">Photo: Mark Ray, <a href="/credits.html">Public domain</a></span></figcaption>
-        </figure>
-    </div>
-  </section>
-
-  <section class="band band--tight" data-theme="dark" aria-label="Next page">
-    <div class="wrap">
-      <a class="next-page" href="/donate.html"><span>Next: Donate</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-  </section>
-
-
-  <div class="weave weave--small" data-theme="dark" aria-hidden="true" style="--weave-to:var(--madder-600)">
-    <div class="weave__row" style="--i:0;--n:2"></div>
-    <div class="weave__row" style="--i:1;--n:4"></div>
   </div>
-  <section class="band cta-band" data-theme="madder" aria-labelledby="cta-title">
-    <div class="wrap">
-      <div class="grid" style="align-items:end">
-        <h2 class="cta-band__title col-1-7" id="cta-title">Help us put the first kiosk in a clinic</h2>
-        <div class="col-8-12 stack">
-          <p class="cta-band__body">Corpus Medtech is raising money for its first pilot kiosk and the clinical review that must come before it. If you fund health work in Afghanistan, run a women’s clinic, or speak Dari or Pashto and want to review the wording, we want to hear from you.</p>
-          <div class="cluster">
-            <a class="btn btn--solid" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--line" href="/donate.html#contact">Contact the founder</a>
+</section>
+
+<section class="section section--rule" id="cost" aria-labelledby="cost-title">
+  <div class="wrap">
+    <div class="split">
+      <div class="section-head" data-reveal style="margin-block-end:0">
+        <h2 id="cost-title">About $930 in parts. After that, only electricity.</h2>
+        <p class="lead">Every part is something you can buy today. The computer is about a third of the cost. The rest is a screen, a speaker, a camera, a battery for power cuts and the clinical tools a nurse would expect.</p>
+      </div>
+      <figure class="render" data-reveal style="--i:1">
+        <img src="/assets/renders3/exploded-wide-alpha-1200.webp" srcset="/assets/renders3/exploded-wide-alpha-1200.webp 1200w, /assets/renders3/exploded-wide-alpha.webp 2400w" sizes="(min-width: 60rem) 50vw, 100vw" width="2400" height="1500" loading="lazy" decoding="async" alt="Render of Jasmine opened up: the shell raised above the speaker, computer, battery pack and power supply.">
+      </figure>
+    </div>
+
+    <figure class="chart mt-8" data-reveal>
+      <div class="stackbar" role="img" aria-label="Cost of one Jasmine: kiosk $740, setup and clinical tools $110, spares and shipping $80, total $930.">
+        <span class="stackbar__seg" style="--v:740"></span><span class="stackbar__seg" style="--v:110"></span><span class="stackbar__seg" style="--v:80"></span>
+      </div>
+      <ul class="stackbar-legend">
+        <li><span>Kiosk</span><b>$740</b></li>
+        <li><span>Setup and clinical tools</span><b>$110</b></li>
+        <li><span>Spares and shipping</span><b>$80</b></li>
+        <li class="is-total"><span>One Jasmine</span><b>$930</b></li>
+      </ul>
+    </figure>
+
+    <div class="ns-cost mt-8">
+      <div class="ns-cost__left">
+      <article class="chart-card" data-reveal>
+        <h3>Every line, largest first</h3>
+        <p>The NVIDIA Jetson Orin Nano computer runs the speech model, the AI and the danger rules, all inside the box. At $300 it is the biggest single cost.</p>
+        <figure class="chart" data-grow>
+          <div class="bars" role="img" aria-label="Cost of each line, largest first: Jetson computer $300, touchscreen $90, speakerphone $80, battery backup $80, spares and shipping $80, camera $60, blood pressure cuff $40, mounts and arms $30, setup $30, storage drive $25, enclosure $25, headset $25, ring light $20, display cable $15, thermometer $15, USB stick $10, plug adapter $5. Total $930.">
+            <div class="bars__group">
+              <div class="bar bar--accent"><span class="bar__label">Jetson computer</span><span class="bar__track"><span class="bar__fill" style="--v:100"></span></span><span class="bar__value">$300</span></div>
+              <div class="bar"><span class="bar__label">Touchscreen</span><span class="bar__track"><span class="bar__fill" style="--v:30;--i:1"></span></span><span class="bar__value">$90</span></div>
+              <div class="bar"><span class="bar__label">Speakerphone</span><span class="bar__track"><span class="bar__fill" style="--v:26.7;--i:2"></span></span><span class="bar__value">$80</span></div>
+              <div class="bar"><span class="bar__label">Battery backup</span><span class="bar__track"><span class="bar__fill" style="--v:26.7;--i:3"></span></span><span class="bar__value">$80</span></div>
+              <div class="bar bar--before"><span class="bar__label">Spares and shipping</span><span class="bar__track"><span class="bar__fill" style="--v:26.7;--i:4"></span></span><span class="bar__value">$80</span></div>
+              <div class="bar"><span class="bar__label">Camera</span><span class="bar__track"><span class="bar__fill" style="--v:20;--i:5"></span></span><span class="bar__value">$60</span></div>
+              <div class="bar bar--before"><span class="bar__label">Blood pressure cuff</span><span class="bar__track"><span class="bar__fill" style="--v:13.3;--i:6"></span></span><span class="bar__value">$40</span></div>
+              <div class="bar"><span class="bar__label">Mounts and arms</span><span class="bar__track"><span class="bar__fill" style="--v:10;--i:7"></span></span><span class="bar__value">$30</span></div>
+              <div class="bar bar--before"><span class="bar__label">Setup</span><span class="bar__track"><span class="bar__fill" style="--v:10;--i:8"></span></span><span class="bar__value">$30</span></div>
+              <div class="bar"><span class="bar__label">Storage drive</span><span class="bar__track"><span class="bar__fill" style="--v:8.3;--i:9"></span></span><span class="bar__value">$25</span></div>
+              <div class="bar"><span class="bar__label">Enclosure</span><span class="bar__track"><span class="bar__fill" style="--v:8.3;--i:10"></span></span><span class="bar__value">$25</span></div>
+              <div class="bar bar--before"><span class="bar__label">Headset</span><span class="bar__track"><span class="bar__fill" style="--v:8.3;--i:11"></span></span><span class="bar__value">$25</span></div>
+              <div class="bar"><span class="bar__label">Ring light</span><span class="bar__track"><span class="bar__fill" style="--v:6.7;--i:12"></span></span><span class="bar__value">$20</span></div>
+              <div class="bar"><span class="bar__label">Display cable</span><span class="bar__track"><span class="bar__fill" style="--v:5;--i:13"></span></span><span class="bar__value">$15</span></div>
+              <div class="bar bar--before"><span class="bar__label">Thermometer</span><span class="bar__track"><span class="bar__fill" style="--v:5;--i:14"></span></span><span class="bar__value">$15</span></div>
+              <div class="bar"><span class="bar__label">USB stick</span><span class="bar__track"><span class="bar__fill" style="--v:3.3;--i:15"></span></span><span class="bar__value">$10</span></div>
+              <div class="bar"><span class="bar__label">Plug adapter</span><span class="bar__track"><span class="bar__fill" style="--v:1.7;--i:16"></span></span><span class="bar__value">$5</span></div>
+            </div>
           </div>
-          <p class="cta-band__fine">Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
-        </div>
+          <figcaption>Black bars are parts of the kiosk. Grey bars are setup, clinical tools, spares and shipping. Source: the project's buy sheet.</figcaption>
+        </figure>
+      </article>
+      <p class="small muted max-prose">The buy sheet lists a $30 stand and a $25 case. The single-box design uses those two lines for the mounts and the enclosure. A spare computer ($249) was left out to keep the first unit under $1,000.</p>
+      <p><a class="link-arrow" href="/donate.html#gifts"><span>See what each gift buys</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+
+      <div class="table-wrap" data-reveal style="--i:1">
+        <table class="table">
+          <caption>Estimates from the project's buy sheet, with a buffer for shipping and price changes.</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col" class="num">Cost</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">NVIDIA Jetson Orin Nano computer</th><td class="num">$300</td></tr>
+            <tr><th scope="row">10.1-inch touchscreen</th><td class="num">$90</td></tr>
+            <tr><th scope="row">Speakerphone (speaker and microphone)</th><td class="num">$80</td></tr>
+            <tr><th scope="row">Battery backup (UPS) for power cuts</th><td class="num">$80</td></tr>
+            <tr><th scope="row">Camera</th><td class="num">$60</td></tr>
+            <tr><th scope="row">Mounts and arms</th><td class="num">$30</td></tr>
+            <tr><th scope="row">Storage drive (SSD)</th><td class="num">$25</td></tr>
+            <tr><th scope="row">Enclosure</th><td class="num">$25</td></tr>
+            <tr><th scope="row">Ring light</th><td class="num">$20</td></tr>
+            <tr><th scope="row">Display cable</th><td class="num">$15</td></tr>
+            <tr><th scope="row">USB stick</th><td class="num">$10</td></tr>
+            <tr><th scope="row">Plug adapter</th><td class="num">$5</td></tr>
+            <tr class="is-sub"><th scope="row">Kiosk subtotal</th><td class="num">$740</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">Setup (keyboard, mouse, memory card)</th><td class="num">$30</td></tr>
+            <tr><th scope="row">Blood pressure cuff</th><td class="num">$40</td></tr>
+            <tr><th scope="row">Headset for private listening</th><td class="num">$25</td></tr>
+            <tr><th scope="row">Thermometer</th><td class="num">$15</td></tr>
+            <tr class="is-sub"><th scope="row">Setup and clinical tools subtotal</th><td class="num">$110</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">Spare parts and shipping</th><td class="num">$80</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td class="num">$930</td></tr></tfoot>
+        </table>
       </div>
     </div>
-  </section>
-  <div class="weave weave--small" data-theme="madder" aria-hidden="true" style="--weave-to:var(--wool-950)">
-    <div class="weave__row" style="--i:0;--n:2"></div>
-    <div class="weave__row" style="--i:1;--n:4"></div>
-  </div>
 
+  </div>
+</section>
+
+<section class="section section--rule ns-ask" aria-labelledby="ask-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 id="ask-title">Three ways to help</h2>
+      <p class="lead">Money builds the box. People make it safe to use.</p>
+    </div>
+    <div class="grid grid--3">
+      <div class="card" data-reveal>
+        <h3>Fund the first Jasmine</h3>
+        <p>About $930 buys every part on the list above. Any amount helps, and the give page shows what each gift pays for.</p>
+        <a class="btn btn--dark" href="/donate.html">Give to Corpus</a>
+      </div>
+      <div class="card" data-reveal style="--i:1">
+        <h3>Review the medicine</h3>
+        <p>We need a doctor or midwife, ideally Afghan, to review the 50 conditions, the 51 danger rules and the advice library before any woman uses Jasmine.</p>
+        <a class="btn btn--ghost" href="/donate.html#contact" data-contact data-subject="Clinical review">Offer clinical review<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="card" data-reveal style="--i:2">
+        <h3>Partner with us</h3>
+        <p>If you run or fund women's health services, we would like to talk about where Jasmine could help first.</p>
+        <a class="btn btn--ghost" href="/donate.html#contact" data-contact data-subject="Partnership">Talk about a partnership<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap">
+    <h2 id="cta-title" data-reveal>Help build the first Jasmine</h2>
+    <p class="lead" data-reveal style="--i:1">Corpus Medtech is raising money to build the first kiosk and pay for the medical review that comes before any woman uses it. If you fund women's health, run a clinic, or speak Dari or Pashto, we would like to hear from you.</p>
+    <div class="btn-row" data-reveal style="--i:2">
+      <a class="btn btn--primary btn--lg" href="/donate.html">Support Jasmine</a>
+      <a class="btn btn--ghost btn--lg" href="/donate.html#contact" data-contact>Contact the founder<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<a class="next-page" href="/donate.html">
+  <span class="wrap next-page__inner">
+    <span><span class="next-page__label">Next</span><span class="next-page__title">Give</span></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+  </span>
+</a>
 
 </main>
-<footer class="site-footer" data-theme="dark">
+
+<footer class="site-footer">
   <div class="wrap">
-    <div class="site-footer__grid">
-      <div class="site-footer__about">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
         <a class="brand" href="/" aria-label="Corpus Medtech home">
-          <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
-          Corpus Medtech
+          <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="brand__name">Corpus <span>Medtech</span></span>
         </a>
-        <p>An offline women’s health check for Afghanistan, in Dari, Pashto and English.</p>
+        <p class="site-footer__blurb">Corpus Medtech builds Jasmine, a private health check for women that runs with no internet.</p>
+        <a class="btn btn--light btn--sm" href="/donate.html">Donate</a>
       </div>
-      <nav aria-labelledby="foot-project">
-        <h2 class="site-footer__title" id="foot-project">The project</h2>
-        <ul class="site-footer__links">
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/how-it-works.html">How it works</a></li>
-          <li><a href="/results.html">What we built</a></li>
-          <li><a href="/language.html">Her language</a></li>
-        </ul>
-      </nav>
-      <nav aria-labelledby="foot-involved">
-        <h2 class="site-footer__title" id="foot-involved">Get involved</h2>
-        <ul class="site-footer__links">
-          <li><a href="/next-steps.html">Roadmap</a></li>
-          <li><a href="/donate.html">Donate</a></li>
-          <li><a href="/faq.html">FAQ</a></li>
-          <li><a href="/donate.html#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <nav aria-labelledby="foot-read">
-        <h2 class="site-footer__title" id="foot-read">Read</h2>
-        <ul class="site-footer__links">
-          <li><a href="/notes.html">Notes from the build</a></li>
-          <li><a href="/credits.html">Credits</a></li>
-        </ul>
-      </nav>
+      <div class="site-footer__cols">
+        <nav aria-labelledby="foot-project">
+          <h2 class="site-footer__title" id="foot-project">Project</h2>
+          <ul class="site-footer__list">
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/how-it-works.html">How it works</a></li>
+            <li><a href="/results.html">Results</a></li>
+            <li><a href="/language.html">Language</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-involved">
+          <h2 class="site-footer__title" id="foot-involved">Get involved</h2>
+          <ul class="site-footer__list">
+            <li><a href="/next-steps.html">Roadmap</a></li>
+            <li><a href="/donate.html">Give</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/donate.html#contact" data-contact>Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-read">
+          <h2 class="site-footer__title" id="foot-read">Read</h2>
+          <ul class="site-footer__list">
+            <li><a href="/notes.html">Notes from the build</a></li>
+            <li><a href="/credits.html">Photo and data credits</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
     <div class="site-footer__legal">
-      <p>© <span data-year>2026</span> Corpus Medtech</p>
-      <p>Corpus is a research prototype. It is not for patient use until a doctor or midwife has reviewed its rules and advice.</p>
-      <p>Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
+      <p>Jasmine is a research prototype. It is not for patient use until a doctor or midwife has reviewed its rules and advice.</p>
+      <p>Images of Jasmine are computer renders of the design.</p>
+      <p>© 2026 Corpus Medtech</p>
     </div>
-    <p class="site-footer__wordmark" aria-hidden="true">Corpus</p>
   </div>
 </footer>
+
+<script src="/js/config.js" defer></script>
 <script src="/js/site.js" defer></script>
 </body>
 </html>

@@ -3,607 +3,615 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What we built: Corpus Medtech test results</title>
-<meta name="description" content="Speech recognition retrained for Pashto and Dari, a 50-condition engine tested on 10,000 simulated patients, and an AI that runs with no internet.">
-<meta name="theme-color" content="#fdfcfa">
-<meta name="color-scheme" content="light dark">
-<meta property="og:type" content="website">
-<meta property="og:title" content="What we built: Corpus Medtech test results">
-<meta property="og:description" content="Speech recognition retrained for Pashto and Dari, a 50-condition engine tested on 10,000 simulated patients, and an AI that runs with no internet.">
-<meta property="og:image" content="https://actualcorpus.vercel.app/assets/renders/og-image.jpg">
-<meta property="og:url" content="https://actualcorpus.vercel.app/results.html">
-<meta name="twitter:card" content="summary_large_image">
+<title>Results: what Jasmine can do today</title>
+<meta name="description" content="Tested on 10,000 simulated patients: 86.7% right condition first. Pashto speech errors cut from 96% to 42%. All of it is built to run on one small computer.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://actualcorpus.vercel.app/results.html">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Corpus Medtech">
+<meta property="og:url" content="https://actualcorpus.vercel.app/results.html">
+<meta property="og:title" content="Results: what Jasmine can do today">
+<meta property="og:description" content="Tested on 10,000 simulated patients: 86.7% right condition first. Pashto speech errors cut from 96% to 42%. All of it is built to run on one small computer.">
+<meta property="og:image" content="https://actualcorpus.vercel.app/assets/renders3/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Corpus Medtech mark and name beside a render of Jasmine, a white box with a touchscreen, microphone and camera.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Results: what Jasmine can do today">
+<meta name="twitter:description" content="Tested on 10,000 simulated patients: 86.7% right condition first. Pashto speech errors cut from 96% to 42%. All of it is built to run on one small computer.">
+<meta name="twitter:image" content="https://actualcorpus.vercel.app/assets/renders3/og-image.jpg">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/pages-opus.css">
+<style>
+/* Page-only styles for the results page. Every value comes from the tokens in /css/site.css. */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-5);font-size:var(--fs-small)}
+.jump__label{color:var(--muted)}
+.jump__list{display:flex;flex-wrap:wrap;gap:0 var(--s-5)}
+.jump__list a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-decoration-thickness:1px;text-underline-offset:.3em}
+@media (hover:hover) and (pointer:fine){ .jump__list a:hover{text-decoration-color:var(--ink)} }
+.note--body{font-size:var(--fs-body);line-height:1.6}
+.chart-grid{display:grid;gap:clamp(1.25rem,.9rem + 1.4vw,2rem)}
+.chart-grid + .chart-grid,.note + .chart-grid,.chart-grid + .note{margin-block-start:clamp(1.25rem,.9rem + 1.4vw,2rem)}
+@media (min-width:48rem){ .chart-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:62rem){ .chart-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))} }
+/* Two-part bars: the first part is ink, the second is grey. */
+.bar__track--stack{display:flex;gap:2px}
+.bar__track--stack .bar__fill{flex:none}
+.bar__track--stack .bar__fill:not(:last-child){border-start-end-radius:0;border-end-end-radius:0}
+.bar__track--stack .bar__fill:not(:first-child){border-start-start-radius:0;border-end-start-radius:0}
+.bar__fill--other{background:var(--faint)}
+.key{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);margin-block-end:var(--s-4);font-size:var(--fs-caption);color:var(--muted)}
+.key li{display:inline-flex;align-items:center;gap:var(--s-2)}
+.key i{flex:none;width:.75rem;height:.75rem;border-radius:.2rem;background:var(--ink)}
+.key i.is-other{background:var(--faint)}
+.key i.is-before{background:var(--faint)}
+.key i.is-accent{background:var(--red)}
+.key b{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.chart .meter{margin-block-start:var(--s-5)}
+.chart .meter:first-child{margin-block-start:0}
+.chart__sub{margin-block-start:var(--s-4);font-size:var(--fs-small);font-weight:600;color:var(--ink)}
+.kiosk-tiles{margin-block-start:clamp(2rem,1.4rem + 2.4vw,3.75rem)}
+.kiosk-tiles .tile__media{flex:none;aspect-ratio:4/3;grid-template-rows:minmax(0,1fr)}
+.kiosk-tiles .tile__media img{height:100%;min-height:0}
+.status-table th,.status-table td{width:50%}
+.status-table tbody th{font-weight:600}
+.status-table td{color:var(--ink-2)}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="logo-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="300"><rect width="300" height="300" fill="#fff"/><path d="M150 104.5H300V195.5H150Z"/><path d="M49 78L107 78L107 121L150 121L150 179L107 179L107 222L49 222L49 179L6 179L6 121L49 121Z"/></mask>
+  </defs>
+  <symbol id="logo-mark" viewBox="0 0 300 300"><path class="logo-c" fill-rule="evenodd" mask="url(#logo-cut)" d="M285 150C285 248.73 242.88 293.5 150 293.5C57.12 293.5 15 248.73 15 150C15 51.27 57.12 6.5 150 6.5C242.88 6.5 285 51.27 285 150ZM222.5 150C222.5 212.61 199.88 241 150 241C100.12 241 77.5 212.61 77.5 150C77.5 87.39 100.12 59 150 59C199.88 59 222.5 87.39 222.5 150Z"/><path class="logo-cross" d="M58 87L98 87L98 130L141 130L141 170L98 170L98 213L58 213L58 170L15 170L15 130L58 130Z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-mark" viewBox="0 0 14 14"><path d="M6 0h2v2H6zM4 2h6v2H4zM2 4h10v2H2zM0 6h6v2H0zM8 6h6v2H8zM2 8h10v2H2zM4 10h6v2H4zM6 12h2v2H6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></symbol>
 </svg>
-<header class="site-header" data-theme="light">
-  <div class="wrap site-header__bar">
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
     <a class="brand" href="/" aria-label="Corpus Medtech home">
-      <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
-      <span class="brand__name">Corpus<span class="brand__rest"> Medtech</span></span>
+      <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="brand__name">Corpus <span>Medtech</span></span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <ul class="nav__list">
-        <li><a class="nav__link" href="/about.html">About</a></li>
-        <li><a class="nav__link" href="/how-it-works.html">How it works</a></li>
-        <li><a class="nav__link" href="/results.html" aria-current="page">What we built</a></li>
-        <li><a class="nav__link" href="/language.html">Her language</a></li>
-        <li><a class="nav__link" href="/next-steps.html">Roadmap</a></li>
-        <li><a class="nav__link" href="/notes.html">Notes</a></li>
-        <li><a class="nav__link" href="/faq.html">FAQ</a></li>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/about.html">About</a></li>
+        <li><a class="site-nav__link" href="/how-it-works.html">How it works</a></li>
+        <li><a class="site-nav__link" href="/results.html" aria-current="page">Results</a></li>
+        <li><a class="site-nav__link" href="/language.html">Language</a></li>
+        <li><a class="site-nav__link" href="/next-steps.html">Roadmap</a></li>
+        <li><a class="site-nav__link" href="/notes.html">Notes</a></li>
+        <li><a class="site-nav__link" href="/faq.html">FAQ</a></li>
       </ul>
     </nav>
-    <a class="btn btn--solid btn--sm" href="/donate.html">Donate</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
-      <span class="menu-toggle__bars" aria-hidden="true"></span>
-      <span class="menu-toggle__label">Menu</span>
-    </button>
-  </div>
-  <div class="site-menu" id="site-menu" data-theme="light" hidden>
-    <nav aria-label="All pages">
-      <ul class="site-menu__list">
-        <li><a class="site-menu__link" href="/">Home</a></li>
-        <li><a class="site-menu__link" href="/about.html">About</a></li>
-        <li><a class="site-menu__link" href="/how-it-works.html">How it works</a></li>
-        <li><a class="site-menu__link" href="/results.html" aria-current="page">What we built</a></li>
-        <li><a class="site-menu__link" href="/language.html">Her language</a></li>
-        <li><a class="site-menu__link" href="/next-steps.html">Roadmap</a></li>
-        <li><a class="site-menu__link" href="/notes.html">Notes</a></li>
-        <li><a class="site-menu__link" href="/faq.html">FAQ</a></li>
-      </ul>
-    </nav>
-    <div class="site-menu__foot">
-      <a class="btn btn--solid btn--block" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="site-header__actions">
+      <a class="btn btn--dark btn--sm" href="/donate.html">Donate</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span data-nav-label>Menu</span>
+      </button>
     </div>
   </div>
 </header>
+<div class="site-menu" id="site-menu" hidden>
+  <nav aria-label="Main, mobile">
+    <ul class="site-menu__list">
+      <li><a class="site-menu__link" href="/about.html">About<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/how-it-works.html">How it works<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/results.html" aria-current="page">Results<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/language.html">Language<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/next-steps.html">Roadmap<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/notes.html">Notes<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/faq.html">FAQ<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </nav>
+  <p class="site-menu__cta"><a class="btn btn--primary btn--lg" href="/donate.html">Support Jasmine</a></p>
+</div>
+
 <main id="main">
 
-  <section class="band page-hero" data-theme="light" aria-labelledby="page-title">
-    <div class="wrap">
-      <div class="grid" style="align-items:center;row-gap:var(--space-6)">
-        <div class="col-1-7 stack">
-          <h1 class="display" id="page-title">What we have built so far</h1>
-          <p class="lead" style="max-width:34em">Everything runs on one small computer, an NVIDIA Jetson Orin Nano, with no connection to the internet. Each result below comes from public datasets or simulated patients. Real patients come after clinical review.</p>
-        </div>
-        <div class="col-8-12">
-          <figure class="figure figure--render ">
-          <div class="figure__frame ">
-            <img class="render" src="/assets/renders/kiosk-cutout.webp" srcset="/assets/renders/kiosk-cutout-800.webp 800w, /assets/renders/kiosk-cutout.webp 1600w" sizes="(min-width: 56rem) 40vw, 100vw" width="1600" height="1451" fetchpriority="high" decoding="async" alt="Cutout render of the whole Corpus kiosk with a transparent background.">
-          </div>
-          <figcaption>Render of the Jasmine kiosk design.</figcaption>
-        </figure>
-        </div>
-      </div>
-      <ul class="proof" aria-label="Headline results" style="margin-block-start:var(--space-7)">
-        <li class="proof__item"><b>96%&#8202;→&#8202;42%</b> Pashto word errors on the same test</li>
-        <li class="proof__item"><b>86.7%</b> right condition named first</li>
-        <li class="proof__item"><b>96%</b> of serious cases at the right urgency</li>
-        <li class="proof__item"><b>50/50</b> hand-written test patients</li>
+<!-- ===== Hero: the page in three numbers ===== -->
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <h1 id="page-title" data-words>What Jasmine can do today</h1>
+    <p class="lead">Every result here comes from software built to run on one NVIDIA Jetson Orin Nano with the internet off, tested on public speech datasets or simulated patients. Real patients come only after clinical review.</p>
+    <nav class="jump" aria-labelledby="jump-label">
+      <span class="jump__label" id="jump-label">On this page</span>
+      <ul class="jump__list">
+        <li><a href="#engine">Engine</a></li>
+        <li><a href="#speech">Speech</a></li>
+        <li><a href="#ai">On-device AI</a></li>
+        <li><a href="#heard">HEARD research</a></li>
+        <li><a href="#kiosk">The kiosk</a></li>
+        <li><a href="#status">Done and next</a></li>
       </ul>
-      <nav class="toc" aria-label="On this page" style="margin-block-start:var(--space-6)">
-        <a href="#kiosk">The kiosk <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="#speech">Speech <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="#engine">Diagnosis engine <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="#ai">On-device AI <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="#heard">HEARD research <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="#status">Done and next <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </nav>
+    </nav>
+    <div class="stat-strip mt-7" data-reveal>
+      <div class="stat"><span class="stat__value">86.7<small>%</small></span><span class="stat__label">Right condition named first</span><p class="stat__detail">On 10,000 simulated patients across 50 conditions.</p></div>
+      <div class="stat"><span class="stat__value">7 <small>to</small> 25 <small>W</small></span><span class="stat__label">Power for its computer</span><p class="stat__detail">NVIDIA's rated range for the Jetson Orin Nano.</p></div>
+      <div class="stat"><span class="stat__value">No internet</span><span class="stat__label">Needed for any of it</span><p class="stat__detail">Speech recognition, the on-device AI and the engine are all built to run inside the box.</p></div>
     </div>
-  </section>
-
-  <section class="band band--flush-top" data-theme="light" id="kiosk" aria-labelledby="kiosk-title">
-    <div class="wrap stack stack-lg">
-      <div class="grid" style="align-items:center">
-        <div class="col-1-5 stack">
-          <h2 class="h2" id="kiosk-title">Jasmine, our first kiosk, fully designed</h2>
-          <div class="prose">
-            <p>Arsalan modelled every part of the first kiosk, named Jasmine, in CAD. A 10.1-inch touchscreen sits at eye height for a seated woman. A camera inside a ring light rides on a pan-tilt head that can point at a face, a hand or a child on a lap. A microphone faces her, and every cable runs down the back of the pole so nothing dangles in view.</p>
-            <p>Eleven parts are 3D-printed in PETG, about 330 grams in all. He chose PETG over cheaper plastic because the computer runs warm and Kabul summers are hot. The design files, print files and parts list are ready to build.</p>
-          </div>
-        </div>
-        <div class="col-6-12">
-          <figure class="figure figure--render ">
-          <div class="figure__frame ">
-            <img class="render render--white" src="/assets/renders/top.webp" srcset="/assets/renders/top-700.webp 700w, /assets/renders/top.webp 1400w" sizes="(min-width: 56rem) 55vw, 100vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Top-down render of the 520 by 320 mm plywood base with the microphone, accessory tray, stand, speakerphone and Jetson case laid out, and the battery backup at the left.">
-          </div>
-          <figcaption>Render from above: the plywood base holds the stand, microphone, speakerphone, Jetson case and accessory tray, with the battery backup beside it.</figcaption>
-        </figure>
-        </div>
-      </div>
-    </div>
-    <div class="gallery" data-scroll-x role="group" aria-label="Renders of the Jasmine kiosk. Scroll sideways for more." style="margin-block-start:var(--space-8)">
-      <figure class="figure figure--render ">
-          <div class="figure__frame ratio-4x3">
-            <img class="render render--white" src="/assets/renders/rear.webp" srcset="/assets/renders/rear-800.webp 800w, /assets/renders/rear.webp 1600w" sizes="34rem" width="1600" height="1200" loading="lazy" decoding="async" alt="Rear render of the Corpus kiosk: cables run down the back of the pole to the Jetson computer, with the battery backup beside the plywood base.">
-          </div>
-          <figcaption>From behind: cables run down the pole to the Jetson computer and the battery backup.</figcaption>
-        </figure>
-      <figure class="figure figure--render ">
-          <div class="figure__frame ratio-4x3">
-            <img class="render render--white" src="/assets/renders/jetson-exploded.webp" srcset="/assets/renders/jetson-exploded-800.webp 800w, /assets/renders/jetson-exploded.webp 1600w" sizes="34rem" width="1600" height="1200" loading="lazy" decoding="async" alt="Exploded render of the printed Jetson case: cream lid, fan, heatsink and the Jetson Orin Nano board lifted out of the pink vented base.">
-          </div>
-          <figcaption>The printed Jetson case, opened up: lid, fan, heatsink and the Orin Nano board.</figcaption>
-        </figure>
-      <figure class="figure figure--render ">
-          <div class="figure__frame ratio-4x3">
-            <img class="render render--white" src="/assets/renders/speaker.webp" srcset="/assets/renders/speaker-800.webp 800w, /assets/renders/speaker.webp 1600w" sizes="34rem" width="1600" height="1200" loading="lazy" decoding="async" alt="Close-up render of the speakerphone in its pink printed cradle on the plywood base, with the vented Jetson case behind it.">
-          </div>
-          <figcaption>The speakerphone in its printed cradle, so she can talk to the kiosk.</figcaption>
-        </figure>
-      <figure class="figure figure--render ">
-          <div class="figure__frame ratio-4x3">
-            <img class="render render--white" src="/assets/renders/side.webp" srcset="/assets/renders/side-600.webp 600w, /assets/renders/side.webp 1200w" sizes="34rem" width="1200" height="1600" loading="lazy" decoding="async" alt="Side render of the Corpus kiosk showing the screen tilted back 10 degrees on its pole, with the camera and ring light on top.">
-          </div>
-          <figcaption>From the side: the screen tilts back 10 degrees on its pole.</figcaption>
-        </figure>
-    </div>
-    <div class="wrap">
-      <p class="fine" style="margin-block-start:var(--space-4)">Renders of the Jasmine kiosk design. No kiosk is in a clinic yet.</p>
-      <div class="grid chart-block" style="margin-block-start:var(--space-8);align-items:start">
-        <div class="col-1-7">
-          <figure class="chart ">
-          <h3 class="chart__t">What one kiosk costs</h3>
-          <p class="chart__k">One kiosk costs about $930 in parts, and nothing to run but electricity. The computer is a third of that.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="What one kiosk costs. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 638" role="img" aria-labelledby="kiosk-cost-t kiosk-cost-d" class="cc"><title id="kiosk-cost-t">What one kiosk costs</title><desc id="kiosk-cost-d">Bar chart of parts cost per kiosk, $930 in all. Kiosk hardware $740: Jetson Orin Nano computer $300, touchscreen $90, speakerphone $80, backup power $80, webcam $60, screen stand $30, SSD $25, case $25, ring light $20, DisplayPort to HDMI adapter $15, USB stick $10, plug adapter $5. Setup and clinical tools $110: blood pressure cuff $40, keyboard, mouse and memory card for setup $30, private headset $25, thermometer $15. Spare parts and shipping $80.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#121414)}
-.cc .m{fill:var(--chart-muted,#545757)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#E3DED6);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#EE5520)}
-.cc .x{fill:var(--chart-context,#86817B)}
-.cc .tr{fill:var(--chart-track,#FBDCCD)}
-.cc .ln{stroke:var(--chart-context,#86817B);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#545757);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#FFFFFF);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#121414)!important}
-</style><g transform="translate(0,4)"><text x="0.0" y="22.0" font-size="16" class="b">Kiosk hardware</text><text x="634.0" y="22.0" font-size="16" text-anchor="end" class="b tn">$740</text><line x1="0.0" y1="30.0" x2="640.0" y2="30.0" class="g"/><text x="228.0" y="51.0" font-size="14" text-anchor="end">Jetson Orin Nano computer</text><path d="M240.0,38.0h346.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-346.0z" class="a"/><text x="598.0" y="51.0" font-size="14" class="b tn">$300</text><text x="228.0" y="77.0" font-size="14" text-anchor="end">10.1-inch touchscreen</text><path d="M240.0,64.0h101.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-101.0z" class="a"/><text x="353.0" y="77.0" font-size="14" class="b tn">$90</text><text x="228.0" y="103.0" font-size="14" text-anchor="end">Speakerphone</text><path d="M240.0,90.0h89.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-89.3z" class="a"/><text x="341.3" y="103.0" font-size="14" class="b tn">$80</text><text x="228.0" y="129.0" font-size="14" text-anchor="end">Backup power (UPS)</text><path d="M240.0,116.0h89.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-89.3z" class="a"/><text x="341.3" y="129.0" font-size="14" class="b tn">$80</text><text x="228.0" y="155.0" font-size="14" text-anchor="end">Webcam</text><path d="M240.0,142.0h66.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-66.0z" class="a"/><text x="318.0" y="155.0" font-size="14" class="b tn">$60</text><text x="228.0" y="181.0" font-size="14" text-anchor="end">Screen stand</text><path d="M240.0,168.0h31.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-31.0z" class="a"/><text x="283.0" y="181.0" font-size="14" class="b tn">$30</text><text x="228.0" y="207.0" font-size="14" text-anchor="end">SSD storage</text><path d="M240.0,194.0h25.2a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-25.2z" class="a"/><text x="277.2" y="207.0" font-size="14" class="b tn">$25</text><text x="228.0" y="233.0" font-size="14" text-anchor="end">Case</text><path d="M240.0,220.0h25.2a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-25.2z" class="a"/><text x="277.2" y="233.0" font-size="14" class="b tn">$25</text><text x="228.0" y="259.0" font-size="14" text-anchor="end">Ring light</text><path d="M240.0,246.0h19.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-19.3z" class="a"/><text x="271.3" y="259.0" font-size="14" class="b tn">$20</text><text x="228.0" y="285.0" font-size="14" text-anchor="end">DisplayPort to HDMI adapter</text><path d="M240.0,272.0h13.5a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-13.5z" class="a"/><text x="265.5" y="285.0" font-size="14" class="b tn">$15</text><text x="228.0" y="311.0" font-size="14" text-anchor="end">USB stick</text><path d="M240.0,298.0h7.7a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-7.7z" class="a"/><text x="259.7" y="311.0" font-size="14" class="b tn">$10</text><text x="228.0" y="337.0" font-size="14" text-anchor="end">Plug adapter</text><path d="M240.0,324.0h1.8a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-1.8z" class="a"/><text x="253.8" y="337.0" font-size="14" class="b tn">$5</text><text x="0.0" y="382.0" font-size="16" class="b">Setup and clinical tools</text><text x="634.0" y="382.0" font-size="16" text-anchor="end" class="b tn">$110</text><line x1="0.0" y1="390.0" x2="640.0" y2="390.0" class="g"/><text x="228.0" y="411.0" font-size="14" text-anchor="end">Blood pressure cuff</text><path d="M240.0,398.0h42.7a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-42.7z" class="a"/><text x="294.7" y="411.0" font-size="14" class="b tn">$40</text><text x="228.0" y="437.0" font-size="14" text-anchor="end">Keyboard, mouse, memory card</text><path d="M240.0,424.0h31.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-31.0z" class="a"/><text x="283.0" y="437.0" font-size="14" class="b tn">$30</text><text x="228.0" y="463.0" font-size="14" text-anchor="end">Private headset</text><path d="M240.0,450.0h25.2a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-25.2z" class="a"/><text x="277.2" y="463.0" font-size="14" class="b tn">$25</text><text x="228.0" y="489.0" font-size="14" text-anchor="end">Thermometer</text><path d="M240.0,476.0h13.5a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-13.5z" class="a"/><text x="265.5" y="489.0" font-size="14" class="b tn">$15</text><text x="0.0" y="534.0" font-size="16" class="b">Spares and shipping</text><text x="634.0" y="534.0" font-size="16" text-anchor="end" class="b tn">$80</text><line x1="0.0" y1="542.0" x2="640.0" y2="542.0" class="g"/><text x="228.0" y="563.0" font-size="14" text-anchor="end">Spare parts and shipping</text><path d="M240.0,550.0h89.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-89.3z" class="a"/><text x="341.3" y="563.0" font-size="14" class="b tn">$80</text><line x1="0.0" y1="592.0" x2="640.0" y2="592.0" class="g"/><text x="0.0" y="618.0" font-size="17" class="b">Total per kiosk</text><text x="634.0" y="618.0" font-size="22" text-anchor="end" class="b">$930</text></g></svg></div>
-          <figcaption>Estimated prices from the parts list. A second spare computer ($249) was cut to stay under $1,000.<span class="chart__s">Source: Corpus kiosk parts list and grant budget</span></figcaption>
-        </figure>
-        </div>
-        <div class="col-8-12 stack">
-          <h3 class="h3">About $930 in parts, then only electricity</h3>
-          <p class="muted">The Jetson computer is a third of the cost. The kiosk needs no internet plan and no cloud bill, so a clinic pays for power and nothing else.</p>
-          <p><a class="link-arrow" href="/next-steps.html#cost">See the itemised parts list <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="weave" data-weave data-theme="light" aria-hidden="true">
-    <div class="weave__pick"></div>
-    <div class="weave__row" style="--i:0;--n:1"></div>
-    <div class="weave__row" style="--i:1;--n:3"></div>
-    <div class="weave__row" style="--i:2;--n:5"></div>
-    <div class="weave__row" style="--i:3;--n:7"></div>
-    <div class="weave__row" style="--i:4;--n:9"></div>
-    <div class="weave__row" style="--i:5;--n:11"></div>
-    <div class="weave__row weave__row--full" style="--i:6"></div>
+    <p class="caption">Tested on simulated patients. A doctor or midwife reviews every rule before any woman uses Jasmine.</p>
   </div>
+</section>
 
-  <section class="band" data-theme="dark" id="speech" aria-labelledby="speech-title">
-    <div class="wrap">
-      <div class="grid">
-        <div class="col-1-5 stack">
-          <h2 class="h2" id="speech-title">Teaching speech recognition Pashto</h2>
-          <div class="prose">
-            <p>Off the shelf, OpenAI’s Whisper got 96% of Pashto words wrong. No clinic could use that. Arsalan retrained the small Whisper model on about 100,000 Pashto clips from Mozilla Common Voice, on his own home PC, at about four hours per training run.</p>
-            <p>On the same public test set, Pashto word errors fell from 96% to 42%. On Pashto recordings the model never trained on, they fell to 22%. Dari errors fell from 55% to 17%.</p>
-          </div>
-          <p class="fine">The 96%, the 42% and both Dari figures come from Google FLEURS. The 22% comes from held-out Mozilla Common Voice clips.</p>
-        </div>
-        <div class="col-7-12">
-          <figure class="chart ">
-          <h3 class="chart__t">Retraining cut speech errors in Dari and Pashto</h3>
-          <p class="chart__k">On the same FLEURS test, retraining took Whisper from 54.7% to 16.6% word errors in Dari and from 96.3% to 42.4% in Pashto. On a separate held-out Pashto set it reached 22.2%.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="Retraining cut speech errors in Dari and Pashto. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="speech-errors-dk-t speech-errors-dk-d" class="cc"><title id="speech-errors-dk-t">Retraining cut speech errors in Dari and Pashto</title><desc id="speech-errors-dk-d">Dot chart of word error rate. Dari on the FLEURS test: 54.7% for stock Whisper, 16.6% after retraining. Pashto on the FLEURS test: 96.3% stock, 42.4% after retraining. Pashto on a separate held-out Common Voice set: 22.2% after retraining.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
-.cc .m{fill:var(--chart-muted,#ABA69E)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#FC622A)}
-.cc .x{fill:var(--chart-context,#6F6B66)}
-.cc .tr{fill:var(--chart-track,#4A2618)}
-.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
-</style><g transform="translate(0,4)"><circle cx="6.0" cy="13.0" r="6" class="x ring"/><text x="20.0" y="18.0" font-size="15" class="m">Stock Whisper</text><circle cx="153.4" cy="13.0" r="6" class="a ring"/><text x="167.4" y="18.0" font-size="15" class="m">After retraining</text><text x="0.0" y="76.0" font-size="17" class="b">Dari</text><text x="0.0" y="95.0" font-size="14" class="m">FLEURS test</text><text x="0.0" y="148.0" font-size="17" class="b">Pashto</text><text x="0.0" y="167.0" font-size="14" class="m">FLEURS test</text><line x1="170.0" y1="44.0" x2="170.0" y2="270.0" class="g"/><text x="170.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">0%</text><line x1="280.0" y1="44.0" x2="280.0" y2="270.0" class="g"/><text x="280.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">25%</text><line x1="390.0" y1="44.0" x2="390.0" y2="270.0" class="g"/><text x="390.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">50%</text><line x1="500.0" y1="44.0" x2="500.0" y2="270.0" class="g"/><text x="500.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">75%</text><line x1="610.0" y1="44.0" x2="610.0" y2="270.0" class="g"/><text x="610.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">100%</text><line x1="252.0" y1="82.0" x2="401.7" y2="82.0" class="ln"/><circle cx="410.7" cy="82.0" r="7" class="x ring"/><circle cx="243.0" cy="82.0" r="7" class="a ring"/><text x="410.7" y="66.0" font-size="15" text-anchor="middle" class="m">54.7%</text><text x="243.0" y="66.0" font-size="17" text-anchor="middle" class="b">16.6%</text><line x1="365.6" y1="154.0" x2="584.7" y2="154.0" class="ln"/><circle cx="593.7" cy="154.0" r="7" class="x ring"/><circle cx="356.6" cy="154.0" r="7" class="a ring"/><text x="593.7" y="138.0" font-size="15" text-anchor="middle" class="m">96.3%</text><text x="356.6" y="138.0" font-size="17" text-anchor="middle" class="b">42.4%</text><text x="0.0" y="226.0" font-size="17" class="b">Pashto</text><text x="0.0" y="245.0" font-size="14" class="m">separate held-out set</text><circle cx="267.7" cy="232.0" r="7" class="a ring"/><text x="267.7" y="216.0" font-size="17" text-anchor="middle" class="b">22.2%</text><text x="283.7" y="237.0" font-size="14" class="m">Common Voice recordings it never trained on</text><text x="610.0" y="314.0" font-size="14" text-anchor="end" class="m">Word error rate, lower is better</text></g></svg></div>
-          <figcaption>The often quoted "Pashto 96% to 22%" compares two different test sets. This chart keeps them apart.<span class="chart__s">Source: Whisper retraining results, Corpus research write-up (FLEURS and Common Voice test sets)</span></figcaption>
-        </figure>
+<!-- ===== Engine ===== -->
+<section class="section section--rule" id="engine" aria-labelledby="engine-title">
+  <div class="wrap">
+    <div class="split split--top">
+      <div class="stack">
+        <h2 id="engine-title" data-reveal>A diagnosis engine for 50 conditions</h2>
+        <div class="prose" data-reveal style="--i:1">
+          <p>The engine is a probability model written in plain code. After each answer it updates how likely each of the 50 conditions is, then chooses the question that will tell it the most.</p>
+          <p>On 10,000 simulated patients it named the right condition first 86.7% of the time, and it sent 96% of serious cases to the right level of urgency.</p>
         </div>
       </div>
+      <article class="chart-card" data-reveal style="--i:1">
+        <h3>Right most of the time, on simulated patients</h3>
+        <figure class="chart" data-grow>
+          <div class="meter" role="img" aria-label="Right condition named first: 86.7% of 10,000 simulated patients.">
+            <div class="meter__head"><span>Right condition named first</span><span class="meter__value">86.7%</span></div>
+            <div class="meter__track"><span class="meter__fill" style="--v:86.7"></span></div>
+          </div>
+          <div class="meter" role="img" aria-label="Serious cases sent to the right level of urgency: 96%.">
+            <div class="meter__head"><span>Serious cases, right urgency</span><span class="meter__value">96%</span></div>
+            <div class="meter__track"><span class="meter__fill" style="--v:96;--i:1"></span></div>
+          </div>
+          <figcaption>10,000 simulated patients, 50 conditions. Corpus Medtech engine tests.</figcaption>
+        </figure>
+      </article>
     </div>
-    <div style="margin-block-start:var(--space-9)">
-    <figure class="photo-band">
-      <div class="photo-band__frame" data-reveal>
-        <img src="/assets/photos/kabul-women-walking.webp" width="1400" height="933" loading="lazy" decoding="async" alt="A group of young women in headscarves walk and talk along a path in Bagh-e Babur garden, Kabul.">
-      </div>
-      <div class="wrap"><figcaption class="figcaption">Bagh-e Babur garden, Kabul. The kiosk has to understand women speaking Dari and Pashto in their own words. <span class="credit">Photo: ninara from Helsinki, Finland, <a href="/credits.html">CC BY 2.0</a></span></figcaption></div>
-    </figure>
+
+    <p class="note note--body mt-7" data-reveal><strong>The limit of these numbers.</strong> One person wrote the rules, the conditions and the simulated patients. These numbers show the engine does what it was designed to do. They do not show it is clinically right. That needs test cases written by doctors, which is the next step.</p>
+
+    <div class="chart-grid chart-grid--2 mt-7">
+      <article class="chart-card" data-reveal>
+        <h3>50 conditions, 10 of them serious</h3>
+        <p>Forty can be cared for at home or with a health worker's help. Ten are serious, and for those Jasmine's job is to get her to real help fast.</p>
+        <figure class="chart">
+          <ul class="key">
+            <li><i aria-hidden="true"></i><span>Care at home or with a health worker <b>40</b></span></li>
+            <li><i class="is-accent" aria-hidden="true"></i><span>Serious <b>10</b></span></li>
+          </ul>
+          <div class="dotgrid" style="--cols:25;--max:100%" role="img" aria-label="50 conditions: 40 that can be cared for at home or with a health worker's help, and 10 serious."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i></div>
+          <p class="chart__sub">Of the 10 serious conditions, 4 are emergencies, 3 are urgent and 3 need a clinic.</p>
+          <figcaption>Draft condition list. A doctor or midwife will review every condition before real use.</figcaption>
+        </figure>
+      </article>
+      <article class="chart-card" data-reveal style="--i:1">
+        <h3>51 danger rules, checked on every answer</h3>
+        <p>Pregnancy runs through them. Nine of the 16 emergency rules are about pregnancy or a recent birth, and so are 9 of the 24 urgent rules.</p>
+        <figure class="chart" data-grow>
+          <ul class="key">
+            <li><i aria-hidden="true"></i><span>Pregnancy or recent birth <b>18</b></span></li>
+            <li><i class="is-other" aria-hidden="true"></i><span>Other <b>33</b></span></li>
+          </ul>
+          <div class="bars" role="img" aria-label="51 danger rules by urgency. Emergency: 16 rules, 9 about pregnancy or a recent birth and 7 other. Urgent: 24 rules, 9 pregnancy and 15 other. Clinic: 11 rules, all other.">
+            <div class="bar"><span class="bar__label">Emergency</span><span class="bar__track bar__track--stack"><span class="bar__fill" title="Pregnancy or recent birth: 9" style="--v:37.5;--i:0"></span><span class="bar__fill bar__fill--other" title="Other: 7" style="--v:29.2;--i:1"></span></span><span class="bar__value">16</span></div>
+            <div class="bar"><span class="bar__label">Urgent</span><span class="bar__track bar__track--stack"><span class="bar__fill" title="Pregnancy or recent birth: 9" style="--v:37.5;--i:1"></span><span class="bar__fill bar__fill--other" title="Other: 15" style="--v:62.5;--i:2"></span></span><span class="bar__value">24</span></div>
+            <div class="bar"><span class="bar__label">Clinic</span><span class="bar__track bar__track--stack"><span class="bar__fill bar__fill--other" title="Other: 11" style="--v:45.8;--i:3"></span></span><span class="bar__value">11</span></div>
+          </div>
+          <figcaption>Draft danger rules, counted by the urgency they set. These fixed rules run before any guess about the condition.</figcaption>
+        </figure>
+      </article>
     </div>
-  </section>
 
-  <section class="band band--flush-top" data-theme="dark" id="engine" aria-labelledby="engine-title">
-    <div class="wrap stack stack-lg">
-      <div class="grid">
-        <div class="col-1-5 stack">
-          <h2 class="h2" id="engine-title">A diagnosis engine for 50 conditions</h2>
-          <div class="prose">
-            <p>The engine is a probability model in plain code. After each answer it updates how likely each of the 50 conditions is and picks the next question.</p>
-            <p>On 10,000 simulated patients it named the right condition first 86.7% of the time. It sent 96% of serious cases to the right level of urgency.</p>
+    <div class="chart-grid chart-grid--2">
+      <article class="chart-card" data-reveal>
+        <h3>Where the 50 conditions sit in the body</h3>
+        <p>Belly, vaginal and period problems lead the list, which matches the focus on women's health.</p>
+        <figure class="chart" data-grow>
+          <div class="bars" role="img" aria-label="Conditions per body area: belly 13, vaginal symptoms 11, periods 9, body pain 8, head 7, mood 6, tiredness 6, skin 5, urine 5, cold and throat 4, breast 3, eyes 3, legs 2, burns 1.">
+            <div class="bar"><span class="bar__label">Belly</span><span class="bar__track"><span class="bar__fill" style="--v:100;--i:0"></span></span><span class="bar__value">13</span></div>
+            <div class="bar"><span class="bar__label">Vaginal symptoms</span><span class="bar__track"><span class="bar__fill" style="--v:84.6;--i:1"></span></span><span class="bar__value">11</span></div>
+            <div class="bar"><span class="bar__label">Periods</span><span class="bar__track"><span class="bar__fill" style="--v:69.2;--i:2"></span></span><span class="bar__value">9</span></div>
+            <div class="bar"><span class="bar__label">Body pain</span><span class="bar__track"><span class="bar__fill" style="--v:61.5;--i:3"></span></span><span class="bar__value">8</span></div>
+            <div class="bar"><span class="bar__label">Head</span><span class="bar__track"><span class="bar__fill" style="--v:53.8;--i:4"></span></span><span class="bar__value">7</span></div>
+            <div class="bar"><span class="bar__label">Mood</span><span class="bar__track"><span class="bar__fill" style="--v:46.2;--i:5"></span></span><span class="bar__value">6</span></div>
+            <div class="bar"><span class="bar__label">Tiredness</span><span class="bar__track"><span class="bar__fill" style="--v:46.2;--i:6"></span></span><span class="bar__value">6</span></div>
+            <div class="bar"><span class="bar__label">Skin</span><span class="bar__track"><span class="bar__fill" style="--v:38.5;--i:7"></span></span><span class="bar__value">5</span></div>
+            <div class="bar"><span class="bar__label">Urine</span><span class="bar__track"><span class="bar__fill" style="--v:38.5;--i:8"></span></span><span class="bar__value">5</span></div>
+            <div class="bar"><span class="bar__label">Cold and throat</span><span class="bar__track"><span class="bar__fill" style="--v:30.8;--i:8"></span></span><span class="bar__value">4</span></div>
+            <div class="bar"><span class="bar__label">Breast</span><span class="bar__track"><span class="bar__fill" style="--v:23.1;--i:8"></span></span><span class="bar__value">3</span></div>
+            <div class="bar"><span class="bar__label">Eyes</span><span class="bar__track"><span class="bar__fill" style="--v:23.1;--i:8"></span></span><span class="bar__value">3</span></div>
+            <div class="bar"><span class="bar__label">Legs</span><span class="bar__track"><span class="bar__fill" style="--v:15.4;--i:8"></span></span><span class="bar__value">2</span></div>
+            <div class="bar"><span class="bar__label">Burns</span><span class="bar__track"><span class="bar__fill" style="--v:7.7;--i:8"></span></span><span class="bar__value">1</span></div>
           </div>
-        </div>
-        <div class="col-7-12 stack">
-          <figure class="chart ">
-          <h3 class="chart__t">The diagnosis engine on 10,000 simulated patients</h3>
-          <p class="chart__k">Across 10,000 simulated patients the engine named the right condition first 86.7% of the time and put 96% of serious cases at the right level of urgency.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="The diagnosis engine on 10,000 simulated patients. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 218" role="img" aria-labelledby="engine-simulated-dk-t engine-simulated-dk-d" class="cc"><title id="engine-simulated-dk-t">The diagnosis engine on 10,000 simulated patients</title><desc id="engine-simulated-dk-d">Two progress meters. Right condition named first: 86.7%. Serious cases sent to the right level of urgency: 96%. Out of 10,000 simulated patients.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
-.cc .m{fill:var(--chart-muted,#ABA69E)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#FC622A)}
-.cc .x{fill:var(--chart-context,#6F6B66)}
-.cc .tr{fill:var(--chart-track,#4A2618)}
-.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
-</style><g transform="translate(0,4)"><text x="0.0" y="30.0" font-size="17" class="b">Named the right condition first</text><rect x="0.0" y="46.0" width="500.0" height="14.0" rx="7" class="tr"/><rect x="0.0" y="46.0" width="433.5" height="14.0" rx="7" class="a"/><text x="634.0" y="61.0" font-size="34" text-anchor="end" class="b">86.7%</text><text x="0.0" y="120.0" font-size="17" class="b">Sent serious cases to the right level of urgency</text><rect x="0.0" y="136.0" width="500.0" height="14.0" rx="7" class="tr"/><rect x="0.0" y="136.0" width="480.0" height="14.0" rx="7" class="a"/><text x="634.0" y="151.0" font-size="34" text-anchor="end" class="b">96%</text><text x="0.0" y="200.0" font-size="14" class="m">Out of 10,000 simulated patients</text></g></svg></div>
-          <figcaption>The simulated patients are built from the same knowledge base the engine uses. Real patients have not been tested yet.<span class="chart__s">Source: Corpus diagnosis engine test on 10,000 simulated patients</span></figcaption>
+          <figcaption>Conditions per body area. One condition can belong to more than one area, so the bars add up to more than 50.</figcaption>
         </figure>
-          <div class="limit">
-            <p><strong>What these numbers cannot show yet.</strong> One person wrote the rules, the conditions and the simulated patients. The results show the engine does what Arsalan designed it to do. Clinical accuracy needs test cases written by doctors, and that is the next step.</p>
+      </article>
+      <article class="chart-card" data-reveal style="--i:1">
+        <h3>2,208 questions, asked 14 different ways</h3>
+        <p>Each of 135 symptoms has 15 to 19 questions behind it, so Jasmine always has another way to ask.</p>
+        <figure class="chart" data-grow>
+          <div class="bars" role="img" aria-label="2,208 questions by the way they ask: said another way 270, timing 243, what brings it on 219, how it feels 216, how it shows 213, how bad it is 143, how often 140, plain question 135, where it is 124, how it limits her 122, what eases it 117, daily life 103, context 95, body signs 68.">
+            <div class="bar"><span class="bar__label">Said another way</span><span class="bar__track"><span class="bar__fill" style="--v:100;--i:0"></span></span><span class="bar__value">270</span></div>
+            <div class="bar"><span class="bar__label">Timing</span><span class="bar__track"><span class="bar__fill" style="--v:90;--i:1"></span></span><span class="bar__value">243</span></div>
+            <div class="bar"><span class="bar__label">What brings it on</span><span class="bar__track"><span class="bar__fill" style="--v:81.1;--i:2"></span></span><span class="bar__value">219</span></div>
+            <div class="bar"><span class="bar__label">How it feels</span><span class="bar__track"><span class="bar__fill" style="--v:80;--i:3"></span></span><span class="bar__value">216</span></div>
+            <div class="bar"><span class="bar__label">How it shows</span><span class="bar__track"><span class="bar__fill" style="--v:78.9;--i:4"></span></span><span class="bar__value">213</span></div>
+            <div class="bar"><span class="bar__label">How bad it is</span><span class="bar__track"><span class="bar__fill" style="--v:53;--i:5"></span></span><span class="bar__value">143</span></div>
+            <div class="bar"><span class="bar__label">How often</span><span class="bar__track"><span class="bar__fill" style="--v:51.9;--i:6"></span></span><span class="bar__value">140</span></div>
+            <div class="bar"><span class="bar__label">Plain question</span><span class="bar__track"><span class="bar__fill" style="--v:50;--i:7"></span></span><span class="bar__value">135</span></div>
+            <div class="bar"><span class="bar__label">Where it is</span><span class="bar__track"><span class="bar__fill" style="--v:45.9;--i:8"></span></span><span class="bar__value">124</span></div>
+            <div class="bar"><span class="bar__label">How it limits her</span><span class="bar__track"><span class="bar__fill" style="--v:45.2;--i:8"></span></span><span class="bar__value">122</span></div>
+            <div class="bar"><span class="bar__label">What eases it</span><span class="bar__track"><span class="bar__fill" style="--v:43.3;--i:8"></span></span><span class="bar__value">117</span></div>
+            <div class="bar"><span class="bar__label">Daily life</span><span class="bar__track"><span class="bar__fill" style="--v:38.1;--i:8"></span></span><span class="bar__value">103</span></div>
+            <div class="bar"><span class="bar__label">Context</span><span class="bar__track"><span class="bar__fill" style="--v:35.2;--i:8"></span></span><span class="bar__value">95</span></div>
+            <div class="bar"><span class="bar__label">Body signs</span><span class="bar__track"><span class="bar__fill" style="--v:25.2;--i:8"></span></span><span class="bar__value">68</span></div>
           </div>
-        </div>
-      </div>
-      <div class="section-head chart-block">
-        <h3 class="h3">What the engine knows</h3>
-        <p class="muted">The knowledge base is a draft. A doctor or midwife will review every condition, rule and question before any woman uses the kiosk. Dari and Pashto drafts exist for 1,289 of the 2,208 questions so far.</p>
-      </div>
-      <div class="chart-pair">
-        <figure class="chart ">
-          <h4 class="chart__t">50 conditions, 10 of them serious</h4>
-          <p class="chart__k">The engine covers 50 conditions chosen for Afghan women: 40 she can care for at home and 10 serious ones whose job is to get her to real help.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="50 conditions, 10 of them serious. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="conditions-50-dk-t conditions-50-dk-d" class="cc"><title id="conditions-50-dk-t">50 conditions, 10 of them serious</title><desc id="conditions-50-dk-d">A grid of 50 squares. 40 gray squares are conditions that can be cared for at home. 10 orange squares are serious conditions: 4 send her to emergency care, 3 are urgent, and 3 need a clinic.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
-.cc .m{fill:var(--chart-muted,#ABA69E)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#FC622A)}
-.cc .x{fill:var(--chart-context,#6F6B66)}
-.cc .tr{fill:var(--chart-track,#4A2618)}
-.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
-</style><g transform="translate(0,4)"><rect x="0.0" y="10.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="36.0" y="10.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="72.0" y="10.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="108.0" y="10.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="144.0" y="10.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="180.0" y="10.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="216.0" y="10.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="252.0" y="10.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="288.0" y="10.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="324.0" y="10.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="0.0" y="46.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="36.0" y="46.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="72.0" y="46.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="108.0" y="46.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="144.0" y="46.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="180.0" y="46.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="216.0" y="46.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="252.0" y="46.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="288.0" y="46.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="324.0" y="46.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="0.0" y="82.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="36.0" y="82.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="72.0" y="82.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="108.0" y="82.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="144.0" y="82.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="180.0" y="82.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="216.0" y="82.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="252.0" y="82.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="288.0" y="82.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="324.0" y="82.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="0.0" y="118.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="36.0" y="118.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="72.0" y="118.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="108.0" y="118.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="144.0" y="118.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="180.0" y="118.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="216.0" y="118.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="252.0" y="118.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="288.0" y="118.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="324.0" y="118.0" width="30.0" height="30.0" rx="4" class="x"/><rect x="0.0" y="154.0" width="30.0" height="30.0" rx="4" class="a"/><rect x="36.0" y="154.0" width="30.0" height="30.0" rx="4" class="a"/><rect x="72.0" y="154.0" width="30.0" height="30.0" rx="4" class="a"/><rect x="108.0" y="154.0" width="30.0" height="30.0" rx="4" class="a"/><rect x="144.0" y="154.0" width="30.0" height="30.0" rx="4" class="a"/><rect x="180.0" y="154.0" width="30.0" height="30.0" rx="4" class="a"/><rect x="216.0" y="154.0" width="30.0" height="30.0" rx="4" class="a"/><rect x="252.0" y="154.0" width="30.0" height="30.0" rx="4" class="a"/><rect x="288.0" y="154.0" width="30.0" height="30.0" rx="4" class="a"/><rect x="324.0" y="154.0" width="30.0" height="30.0" rx="4" class="a"/><line x1="374.0" y1="10.0" x2="374.0" y2="148.0" class="br"/><text x="388.0" y="64.0" font-size="34" class="b">40</text><text x="388.0" y="88.0" font-size="15" class="m">can be cared for at home</text><text x="388.0" y="178.0" font-size="17" class="b">10 serious</text><path d="M0.0,196v6H138.0v-6" class="br"/><text x="69.0" y="222.0" font-size="14" text-anchor="middle" class="m">4 emergency</text><path d="M144.0,196v6H246.0v-6" class="br"/><text x="195.0" y="222.0" font-size="14" text-anchor="middle" class="m">3 urgent</text><path d="M252.0,196v6H354.0v-6" class="br"/><text x="303.0" y="222.0" font-size="14" text-anchor="middle" class="m">3 clinic</text></g></svg></div>
-          <figcaption>Draft knowledge base. A doctor or midwife will review every condition before real use.<span class="chart__s">Source: Corpus women's health knowledge base (draft), conditions list</span></figcaption>
+          <figcaption>Draft question bank, counted by the way each question asks. Dari and Pashto drafts exist for 1,289 of the 2,208 questions so far.</figcaption>
         </figure>
-        <figure class="chart ">
-          <h4 class="chart__t">51 danger rules, and pregnancy runs through them</h4>
-          <p class="chart__k">Of 16 emergency rules, 9 are about pregnancy or a recent birth. These fixed rules fire before any guess about the condition.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="51 danger rules, and pregnancy runs through them. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 254" role="img" aria-labelledby="danger-rules-dk-t danger-rules-dk-d" class="cc"><title id="danger-rules-dk-t">51 danger rules, and pregnancy runs through them</title><desc id="danger-rules-dk-d">Stacked bar chart of 51 danger rules. Emergency: 16 rules, 9 about pregnancy or a recent birth and 7 other. Urgent: 24 rules, 9 pregnancy and 15 other. Clinic: 11 rules, all other.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
-.cc .m{fill:var(--chart-muted,#ABA69E)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#FC622A)}
-.cc .x{fill:var(--chart-context,#6F6B66)}
-.cc .tr{fill:var(--chart-track,#4A2618)}
-.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
-</style><g transform="translate(0,4)"><rect x="0.0" y="7.0" width="12.0" height="12.0" rx="3" class="a"/><text x="20.0" y="18.0" font-size="15" class="m">Pregnancy or a recent birth</text><rect x="256.6" y="7.0" width="12.0" height="12.0" rx="3" class="x"/><text x="276.6" y="18.0" font-size="15" class="m">Other danger signs</text><line x1="130.0" y1="46.0" x2="130.0" y2="198.0" class="g"/><text x="0.0" y="77.0" font-size="17" class="b">Emergency</text><rect x="130.0" y="60.0" width="167.8" height="24.0" rx="0" class="a"/><text x="140.0" y="77.0" font-size="15" class="b tn oa">9</text><path d="M299.8,60.0h126.2a4,4 0 0 1 4,4v16.0a4,4 0 0 1 -4,4h-126.2z" class="x"/><text x="309.8" y="77.0" font-size="15" class="b tn ox">7</text><text x="440.0" y="78.0" font-size="17" class="b tn">16</text><text x="0.0" y="129.0" font-size="17" class="b">Urgent</text><rect x="130.0" y="112.0" width="167.8" height="24.0" rx="0" class="a"/><text x="140.0" y="129.0" font-size="15" class="b tn oa">9</text><path d="M299.8,112.0h276.2a4,4 0 0 1 4,4v16.0a4,4 0 0 1 -4,4h-276.2z" class="x"/><text x="309.8" y="129.0" font-size="15" class="b tn ox">15</text><text x="590.0" y="130.0" font-size="17" class="b tn">24</text><text x="0.0" y="181.0" font-size="17" class="b">Clinic</text><path d="M130.0,164.0h202.2a4,4 0 0 1 4,4v16.0a4,4 0 0 1 -4,4h-202.2z" class="x"/><text x="140.0" y="181.0" font-size="15" class="b tn ox">11</text><text x="346.2" y="182.0" font-size="17" class="b tn">11</text><text x="0.0" y="236.0" font-size="14" class="m">Danger rules by the help they call for, 51 in all</text></g></svg></div>
-          <figcaption>Draft rules. A doctor or midwife will review every rule before real use.<span class="chart__s">Source: Corpus women's health knowledge base (draft), danger rules</span></figcaption>
-        </figure>
-      </div>
-      <div class="chart-pair">
-        <figure class="chart ">
-          <h4 class="chart__t">Where the 50 conditions show up in the body</h4>
-          <p class="chart__k">Belly, vaginal and period problems lead the list, which matches the women's health focus.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="Where the 50 conditions show up in the body. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" role="img" aria-labelledby="conditions-by-area-dk-t conditions-by-area-dk-d" class="cc"><title id="conditions-by-area-dk-t">Where the 50 conditions show up in the body</title><desc id="conditions-by-area-dk-d">Bar chart of conditions per body area: belly 13, vaginal symptoms 11, periods 9, body pain 8, head 7, mood 6, tiredness 6, skin 5, urine 5, cold and throat 4, breast 3, eyes 3, legs 2, burns 1.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
-.cc .m{fill:var(--chart-muted,#ABA69E)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#FC622A)}
-.cc .x{fill:var(--chart-context,#6F6B66)}
-.cc .tr{fill:var(--chart-track,#4A2618)}
-.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
-</style><g transform="translate(0,4)"><line x1="160.0" y1="0.0" x2="160.0" y2="452.0" class="g"/><text x="148.0" y="22.0" font-size="15" text-anchor="end">Belly</text><path d="M160.0,8.0h436.0a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-436.0z" class="a"/><text x="608.0" y="22.0" font-size="15" class="b tn">13</text><text x="148.0" y="54.0" font-size="15" text-anchor="end">Vaginal symptoms</text><path d="M160.0,40.0h368.3a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-368.3z" class="a"/><text x="540.3" y="54.0" font-size="15" class="b tn">11</text><text x="148.0" y="86.0" font-size="15" text-anchor="end">Periods</text><path d="M160.0,72.0h300.6a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-300.6z" class="a"/><text x="472.6" y="86.0" font-size="15" class="b tn">9</text><text x="148.0" y="118.0" font-size="15" text-anchor="end">Body pain</text><path d="M160.0,104.0h266.8a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-266.8z" class="a"/><text x="438.8" y="118.0" font-size="15" class="b tn">8</text><text x="148.0" y="150.0" font-size="15" text-anchor="end">Head</text><path d="M160.0,136.0h232.9a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-232.9z" class="a"/><text x="404.9" y="150.0" font-size="15" class="b tn">7</text><text x="148.0" y="182.0" font-size="15" text-anchor="end">Mood</text><path d="M160.0,168.0h199.1a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-199.1z" class="a"/><text x="371.1" y="182.0" font-size="15" class="b tn">6</text><text x="148.0" y="214.0" font-size="15" text-anchor="end">Tiredness</text><path d="M160.0,200.0h199.1a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-199.1z" class="a"/><text x="371.1" y="214.0" font-size="15" class="b tn">6</text><text x="148.0" y="246.0" font-size="15" text-anchor="end">Skin</text><path d="M160.0,232.0h165.2a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-165.2z" class="a"/><text x="337.2" y="246.0" font-size="15" class="b tn">5</text><text x="148.0" y="278.0" font-size="15" text-anchor="end">Urine</text><path d="M160.0,264.0h165.2a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-165.2z" class="a"/><text x="337.2" y="278.0" font-size="15" class="b tn">5</text><text x="148.0" y="310.0" font-size="15" text-anchor="end">Cold and throat</text><path d="M160.0,296.0h131.4a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-131.4z" class="a"/><text x="303.4" y="310.0" font-size="15" class="b tn">4</text><text x="148.0" y="342.0" font-size="15" text-anchor="end">Breast</text><path d="M160.0,328.0h97.5a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-97.5z" class="a"/><text x="269.5" y="342.0" font-size="15" class="b tn">3</text><text x="148.0" y="374.0" font-size="15" text-anchor="end">Eyes</text><path d="M160.0,360.0h97.5a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-97.5z" class="a"/><text x="269.5" y="374.0" font-size="15" class="b tn">3</text><text x="148.0" y="406.0" font-size="15" text-anchor="end">Legs</text><path d="M160.0,392.0h63.7a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-63.7z" class="a"/><text x="235.7" y="406.0" font-size="15" class="b tn">2</text><text x="148.0" y="438.0" font-size="15" text-anchor="end">Burns</text><path d="M160.0,424.0h29.8a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-29.8z" class="a"/><text x="201.8" y="438.0" font-size="15" class="b tn">1</text><text x="0.0" y="482.0" font-size="14" class="m">Conditions per body area, out of 50</text></g></svg></div>
-          <figcaption>One condition can belong to more than one area, so the bars add up to more than 50.<span class="chart__s">Source: Corpus women's health knowledge base (draft), conditions list</span></figcaption>
-        </figure>
-        <figure class="chart ">
-          <h4 class="chart__t">2,208 questions, asked 14 different ways</h4>
-          <p class="chart__k">Every one of 135 symptoms has 15 to 19 questions behind it, so the device always has another way to ask.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="2,208 questions, asked 14 different ways. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" role="img" aria-labelledby="question-bank-dk-t question-bank-dk-d" class="cc"><title id="question-bank-dk-t">2,208 questions, asked 14 different ways</title><desc id="question-bank-dk-d">Bar chart of 2,208 questions by the way they ask: said another way 270, timing 243, what brings it on 219, how it feels 216, how it shows 213, how bad it is 143, how often 140, plain question 135, where it is 124, how it limits her 122, what eases it 117, daily life 103, context 95, body signs 68.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
-.cc .m{fill:var(--chart-muted,#ABA69E)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#FC622A)}
-.cc .x{fill:var(--chart-context,#6F6B66)}
-.cc .tr{fill:var(--chart-track,#4A2618)}
-.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
-</style><g transform="translate(0,4)"><line x1="210.0" y1="0.0" x2="210.0" y2="452.0" class="g"/><text x="198.0" y="22.0" font-size="15" text-anchor="end">Said another way</text><path d="M210.0,8.0h386.0a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-386.0z" class="a"/><text x="608.0" y="22.0" font-size="15" class="b tn">270</text><text x="198.0" y="54.0" font-size="15" text-anchor="end">Timing</text><path d="M210.0,40.0h347.0a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-347.0z" class="a"/><text x="569.0" y="54.0" font-size="15" class="b tn">243</text><text x="198.0" y="86.0" font-size="15" text-anchor="end">What brings it on</text><path d="M210.0,72.0h312.3a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-312.3z" class="a"/><text x="534.3" y="86.0" font-size="15" class="b tn">219</text><text x="198.0" y="118.0" font-size="15" text-anchor="end">How it feels</text><path d="M210.0,104.0h308.0a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-308.0z" class="a"/><text x="530.0" y="118.0" font-size="15" class="b tn">216</text><text x="198.0" y="150.0" font-size="15" text-anchor="end">How it shows</text><path d="M210.0,136.0h303.7a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-303.7z" class="a"/><text x="525.7" y="150.0" font-size="15" class="b tn">213</text><text x="198.0" y="182.0" font-size="15" text-anchor="end">How bad it is</text><path d="M210.0,168.0h202.6a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-202.6z" class="a"/><text x="424.6" y="182.0" font-size="15" class="b tn">143</text><text x="198.0" y="214.0" font-size="15" text-anchor="end">How often</text><path d="M210.0,200.0h198.2a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-198.2z" class="a"/><text x="420.2" y="214.0" font-size="15" class="b tn">140</text><text x="198.0" y="246.0" font-size="15" text-anchor="end">Plain question</text><path d="M210.0,232.0h191.0a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-191.0z" class="a"/><text x="413.0" y="246.0" font-size="15" class="b tn">135</text><text x="198.0" y="278.0" font-size="15" text-anchor="end">Where it is</text><path d="M210.0,264.0h175.1a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-175.1z" class="a"/><text x="397.1" y="278.0" font-size="15" class="b tn">124</text><text x="198.0" y="310.0" font-size="15" text-anchor="end">How it limits her</text><path d="M210.0,296.0h172.2a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-172.2z" class="a"/><text x="394.2" y="310.0" font-size="15" class="b tn">122</text><text x="198.0" y="342.0" font-size="15" text-anchor="end">What eases it</text><path d="M210.0,328.0h165.0a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-165.0z" class="a"/><text x="387.0" y="342.0" font-size="15" class="b tn">117</text><text x="198.0" y="374.0" font-size="15" text-anchor="end">Daily life</text><path d="M210.0,360.0h144.8a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-144.8z" class="a"/><text x="366.8" y="374.0" font-size="15" class="b tn">103</text><text x="198.0" y="406.0" font-size="15" text-anchor="end">Context</text><path d="M210.0,392.0h133.2a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-133.2z" class="a"/><text x="355.2" y="406.0" font-size="15" class="b tn">95</text><text x="198.0" y="438.0" font-size="15" text-anchor="end">Body signs</text><path d="M210.0,424.0h94.2a4,4 0 0 1 4,4v10.0a4,4 0 0 1 -4,4h-94.2z" class="a"/><text x="316.2" y="438.0" font-size="15" class="b tn">68</text><text x="0.0" y="482.0" font-size="14" class="m">Questions by the way they ask, 2,208 in all, covering 135 symptoms</text></g></svg></div>
-          <figcaption>Draft question bank awaiting doctor review. Dari and Pashto drafts exist for 1,289 of the 2,208 questions so far.<span class="chart__s">Source: Corpus question bank (draft)</span></figcaption>
-        </figure>
-      </div>
+      </article>
     </div>
-  </section>
-
-  <section class="band" data-theme="dark" id="ai" aria-labelledby="ai-title">
-    <div class="wrap stack stack-lg">
-      <div class="grid">
-        <div class="col-1-5 stack">
-          <h2 class="h2" id="ai-title">An AI that reads her own words</h2>
-          <div class="prose">
-            <p>A woman may not answer “yes” or “no”. She may say her heart is on fire, or that she is fine, thank God.</p>
-            <p>A small language model, Qwen3-4B fine-tuned for this job and shrunk to run through llama.cpp, reads each answer as yes, no or unclear. It runs on the kiosk itself and takes about 2 to 5 seconds per answer.</p>
-            <p>It handled all 50 hand-written test patients correctly. It also read 97 of 97 severity answers, including number words in Dari and Pashto.</p>
-          </div>
-        </div>
-        <div class="col-7-12 stack">
-          <div class="dotgrids">
-            <div class="dotgrid">
-            <p class="dotgrid__value">50/50</p>
-            <div class="dots" role="img" aria-label="hand-written test patients handled correctly"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <p class="dotgrid__label">hand-written test patients handled correctly</p>
-          </div>
-            <div class="dotgrid">
-            <p class="dotgrid__value">97/97</p>
-            <div class="dots" role="img" aria-label="severity answers read correctly, number words included"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <p class="dotgrid__label">severity answers read correctly, number words included</p>
-          </div>
-          </div>
-        </div>
-      </div>
-      <div class="chart-block">
-        <figure class="chart chart--solo">
-          <h3 class="chart__t">Fewer mistakes on patients written by hand</h3>
-          <p class="chart__k">On 30 new hand-written patients the current model made 8 listening mistakes, down from 23, and got all 30 results right.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="Fewer mistakes on patients written by hand. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 328" role="img" aria-labelledby="handwritten-patients-dk-t handwritten-patients-dk-d" class="cc"><title id="handwritten-patients-dk-t">Fewer mistakes on patients written by hand</title><desc id="handwritten-patients-dk-d">Dot chart of listening mistakes, earlier model v6 versus current model v7. 30 new patients: 23 mistakes down to 8, 30 of 30 results right. 8 patients typed in Latin letters: 30 down to 13, 7 of 8 right. First 20 patients: 2 mistakes in both, 20 of 20 right.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
-.cc .m{fill:var(--chart-muted,#ABA69E)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#FC622A)}
-.cc .x{fill:var(--chart-context,#6F6B66)}
-.cc .tr{fill:var(--chart-track,#4A2618)}
-.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
-</style><g transform="translate(0,4)"><circle cx="6.0" cy="13.0" r="6" class="x ring"/><text x="20.0" y="18.0" font-size="15" class="m">Earlier model (v6)</text><circle cx="192.4" cy="13.0" r="6" class="a ring"/><text x="206.4" y="18.0" font-size="15" class="m">Current model (v7)</text><line x1="230.0" y1="50.0" x2="230.0" y2="268.0" class="g"/><text x="230.0" y="288.0" font-size="14" text-anchor="middle" class="m tn">0</text><line x1="320.0" y1="50.0" x2="320.0" y2="268.0" class="g"/><text x="320.0" y="288.0" font-size="14" text-anchor="middle" class="m tn">10</text><line x1="410.0" y1="50.0" x2="410.0" y2="268.0" class="g"/><text x="410.0" y="288.0" font-size="14" text-anchor="middle" class="m tn">20</text><line x1="500.0" y1="50.0" x2="500.0" y2="268.0" class="g"/><text x="500.0" y="288.0" font-size="14" text-anchor="middle" class="m tn">30</text><text x="634.0" y="66.0" font-size="14" text-anchor="end" class="m">Right result</text><text x="634.0" y="84.0" font-size="14" text-anchor="end" class="m">with v7</text><text x="0.0" y="116.0" font-size="17" class="b">30 new patients</text><text x="0.0" y="135.0" font-size="14" class="m">Dari, Pashto, English</text><line x1="311.0" y1="122.0" x2="428.0" y2="122.0" class="ln"/><circle cx="437.0" cy="122.0" r="7" class="x ring"/><text x="437.0" y="106.0" font-size="15" text-anchor="middle" class="m">23</text><circle cx="302.0" cy="122.0" r="7" class="a ring"/><text x="302.0" y="106.0" font-size="17" text-anchor="middle" class="b">8</text><text x="634.0" y="127.0" font-size="17" text-anchor="end" class="b tn">30 of 30</text><text x="0.0" y="176.0" font-size="17" class="b">8 typed in Latin letters</text><text x="0.0" y="195.0" font-size="14" class="m">how many people text</text><line x1="356.0" y1="182.0" x2="491.0" y2="182.0" class="ln"/><circle cx="500.0" cy="182.0" r="7" class="x ring"/><text x="500.0" y="166.0" font-size="15" text-anchor="middle" class="m">30</text><circle cx="347.0" cy="182.0" r="7" class="a ring"/><text x="347.0" y="166.0" font-size="17" text-anchor="middle" class="b">13</text><text x="634.0" y="187.0" font-size="17" text-anchor="end" class="b tn">7 of 8</text><text x="0.0" y="236.0" font-size="17" class="b">First 20 patients</text><text x="0.0" y="255.0" font-size="14" class="m">Dari, Pashto, English</text><circle cx="248.0" cy="242.0" r="7" class="a ring"/><text x="262.0" y="247.0" font-size="15" class="m">2 in both</text><text x="634.0" y="247.0" font-size="17" text-anchor="end" class="b tn">20 of 20</text><text x="500.0" y="312.0" font-size="14" text-anchor="end" class="m">Listening mistakes, count</text></g></svg></div>
-          <figcaption>58 patient conversations written by hand with wording never seen in training. Every emergency and urgent case was right on v7.<span class="chart__s">Source: Corpus listener v7 test report, 7 November 2026</span></figcaption>
-        </figure>
-      </div>
-      <div class="chart-pair">
-        <figure class="chart ">
-          <h4 class="chart__t">The listener understands answers in all three languages</h4>
-          <p class="chart__k">On 600 sentences with wording it never saw, the listener read the yes or no right at least 94% of the time in every language.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="The listener understands answers in all three languages. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" aria-labelledby="listener-languages-dk-t listener-languages-dk-d" class="cc"><title id="listener-languages-dk-t">The listener understands answers in all three languages</title><desc id="listener-languages-dk-d">Two small bar charts by language. Yes or no read right: English 100%, Dari 97.7%, Pashto 94.1%. Body area read right: English 100%, Dari 89.7%, Pashto 93.4%.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
-.cc .m{fill:var(--chart-muted,#ABA69E)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#FC622A)}
-.cc .x{fill:var(--chart-context,#6F6B66)}
-.cc .tr{fill:var(--chart-track,#4A2618)}
-.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
-</style><g transform="translate(0,4)"><text x="120.0" y="18.0" font-size="15" class="m">Yes or no read right</text><line x1="120.0" y1="34.0" x2="120.0" y2="196.0" class="g"/><path d="M120.0,50.0h174.0a4,4 0 0 1 4,4v14.0a4,4 0 0 1 -4,4h-174.0z" class="a"/><text x="306.0" y="67.0" font-size="16" class="b tn">100%</text><path d="M120.0,102.0h169.9a4,4 0 0 1 4,4v14.0a4,4 0 0 1 -4,4h-169.9z" class="a"/><text x="301.9" y="119.0" font-size="16" class="b tn">97.7%</text><path d="M120.0,154.0h163.5a4,4 0 0 1 4,4v14.0a4,4 0 0 1 -4,4h-163.5z" class="a"/><text x="295.5" y="171.0" font-size="16" class="b tn">94.1%</text><text x="400.0" y="18.0" font-size="15" class="m">Body area read right</text><line x1="400.0" y1="34.0" x2="400.0" y2="196.0" class="g"/><path d="M400.0,50.0h174.0a4,4 0 0 1 4,4v14.0a4,4 0 0 1 -4,4h-174.0z" class="a"/><text x="586.0" y="67.0" font-size="16" class="b tn">100%</text><path d="M400.0,102.0h155.7a4,4 0 0 1 4,4v14.0a4,4 0 0 1 -4,4h-155.7z" class="a"/><text x="567.7" y="119.0" font-size="16" class="b tn">89.7%</text><path d="M400.0,154.0h162.3a4,4 0 0 1 4,4v14.0a4,4 0 0 1 -4,4h-162.3z" class="a"/><text x="574.3" y="171.0" font-size="16" class="b tn">93.4%</text><text x="0.0" y="67.0" font-size="17" class="b">English</text><text x="0.0" y="119.0" font-size="17" class="b">Dari</text><text x="0.0" y="171.0" font-size="17" class="b">Pashto</text><text x="0.0" y="232.0" font-size="14" class="m">Out of 600 test sentences with wording the listener never saw</text></g></svg></div>
-          <figcaption>Synthetic test sentences. Dari and Pashto translations are drafts until native speakers review them.<span class="chart__s">Source: Corpus listener error tables, Table 1 (600 unseen sentences)</span></figcaption>
-        </figure>
-        <figure class="chart ">
-          <h4 class="chart__t">Why the translator was dropped</h4>
-          <p class="chart__k">Reading Dari and Pashto directly beat translating to English first. The body area was right 89.7% of the time against 69.2% in Dari, and 93.4% against 59.2% in Pashto.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="Why the translator was dropped. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 296" role="img" aria-labelledby="translator-test-dk-t translator-test-dk-d" class="cc"><title id="translator-test-dk-t">Why the translator was dropped</title><desc id="translator-test-dk-d">Paired bar chart. Share of answers where the body area was read right. Dari: 89.7% when read directly, 69.2% when translated to English first. Pashto: 93.4% directly, 59.2% translated first.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
-.cc .m{fill:var(--chart-muted,#ABA69E)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#FC622A)}
-.cc .x{fill:var(--chart-context,#6F6B66)}
-.cc .tr{fill:var(--chart-track,#4A2618)}
-.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
-</style><g transform="translate(0,4)"><rect x="0.0" y="7.0" width="12.0" height="12.0" rx="3" class="a"/><text x="20.0" y="18.0" font-size="15" class="m">Read Dari or Pashto directly</text><rect x="264.4" y="7.0" width="12.0" height="12.0" rx="3" class="x"/><text x="284.4" y="18.0" font-size="15" class="m">Translated to English first</text><line x1="120.0" y1="44.0" x2="120.0" y2="236.0" class="g"/><text x="120.0" y="256.0" font-size="14" text-anchor="middle" class="m tn">0%</text><line x1="232.5" y1="44.0" x2="232.5" y2="236.0" class="g"/><text x="232.5" y="256.0" font-size="14" text-anchor="middle" class="m tn">25%</text><line x1="345.0" y1="44.0" x2="345.0" y2="236.0" class="g"/><text x="345.0" y="256.0" font-size="14" text-anchor="middle" class="m tn">50%</text><line x1="457.5" y1="44.0" x2="457.5" y2="236.0" class="g"/><text x="457.5" y="256.0" font-size="14" text-anchor="middle" class="m tn">75%</text><line x1="570.0" y1="44.0" x2="570.0" y2="236.0" class="g"/><text x="570.0" y="256.0" font-size="14" text-anchor="middle" class="m tn">100%</text><text x="0.0" y="98.0" font-size="17" class="b">Dari</text><path d="M120.0,70.0h399.7a4,4 0 0 1 4,4v14.0a4,4 0 0 1 -4,4h-399.7z" class="a"/><text x="531.7" y="87.0" font-size="16" class="b tn">89.7%</text><path d="M120.0,98.0h307.4a4,4 0 0 1 4,4v14.0a4,4 0 0 1 -4,4h-307.4z" class="x"/><text x="439.4" y="115.0" font-size="16" class="m tn">69.2%</text><text x="0.0" y="178.0" font-size="17" class="b">Pashto</text><path d="M120.0,150.0h416.3a4,4 0 0 1 4,4v14.0a4,4 0 0 1 -4,4h-416.3z" class="a"/><text x="548.3" y="167.0" font-size="16" class="b tn">93.4%</text><path d="M120.0,178.0h262.4a4,4 0 0 1 4,4v14.0a4,4 0 0 1 -4,4h-262.4z" class="x"/><text x="394.4" y="195.0" font-size="16" class="m tn">59.2%</text><text x="570.0" y="280.0" font-size="14" text-anchor="end" class="m">Body area read right, 600 unseen test sentences</text></g></svg></div>
-          <figcaption>Synthetic sentences with wording the model never saw in training.<span class="chart__s">Source: Corpus listener error tables, translator test, November 2026</span></figcaption>
-        </figure>
-      </div>
-      <p class="fine">Reading Dari and Pashto directly beat translating them to English first, so the kiosk reads every answer in the language she spoke.</p>
-    </div>
-  </section>
-
-  <section class="band band--flush-top" data-theme="dark" id="heard" aria-labelledby="heard-title">
-    <div class="wrap">
-      <div class="grid chart-block">
-        <div class="col-1-5 stack">
-          <h2 class="h2" id="heard-title">Measuring when the kiosk mishears</h2>
-          <div class="prose">
-            <p>Speech recognition still makes mistakes, and so does the AI that reads the answers. Arsalan tested the listener on figurative Pashto and found it heard about one in five answers that meant “no” as “yes”.</p>
-            <p>Published research systems treat what the AI heard as the truth. His research project, HEARD (Hearing-Error-Aware Robust Decisions for Spoken Triage), treats it as a measured, noisy signal. He measured the listener’s errors on 4,782 real Dari, Pashto and English answer sentences, then built those error rates into the engine and the way it chooses questions.</p>
-            <p>On simulated patients, HEARD cut missed serious cases in Pashto from 12.5% to 0.5%. The right first diagnosis rose from 76.6% to 89.4%, with no bigger model.</p>
-          </div>
-          <div class="limit">
-            <p><strong>One part did not work, and the paper says so.</strong> In a 6,000-patient replication, the new question-choosing rule did not beat the best existing one. The next fix is in the listener itself, with better training data and question wording.</p>
-          </div>
-        </div>
-        <div class="col-7-12">
-          <figure class="chart ">
-          <h3 class="chart__t">HEARD cut missed serious cases in Pashto</h3>
-          <p class="chart__k">With the sentence listener, missed serious cases fell from 12.5% to 0.5%. With the Qwen listener, they fell from 9.3% to 0.7%.</p>
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="HEARD cut missed serious cases in Pashto. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" aria-labelledby="heard-r-t heard-r-d" class="cc"><title id="heard-r-t">HEARD cut missed serious cases in Pashto</title><desc id="heard-r-d">Dot chart of missed serious cases on simulated Pashto patients. With the sentence listener: 12.5% without HEARD, 0.5% with HEARD. With the Qwen listener: 9.3% without HEARD, 0.7% with HEARD.</desc><g transform="translate(0,4)"><circle cx="6" cy="13" r="6" class="x ring"/><text x="20" y="18" font-size="15" class="m">Without HEARD</text><circle cx="153" cy="13" r="6" class="a ring"/><text x="167" y="18" font-size="15" class="m">With HEARD</text><line x1="200.0" y1="48" x2="200.0" y2="196" class="g"/><text x="200.0" y="216" font-size="14" text-anchor="middle" class="m tn">0%</text><line x1="336.7" y1="48" x2="336.7" y2="196" class="g"/><text x="336.7" y="216" font-size="14" text-anchor="middle" class="m tn">5%</text><line x1="473.3" y1="48" x2="473.3" y2="196" class="g"/><text x="473.3" y="216" font-size="14" text-anchor="middle" class="m tn">10%</text><line x1="610.0" y1="48" x2="610.0" y2="196" class="g"/><text x="610.0" y="216" font-size="14" text-anchor="middle" class="m tn">15%</text><text x="0" y="80" font-size="17" class="b">Pashto</text><text x="0" y="99" font-size="14" class="m">sentence listener</text><line x1="222.7" y1="86" x2="532.7" y2="86" class="ln"/><circle cx="541.7" cy="86" r="7" class="x ring"/><circle cx="213.7" cy="86" r="7" class="a ring"/><text x="541.7" y="70" font-size="15" text-anchor="middle" class="m tn">12.5%</text><text x="227.7" y="72" font-size="17" class="b tn">0.5%</text><text x="0" y="156" font-size="17" class="b">Pashto</text><text x="0" y="175" font-size="14" class="m">Qwen listener</text><line x1="228.1" y1="162" x2="445.2" y2="162" class="ln"/><circle cx="454.2" cy="162" r="7" class="x ring"/><circle cx="219.1" cy="162" r="7" class="a ring"/><text x="454.2" y="146" font-size="15" text-anchor="middle" class="m tn">9.3%</text><text x="233.1" y="148" font-size="17" class="b tn">0.7%</text><text x="610" y="240" font-size="14" text-anchor="end" class="m">Missed serious cases, lower is better</text></g></svg></div>
-          <dl class="meters" style="margin-block-start:var(--space-6)">
-            <div class="meter" style="--v:76.6%"><dt class="meter__label">Right first diagnosis, without HEARD</dt><dd class="meter__value">76.6%</dd></div>
-            <div class="meter" style="--v:89.4%"><dt class="meter__label">Right first diagnosis, with HEARD</dt><dd class="meter__value">89.4%</dd></div>
-          </dl>
-          <figcaption>Simulated patients. The listener’s error rates were measured on 4,782 real Dari, Pashto and English answer sentences.<span class="chart__s">Source: HEARD research paper, November 2026</span></figcaption>
-        </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--flush-top" data-theme="dark" id="status" aria-labelledby="status-title">
-    <div class="wrap stack stack-lg">
-      <div class="grid chart-block">
-        <div class="col-1-5 stack">
-          <h2 class="h2" id="status-title">Where the results stand</h2>
-          <p class="muted">Every result on this page comes from public test sets or simulated patients. The right-hand column is the work between here and a woman using the kiosk.</p>
-          <div class="cluster">
-            <a class="btn btn--solid" href="/donate.html">Fund the first kiosk <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--line" href="/next-steps.html">See the roadmap</a>
-          </div>
-        </div>
-        <div class="col-7-12">
-          <table class="status">
-            <thead><tr><th scope="col"><span aria-hidden="true"></span>Done</th><th scope="col"><span aria-hidden="true"></span>Next</th></tr></thead>
-            <tbody>
-              <tr><td>Speech recognition retrained for Pashto and Dari</td><td>Tests on recorded speech from Afghan women, with ethics review</td></tr>
-              <tr><td>Engine with 50 conditions and 51 danger rules</td><td>Doctor or midwife review of every rule and line of advice</td></tr>
-              <tr><td>On-device AI tested on 50 hand-written patients</td><td>Native-speaker review of the Dari and Pashto</td></tr>
-              <tr><td>HEARD research paper written, November 2026</td><td>Supervised pilot, planned for February 2027</td></tr>
-              <tr><td>Kiosk CAD and parts list</td><td>Build the first kiosk, about $930</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--tight" data-theme="dark" aria-label="Next page">
-    <div class="wrap">
-      <a class="next-page" href="/language.html"><span>Next: Her language</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-  </section>
-
-
-  <div class="weave weave--small" data-theme="dark" aria-hidden="true" style="--weave-to:var(--madder-600)">
-    <div class="weave__row" style="--i:0;--n:2"></div>
-    <div class="weave__row" style="--i:1;--n:4"></div>
   </div>
-  <section class="band cta-band" data-theme="madder" aria-labelledby="cta-title">
-    <div class="wrap">
-      <div class="grid" style="align-items:end">
-        <h2 class="cta-band__title col-1-7" id="cta-title">Help us put the first kiosk in a clinic</h2>
-        <div class="col-8-12 stack">
-          <p class="cta-band__body">Corpus Medtech is raising money for its first pilot kiosk and the clinical review that must come before it. If you fund health work in Afghanistan, run a women’s clinic, or speak Dari or Pashto and want to review the wording, we want to hear from you.</p>
-          <div class="cluster">
-            <a class="btn btn--solid" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--line" href="/donate.html#contact">Contact the founder</a>
-          </div>
-          <p class="cta-band__fine">Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
+</section>
+
+<!-- ===== Speech ===== -->
+<section class="section section--rule" id="speech" aria-labelledby="speech-title">
+  <div class="wrap">
+    <div class="split split--top">
+      <div class="stack">
+        <h2 id="speech-title" data-reveal>Teaching speech recognition Pashto</h2>
+        <div class="prose" data-reveal style="--i:1">
+          <p>Off the shelf, OpenAI's Whisper got 96% of Pashto words wrong, far too many to use. Founder Arsalan Amiri retrained the small Whisper model on about 100,000 Pashto clips from Mozilla Common Voice, on one home PC, at about four hours per run.</p>
+          <p>On the same public test set, FLEURS, Pashto word errors fell from 96% to 42%. On Pashto recordings the model had never heard, from Common Voice, it got 22% wrong. Dari errors fell from 55% to 17%.</p>
+          <p><strong>42% is still a lot of wrong words.</strong> That is why the AI never decides what is wrong with her, and why the research further down this page measures what happens when Jasmine mishears.</p>
         </div>
       </div>
+      <article class="chart-card" data-reveal style="--i:1">
+        <h3>Word errors, before and after retraining</h3>
+        <figure class="chart" data-grow>
+          <ul class="key">
+            <li><i class="is-before" aria-hidden="true"></i><span>Whisper off the shelf</span></li>
+            <li><i aria-hidden="true"></i><span>After retraining</span></li>
+          </ul>
+          <div class="bars" role="img" aria-label="Word error rate, lower is better. Pashto on the FLEURS test: 96.3% off the shelf, 42.4% after retraining. Pashto on unseen Common Voice recordings: 22.2% after retraining. Dari on the FLEURS test: 54.7% off the shelf, 16.6% after retraining.">
+            <div class="bars__group">
+              <p class="bars__title">Pashto, FLEURS test set</p>
+              <div class="bar bar--before"><span class="bar__label">Off the shelf</span><span class="bar__track"><span class="bar__fill" style="--v:96.3;--i:0"></span></span><span class="bar__value">96.3%</span></div>
+              <div class="bar bar--accent"><span class="bar__label">Retrained</span><span class="bar__track"><span class="bar__fill" style="--v:42.4;--i:1"></span></span><span class="bar__value">42.4%</span></div>
+            </div>
+            <div class="bars__group">
+              <p class="bars__title">Pashto, unseen Common Voice recordings</p>
+              <div class="bar"><span class="bar__label">Retrained</span><span class="bar__track"><span class="bar__fill" style="--v:22.2;--i:2"></span></span><span class="bar__value">22.2%</span></div>
+            </div>
+            <div class="bars__group">
+              <p class="bars__title">Dari, FLEURS test set</p>
+              <div class="bar bar--before"><span class="bar__label">Off the shelf</span><span class="bar__track"><span class="bar__fill" style="--v:54.7;--i:3"></span></span><span class="bar__value">54.7%</span></div>
+              <div class="bar"><span class="bar__label">Retrained</span><span class="bar__track"><span class="bar__fill" style="--v:16.6;--i:4"></span></span><span class="bar__value">16.6%</span></div>
+            </div>
+          </div>
+          <figcaption>Word error rate on public test sets, lower is better. Google FLEURS; Mozilla Common Voice held-out clips.</figcaption>
+        </figure>
+      </article>
     </div>
-  </section>
-  <div class="weave weave--small" data-theme="madder" aria-hidden="true" style="--weave-to:var(--wool-950)">
-    <div class="weave__row" style="--i:0;--n:2"></div>
-    <div class="weave__row" style="--i:1;--n:4"></div>
+    <p class="note note--line mt-7" data-reveal><strong>Two test sets, kept apart.</strong> The 96% and the 42% come from the same FLEURS recordings. The 22% comes from different recordings, so it gets its own row and is never set against the 96%.</p>
   </div>
+</section>
 
+<!-- ===== On-device AI ===== -->
+<section class="section section--rule" id="ai" aria-labelledby="ai-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 id="ai-title">An AI that reads her own words</h2>
+      <p class="lead">A woman may not answer yes or no. She may say her heart is on fire, or that she is fine, thank God.</p>
+    </div>
+    <div class="prose" data-reveal>
+      <p>A small language model, Qwen3-4B fine-tuned for this job and run through llama.cpp, reads each answer as yes, no or unclear. It is built to run inside the box, at an estimated 2 to 5 seconds per answer on the Jetson.</p>
+      <p>It handled all 50 hand-written test patients correctly, and it read 97 of 97 severity answers, number words in Dari and Pashto included.</p>
+    </div>
+
+    <div class="chart-grid chart-grid--2 mt-7">
+      <article class="chart-card" data-reveal>
+        <h3>50 of 50 hand-written test patients</h3>
+        <p>One dot is one test. The single grey dot is a patient who typed Pashto in Latin letters and was told to see a clinic, the safe direction.</p>
+        <figure class="chart">
+          <div class="dotgrid-row">
+            <div class="dotgrid-row__label"><span>Test patients handled</span><b>50 of 50</b></div>
+            <div class="dotgrid" style="--cols:25;--max:100%" role="img" aria-label="50 of 50 hand-written test patients handled correctly."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="dotgrid-row">
+            <div class="dotgrid-row__label"><span>Severity answers read</span><b>97 of 97</b></div>
+            <div class="dotgrid" style="--cols:25;--max:100%" role="img" aria-label="97 of 97 severity answers read correctly."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="dotgrid-row">
+            <div class="dotgrid-row__label"><span>Patients typed in Latin letters</span><b>7 of 8</b></div>
+            <div class="dotgrid" style="--cols:25;--max:100%" role="img" aria-label="7 of 8 patients typed in Latin letters handled correctly."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-empty"></i></div>
+          </div>
+          <figcaption>58 hand-written patient conversations, with wording never seen in training. Every emergency and urgent case was right. Corpus listener test report, 7 November 2026.</figcaption>
+        </figure>
+      </article>
+      <article class="chart-card" data-reveal style="--i:1">
+        <h3>Fewer listening mistakes than the model before it</h3>
+        <p>On 30 new hand-written patients the current model made 8 listening mistakes, down from 23. Latin-letter typing is still the weak spot.</p>
+        <figure class="chart" data-grow>
+          <ul class="key">
+            <li><i class="is-before" aria-hidden="true"></i><span>Earlier model</span></li>
+            <li><i aria-hidden="true"></i><span>Current model</span></li>
+          </ul>
+          <div class="bars" role="img" aria-label="Listening mistakes, earlier model against current model. 30 new patients: 23 down to 8. 8 patients typed in Latin letters: 30 down to 13. First 20 patients: 2 in both.">
+            <div class="bars__group">
+              <p class="bars__title">30 new patients</p>
+              <div class="bar bar--before"><span class="bar__label">Earlier</span><span class="bar__track"><span class="bar__fill" style="--v:76.7;--i:0"></span></span><span class="bar__value">23</span></div>
+              <div class="bar"><span class="bar__label">Current</span><span class="bar__track"><span class="bar__fill" style="--v:26.7;--i:1"></span></span><span class="bar__value">8</span></div>
+            </div>
+            <div class="bars__group">
+              <p class="bars__title">8 patients typed in Latin letters</p>
+              <div class="bar bar--before"><span class="bar__label">Earlier</span><span class="bar__track"><span class="bar__fill" style="--v:100;--i:2"></span></span><span class="bar__value">30</span></div>
+              <div class="bar"><span class="bar__label">Current</span><span class="bar__track"><span class="bar__fill" style="--v:43.3;--i:3"></span></span><span class="bar__value">13</span></div>
+            </div>
+            <div class="bars__group">
+              <p class="bars__title">First 20 patients</p>
+              <div class="bar bar--before"><span class="bar__label">Earlier</span><span class="bar__track"><span class="bar__fill" style="--v:6.7;--i:4"></span></span><span class="bar__value">2</span></div>
+              <div class="bar"><span class="bar__label">Current</span><span class="bar__track"><span class="bar__fill" style="--v:6.7;--i:5"></span></span><span class="bar__value">2</span></div>
+            </div>
+          </div>
+          <figcaption>Listening mistakes across each set of conversations, fewer is better. Corpus listener test report, 7 November 2026.</figcaption>
+        </figure>
+      </article>
+    </div>
+    <div class="chart-grid chart-grid--2">
+      <article class="chart-card" data-reveal>
+        <h3>It reads all three languages</h3>
+        <p>On 600 sentences with wording it had never seen, the listener read the yes or no right at least 94% of the time in every language. Finding the body area in Dari was its weakest score.</p>
+        <figure class="chart" data-grow>
+          <div class="bars" role="img" aria-label="Listener accuracy by language. Yes or no read right: English 100%, Dari 97.7%, Pashto 94.1%. Body area read right: English 100%, Dari 89.7%, Pashto 93.4%.">
+            <div class="bars__group">
+              <p class="bars__title">Yes or no read right</p>
+              <div class="bar"><span class="bar__label">English</span><span class="bar__track"><span class="bar__fill" style="--v:100;--i:0"></span></span><span class="bar__value">100%</span></div>
+              <div class="bar"><span class="bar__label">Dari</span><span class="bar__track"><span class="bar__fill" style="--v:97.7;--i:1"></span></span><span class="bar__value">97.7%</span></div>
+              <div class="bar"><span class="bar__label">Pashto</span><span class="bar__track"><span class="bar__fill" style="--v:94.1;--i:2"></span></span><span class="bar__value">94.1%</span></div>
+            </div>
+            <div class="bars__group">
+              <p class="bars__title">Body area read right</p>
+              <div class="bar"><span class="bar__label">English</span><span class="bar__track"><span class="bar__fill" style="--v:100;--i:3"></span></span><span class="bar__value">100%</span></div>
+              <div class="bar bar--accent"><span class="bar__label">Dari</span><span class="bar__track"><span class="bar__fill" style="--v:89.7;--i:4"></span></span><span class="bar__value">89.7%</span></div>
+              <div class="bar"><span class="bar__label">Pashto</span><span class="bar__track"><span class="bar__fill" style="--v:93.4;--i:5"></span></span><span class="bar__value">93.4%</span></div>
+            </div>
+          </div>
+          <figcaption>600 synthetic sentences with unseen wording, run on an earlier version of the listener. The Dari and Pashto text is a draft until native speakers review it.</figcaption>
+        </figure>
+      </article>
+      <article class="chart-card" data-reveal style="--i:1">
+        <h3>Reading directly beats translating first</h3>
+        <p>An earlier design translated Dari and Pashto into English before reading them. Reading her words directly was right far more often, so the translator was dropped.</p>
+        <figure class="chart" data-grow>
+          <ul class="key">
+            <li><i aria-hidden="true"></i><span>Read directly</span></li>
+            <li><i class="is-before" aria-hidden="true"></i><span>Translated to English first</span></li>
+          </ul>
+          <div class="bars" role="img" aria-label="Share of answers where the body area was read right. Dari: 89.7% read directly, 69.2% translated to English first. Pashto: 93.4% read directly, 59.2% translated first.">
+            <div class="bars__group">
+              <p class="bars__title">Dari</p>
+              <div class="bar"><span class="bar__label">Direct</span><span class="bar__track"><span class="bar__fill" style="--v:89.7;--i:0"></span></span><span class="bar__value">89.7%</span></div>
+              <div class="bar bar--before"><span class="bar__label">Translated</span><span class="bar__track"><span class="bar__fill" style="--v:69.2;--i:1"></span></span><span class="bar__value">69.2%</span></div>
+            </div>
+            <div class="bars__group">
+              <p class="bars__title">Pashto</p>
+              <div class="bar"><span class="bar__label">Direct</span><span class="bar__track"><span class="bar__fill" style="--v:93.4;--i:2"></span></span><span class="bar__value">93.4%</span></div>
+              <div class="bar bar--before"><span class="bar__label">Translated</span><span class="bar__track"><span class="bar__fill" style="--v:59.2;--i:3"></span></span><span class="bar__value">59.2%</span></div>
+            </div>
+          </div>
+          <figcaption>Share of answers where the body area was read right. Synthetic sentences with wording the model never saw in training. Translator test, November 2026.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HEARD research ===== -->
+<section class="section section--rule" id="heard" aria-labelledby="heard-title">
+  <div class="wrap">
+    <div class="split split--top">
+      <h2 id="heard-title" data-reveal>Measuring when Jasmine mishears</h2>
+      <div class="prose" data-reveal style="--i:1">
+        <p>Speech recognition still makes mistakes, and so does the AI that reads the answers. On figurative Pashto, the listener heard about one in five answers that meant "no" as "yes". Every diagnosis system in the 60 papers we reviewed, AMIE and MediQ included, treats what the AI heard as what she said.</p>
+        <p>Arsalan's research project, HEARD (Hearing-Error-Aware Robust Decisions for Spoken Triage), treats it as a noisy signal with measured error rates. He measured those errors on 4,782 real Dari, Pashto and English answer sentences, then built them into the engine and the way it chooses questions.</p>
+        <p>On simulated Pashto patients, missed serious cases fell from 12.5% to 0.5%, and the right first diagnosis rose from 76.6% to 89.4%, with no bigger model.</p>
+      </div>
+    </div>
+
+    <div class="chart-grid chart-grid--3 mt-7">
+      <article class="chart-card" data-reveal>
+        <h3>One "no" in five, heard as "yes"</h3>
+        <p>The mistake HEARD was built around: a figurative Pashto answer that means no, read as yes.</p>
+        <figure class="chart">
+          <div class="dotgrid" style="--cols:5;--max:11rem" role="img" aria-label="About one in five figurative Pashto answers that meant no was heard as yes."><i></i><i></i><i></i><i></i><i class="is-accent"></i></div>
+          <figcaption>Figurative Pashto answers, before HEARD. HEARD research paper, November 2026.</figcaption>
+        </figure>
+      </article>
+      <article class="chart-card" data-reveal style="--i:1">
+        <h3>Missed serious cases fell</h3>
+        <p>With the measured error rates built in, far fewer serious cases slipped through, on both listeners tested.</p>
+        <figure class="chart" data-grow>
+          <div class="bars" role="img" aria-label="Missed serious cases on simulated Pashto patients, lower is better. Sentence listener: 12.5% before HEARD, 0.5% with HEARD. Qwen listener: 9.3% before, 0.7% with HEARD.">
+            <div class="bars__group">
+              <p class="bars__title">Sentence listener</p>
+              <div class="bar bar--before"><span class="bar__label">Before</span><span class="bar__track"><span class="bar__fill" style="--v:83.3;--i:0"></span></span><span class="bar__value">12.5%</span></div>
+              <div class="bar bar--accent"><span class="bar__label">With HEARD</span><span class="bar__track"><span class="bar__fill" style="--v:3.3;--i:1"></span></span><span class="bar__value">0.5%</span></div>
+            </div>
+            <div class="bars__group">
+              <p class="bars__title">Qwen listener</p>
+              <div class="bar bar--before"><span class="bar__label">Before</span><span class="bar__track"><span class="bar__fill" style="--v:62;--i:2"></span></span><span class="bar__value">9.3%</span></div>
+              <div class="bar"><span class="bar__label">With HEARD</span><span class="bar__track"><span class="bar__fill" style="--v:4.7;--i:3"></span></span><span class="bar__value">0.7%</span></div>
+            </div>
+          </div>
+          <figcaption>Simulated Pashto patients, lower is better. Bars drawn on a scale of 0 to 15%. HEARD research paper, November 2026.</figcaption>
+        </figure>
+      </article>
+      <article class="chart-card" data-reveal style="--i:2">
+        <h3>Right first diagnosis rose</h3>
+        <p>The same change named the right condition first more often, with no bigger model.</p>
+        <figure class="chart" data-grow>
+          <div class="bars" role="img" aria-label="Right first diagnosis on simulated Pashto patients: 76.6% before HEARD, 89.4% with HEARD.">
+            <div class="bars__group">
+              <p class="bars__title">Right condition named first</p>
+              <div class="bar bar--before"><span class="bar__label">Before</span><span class="bar__track"><span class="bar__fill" style="--v:76.6;--i:0"></span></span><span class="bar__value">76.6%</span></div>
+              <div class="bar"><span class="bar__label">With HEARD</span><span class="bar__track"><span class="bar__fill" style="--v:89.4;--i:1"></span></span><span class="bar__value">89.4%</span></div>
+            </div>
+          </div>
+          <figcaption>Simulated Pashto patients. HEARD research paper, November 2026.</figcaption>
+        </figure>
+      </article>
+    </div>
+    <p class="note note--body" data-reveal><strong>One part did not work, and the paper says so.</strong> In a 6,000-patient replication, a second method, NC-DRD, did not beat the best existing rule. The next fix is in the listener itself: better training data and better question wording.</p>
+  </div>
+</section>
+
+<!-- ===== The kiosk ===== -->
+<section class="section section--rule" id="kiosk" aria-labelledby="kiosk-title">
+  <div class="wrap">
+    <div class="split split--media-wide">
+      <div class="stack" data-reveal>
+        <h2 id="kiosk-title">Jasmine, designed down to the last part</h2>
+        <div class="prose">
+          <p>Every part of Jasmine is modelled in CAD. One closed box holds the computer, the speaker, the battery backup and the cables.</p>
+          <p>The 10.1-inch touchscreen sits at eye height for a seated woman, and the camera and microphone each reach toward her on their own arm. The speaker sits behind a grille on the front face. No wire shows.</p>
+        </div>
+        <ol class="legend">
+          <li><span><strong>Shell</strong>, with the speaker grille</span></li>
+          <li><span><strong>Battery pack</strong>, for power cuts</span></li>
+          <li><span><strong>Power supply</strong></span></li>
+          <li><span><strong>Speaker</strong></span></li>
+          <li><span><strong>Computer</strong>, the Jetson</span></li>
+          <li><span><strong>Base tray</strong></span></li>
+        </ol>
+      </div>
+      <figure class="render render--bleed hotspots" data-reveal style="--i:1;--bleed-x:4;--bleed-t:14;--bleed-b:5">
+        <img src="/assets/renders3/exploded-alpha-800.webp" srcset="/assets/renders3/exploded-alpha-800.webp 800w, /assets/renders3/exploded-alpha.webp 1600w" sizes="(min-width: 60rem) 55vw, 100vw" width="1600" height="2000" loading="lazy" decoding="async" alt="Render of Jasmine with its shell lifted off: the speaker, computer, battery pack and power supply float above the base tray.">
+        <span class="hotspot" style="--x:66;--y:47.5" aria-hidden="true">1</span>
+        <span class="hotspot" style="--x:27.5;--y:60.5" aria-hidden="true">2</span>
+        <span class="hotspot" style="--x:55.5;--y:58.5" aria-hidden="true">3</span>
+        <span class="hotspot" style="--x:41.2;--y:69.5" aria-hidden="true">4</span>
+        <span class="hotspot" style="--x:73;--y:70" aria-hidden="true">5</span>
+        <span class="hotspot" style="--x:56;--y:80.5" aria-hidden="true">6</span>
+      </figure>
+    </div>
+
+    <div class="bento kiosk-tiles">
+      <figure class="tile span-2" data-reveal>
+        <div class="tile__media"><img src="/assets/renders3/top-alpha-800.webp" srcset="/assets/renders3/top-alpha-800.webp 800w, /assets/renders3/top-alpha.webp 1600w" sizes="(min-width: 48rem) 30vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Render of Jasmine from directly above: the screen, the microphone and the camera rise from the top of one rounded white box."></div>
+        <figcaption class="tile__body"><h3>From above</h3><p>The screen, the microphone and the camera all rise from the top of one box.</p></figcaption>
+      </figure>
+      <figure class="tile span-2" data-reveal style="--i:1">
+        <div class="tile__media"><img src="/assets/renders3/rear-alpha-800.webp" srcset="/assets/renders3/rear-alpha-800.webp 800w, /assets/renders3/rear-alpha.webp 1600w" sizes="(min-width: 48rem) 30vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Render of Jasmine from behind: a plain white back with one power inlet and a row of cooling slots on the side."></div>
+        <figcaption class="tile__body"><h3>From behind</h3><p>A plain back with one power inlet. Every cable runs inside the shell.</p></figcaption>
+      </figure>
+      <figure class="tile span-2" data-reveal style="--i:2">
+        <div class="tile__media"><img src="/assets/renders3/side-alpha-600.webp" srcset="/assets/renders3/side-alpha-600.webp 600w, /assets/renders3/side-alpha.webp 1200w" sizes="(min-width: 48rem) 30vw, 100vw" width="1200" height="1200" loading="lazy" decoding="async" alt="Render of Jasmine from the side: a row of cooling slots in the white shell, with the screen, microphone and camera above."></div>
+        <figcaption class="tile__body"><h3>From the side</h3><p>A row of cooling slots is the only opening in the side of the shell.</p></figcaption>
+      </figure>
+    </div>
+    <p class="caption mt-5">Renders of the Jasmine design. The first unit has not been built yet.</p>
+  </div>
+</section>
+
+<!-- One photograph: the people the next step depends on. -->
+<figure class="photo-wide photo-wide--inset" data-reveal>
+  <div class="photo"><img src="/assets/photos3/nepal-immunisation-clinic-mother.webp" width="1400" height="933" loading="lazy" decoding="async" style="object-position:50% 8%" alt="Nursing students record a vaccination while a mother holds her baby at the immunisation clinic in Pokhara, Nepal."></div>
+  <figcaption class="wrap"><strong>Pokhara, Nepal.</strong> Nursing students record a vaccination at the immunisation clinic. Jasmine has not been used here or anywhere else. <span class="credit">Photo: <a href="/credits.html#photos">DFAT, CC BY 4.0</a></span></figcaption>
+</figure>
+
+<!-- ===== Done, and next ===== -->
+<section class="section" id="status" aria-labelledby="status-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 id="status-title">Done, and next</h2>
+      <p class="lead">Nothing on this page has met a real patient. Each finished piece has one step that must follow it, and most of those steps belong to doctors, midwives and native speakers.</p>
+    </div>
+    <div class="table-wrap" data-reveal>
+      <table class="table status-table">
+        <caption>The roadmap page gives the order of these steps and what each one costs.</caption>
+        <thead><tr><th scope="col">Done</th><th scope="col">Next</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Speech recognition retrained for Pashto and Dari</th><td>Tests on recorded speech from Afghan women, after ethics review</td></tr>
+          <tr><th scope="row">Engine with 50 conditions and 51 danger rules</th><td>A doctor or midwife reviews every rule and line of advice</td></tr>
+          <tr><th scope="row">On-device AI tested on 50 hand-written patients</th><td>Native speakers review the Dari and Pashto</td></tr>
+          <tr><th scope="row">HEARD research paper (November 2026)</th><td>Test cases written by doctors</td></tr>
+          <tr><th scope="row">Kiosk design and parts list</th><td>Build the first Jasmine (about $930)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-foot"><a class="link-arrow" href="/next-steps.html"><span>See the roadmap</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap">
+    <h2 id="cta-title" data-reveal>Help build the first Jasmine</h2>
+    <p class="lead" data-reveal style="--i:1">Corpus Medtech is raising money to build the first kiosk and pay for the medical review that comes before any woman uses it. If you fund women's health, run a clinic, or speak Dari or Pashto, we would like to hear from you.</p>
+    <div class="btn-row" data-reveal style="--i:2">
+      <a class="btn btn--primary btn--lg" href="/donate.html">Support Jasmine</a>
+      <a class="btn btn--ghost btn--lg" href="/donate.html#contact" data-contact>Contact the founder<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<a class="next-page" href="/language.html">
+  <span class="wrap next-page__inner">
+    <span><span class="next-page__label">Next</span><span class="next-page__title">Language</span></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+  </span>
+</a>
 
 </main>
-<footer class="site-footer" data-theme="dark">
+
+<footer class="site-footer">
   <div class="wrap">
-    <div class="site-footer__grid">
-      <div class="site-footer__about">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
         <a class="brand" href="/" aria-label="Corpus Medtech home">
-          <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
-          Corpus Medtech
+          <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="brand__name">Corpus <span>Medtech</span></span>
         </a>
-        <p>An offline women’s health check for Afghanistan, in Dari, Pashto and English.</p>
+        <p class="site-footer__blurb">Corpus Medtech builds Jasmine, a private health check for women that runs with no internet.</p>
+        <a class="btn btn--light btn--sm" href="/donate.html">Donate</a>
       </div>
-      <nav aria-labelledby="foot-project">
-        <h2 class="site-footer__title" id="foot-project">The project</h2>
-        <ul class="site-footer__links">
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/how-it-works.html">How it works</a></li>
-          <li><a href="/results.html">What we built</a></li>
-          <li><a href="/language.html">Her language</a></li>
-        </ul>
-      </nav>
-      <nav aria-labelledby="foot-involved">
-        <h2 class="site-footer__title" id="foot-involved">Get involved</h2>
-        <ul class="site-footer__links">
-          <li><a href="/next-steps.html">Roadmap</a></li>
-          <li><a href="/donate.html">Donate</a></li>
-          <li><a href="/faq.html">FAQ</a></li>
-          <li><a href="/donate.html#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <nav aria-labelledby="foot-read">
-        <h2 class="site-footer__title" id="foot-read">Read</h2>
-        <ul class="site-footer__links">
-          <li><a href="/notes.html">Notes from the build</a></li>
-          <li><a href="/credits.html">Credits</a></li>
-        </ul>
-      </nav>
+      <div class="site-footer__cols">
+        <nav aria-labelledby="foot-project">
+          <h2 class="site-footer__title" id="foot-project">Project</h2>
+          <ul class="site-footer__list">
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/how-it-works.html">How it works</a></li>
+            <li><a href="/results.html">Results</a></li>
+            <li><a href="/language.html">Language</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-involved">
+          <h2 class="site-footer__title" id="foot-involved">Get involved</h2>
+          <ul class="site-footer__list">
+            <li><a href="/next-steps.html">Roadmap</a></li>
+            <li><a href="/donate.html">Give</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/donate.html#contact" data-contact>Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-read">
+          <h2 class="site-footer__title" id="foot-read">Read</h2>
+          <ul class="site-footer__list">
+            <li><a href="/notes.html">Notes from the build</a></li>
+            <li><a href="/credits.html">Photo and data credits</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
     <div class="site-footer__legal">
-      <p>© <span data-year>2026</span> Corpus Medtech</p>
-      <p>Corpus is a research prototype. It is not for patient use until a doctor or midwife has reviewed its rules and advice.</p>
-      <p>Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
+      <p>Jasmine is a research prototype. It is not for patient use until a doctor or midwife has reviewed its rules and advice.</p>
+      <p>Images of Jasmine are computer renders of the design.</p>
+      <p>© 2026 Corpus Medtech</p>
     </div>
-    <p class="site-footer__wordmark" aria-hidden="true">Corpus</p>
   </div>
 </footer>
+
+<script src="/js/config.js" defer></script>
 <script src="/js/site.js" defer></script>
 </body>
 </html>
