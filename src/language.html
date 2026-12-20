@@ -72,7 +72,6 @@
         <li><a class="site-nav__link" href="/results.html">Results</a></li>
         <li><a class="site-nav__link" href="/language.html" aria-current="page">Language</a></li>
         <li><a class="site-nav__link" href="/next-steps.html">Roadmap</a></li>
-        <li><a class="site-nav__link" href="/notes.html">Notes</a></li>
         <li><a class="site-nav__link" href="/faq.html">FAQ</a></li>
       </ul>
     </nav>
@@ -92,7 +91,6 @@
       <li><a class="site-menu__link" href="/results.html">Results<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       <li><a class="site-menu__link" href="/language.html" aria-current="page">Language<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       <li><a class="site-menu__link" href="/next-steps.html">Roadmap<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a class="site-menu__link" href="/notes.html">Notes<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       <li><a class="site-menu__link" href="/faq.html">FAQ<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     </ul>
   </nav>
@@ -174,57 +172,6 @@
 </section>
 
 <!-- ===== Voice input and the speech results ===== -->
-<section class="section section--rule" aria-labelledby="listen-title">
-  <div class="wrap">
-    <div class="split split--reverse">
-      <div class="stack" data-reveal>
-        <h2 id="listen-title">It listens as well as it shows</h2>
-        <div class="prose">
-          <p>Jasmine's speech recognition was retrained for Afghan languages. On the same public test, Pashto word errors fell from 96% to 42%, and Dari from 55% to 17%.</p>
-          <p>Listening also means hearing what she means. Women often describe pain in figures of speech, and the on-device AI was trained to read those answers as yes, no or unclear. When it cannot tell, it marks the answer unclear, and the engine weighs it that way instead of guessing.</p>
-        </div>
-        <p><a class="link-arrow" href="/results.html#speech"><span>See the speech results</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-      </div>
-      <ul class="ui3-shots lang-shot" data-reveal style="--i:1">
-        <li><figure class="ui3-shot">
-          <img src="/assets/ui/screens/voice-ps-1280.webp" srcset="/assets/ui/screens/voice-ps-640.webp 640w, /assets/ui/screens/voice-ps-1280.webp 1280w" sizes="(min-width: 60rem) 40vw, 100vw" width="1280" height="800" loading="lazy" decoding="async" alt="Screen: voice input in Pashto, with the question above a sound wave and a round blue stop button.">
-          <figcaption><strong>In her own words</strong>The voice screen in Pashto. She talks, and she can also type. Draft wording.</figcaption>
-        </figure></li>
-      </ul>
-    </div>
-
-    <div class="bento mt-8">
-      <article class="chart-card span-4 lang-speech" data-reveal>
-        <h3>Fewer words wrong after retraining</h3>
-        <p>Word error rate is the share of words the speech recognition gets wrong, so a shorter bar is better.</p>
-        <figure class="chart" data-grow>
-          <div class="bars" role="img" aria-label="Pashto word errors fell from 96% to 42% on the same public test, and were 22% on recordings the model never trained on. Dari word errors fell from 55% to 17% on the same public test.">
-            <div class="bars__group">
-              <p class="bars__title">Pashto, same public test</p>
-              <div class="bar bar--before"><span class="bar__label">Before</span><span class="bar__track"><span class="bar__fill" style="--v:96"></span></span><span class="bar__value">96%</span></div>
-              <div class="bar bar--accent"><span class="bar__label">After retraining</span><span class="bar__track"><span class="bar__fill" style="--v:42;--i:1"></span></span><span class="bar__value">42%</span></div>
-            </div>
-            <div class="bars__group">
-              <p class="bars__title">Dari, same public test</p>
-              <div class="bar bar--before"><span class="bar__label">Before</span><span class="bar__track"><span class="bar__fill" style="--v:55;--i:2"></span></span><span class="bar__value">55%</span></div>
-              <div class="bar"><span class="bar__label">After retraining</span><span class="bar__track"><span class="bar__fill" style="--v:17;--i:3"></span></span><span class="bar__value">17%</span></div>
-            </div>
-            <div class="bars__group">
-              <p class="bars__title">Pashto, recordings it never trained on</p>
-              <div class="bar"><span class="bar__label">After retraining</span><span class="bar__track"><span class="bar__fill" style="--v:22;--i:4"></span></span><span class="bar__value">22%</span></div>
-            </div>
-          </div>
-          <figcaption>Word error rate on public test sets. FLEURS for the before and after, Common Voice for the Pashto recordings the model never trained on.</figcaption>
-        </figure>
-      </article>
-      <figure class="tile tile--bleed-bottom span-2" data-reveal style="--i:1">
-        <figcaption class="tile__body"><h3>The microphone reaches toward her</h3><p>It sits on its own arm, aimed at her.</p></figcaption>
-        <div class="tile__media"><img src="/assets/renders3/microphone-alpha-600.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Render of the microphone on its flexible black neck, in front of the touchscreen."></div>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <!-- ===== Drafts until reviewed: coverage and the invitation ===== -->
 <section class="section section--rule" id="review" aria-labelledby="review-title">
   <div class="wrap">
@@ -305,7 +252,7 @@
         <nav aria-labelledby="foot-read">
           <h2 class="site-footer__title" id="foot-read">Read</h2>
           <ul class="site-footer__list">
-            <li><a href="/notes.html">Notes from the build</a></li>
+            <li><a href="/about.html#team">Team</a></li>
             <li><a href="/credits.html">Photo and data credits</a></li>
           </ul>
         </nav>

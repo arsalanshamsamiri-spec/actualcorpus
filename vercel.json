@@ -3,5 +3,17 @@
   "framework": null,
   "buildCommand": "",
   "installCommand": "",
-  "outputDirectory": "src"
+  "outputDirectory": "src",
+  "redirects": [
+    {
+      "source": "/notes.html",
+      "destination": "/about.html#team",
+      "permanent": true
+    },
+    {
+      "source": "/notes",
+      "destination": "/about.html#team",
+      "permanent": true
+    }
+  ]
 }

@@ -183,12 +183,13 @@
         var seek = function () { try { video.currentTime = starts[i] + 0.05; } catch (e) {} film.classList.add('has-started'); paint(); };
         if (video.readyState >= 1) seek(); else video.addEventListener('loadedmetadata', seek, { once: true });
         /* Choosing a part is a request to watch it, except under reduced motion, where it only shows that frame. */
-        if (!reduced()) { userPaused = false; play(); }
+        userPaused = false; play();
       });
     });
 
     paint();
-    if (!reduced()) {
+    /* The films always play on their own (owner's call); the Pause button stops them. */
+    if (true) {
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
           inView = entries[0].isIntersecting;

@@ -10,9 +10,8 @@
      data-ui3-hold="3200"           milliseconds each screen rests before its touch
      data-ui3-label="…"             accessible name of the whole component
 
-   Behaviour: advances by itself; pauses while the mouse is over it, while keyboard focus is inside it,
-   while it is off screen and when the reader presses Pause. With prefers-reduced-motion it never moves:
-   it shows settled screens and the reader steps through them with the buttons. */
+   Behaviour: always advances by itself, also under prefers-reduced-motion and while the mouse is over it.
+   It pauses while keyboard focus is inside it, while it is off screen and when the reader presses Pause. */
 (function (root) {
   'use strict';
 
@@ -103,7 +102,7 @@
 
     /* ---- state ---- */
     var mq = root.matchMedia ? root.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-    var still = !!mq.matches;           // reduced motion: never moves by itself
+    var still = false;                  // the owner wants it always moving; the Pause button stops it
     var userPaused = false, hover = false, kbFocus = false, visible = true, ready = false;
     var tl = null, T = 0, cur = -1, last = null, raf = 0, drawnRest = -1;
 
@@ -195,8 +194,6 @@
     prevB.addEventListener('click', function () { go(cur - 1, true); });
     nextB.addEventListener('click', function () { go(cur + 1, true); });
     playB.addEventListener('click', function () { setPaused(!userPaused); });
-    host.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; } });
-    host.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; wake(); } });
     host.addEventListener('focusin', function () { var kb = false; try { kb = !!host.querySelector(':focus-visible'); } catch (e) { kb = true; } kbFocus = kb; });
     host.addEventListener('focusout', function (e) { if (!host.contains(e.relatedTarget)) { kbFocus = false; wake(); } });
     function onVis() { wake(); }
@@ -224,8 +221,7 @@
     }
     function fit() { var w = screen.clientWidth; if (w) stage.style.transform = 'scale(' + (w / 1280) + ')'; measure(); }
     if (root.ResizeObserver) { ro = new root.ResizeObserver(fit); ro.observe(screen); } else root.addEventListener('resize', fit);
-    function onMq(e) { setStill(e.matches); }
-    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+    function onMq() {}
 
     /* ---- start once the type is in, so the first live frame matches the poster ---- */
     build(); fit(); setStill(still);

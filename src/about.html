@@ -44,6 +44,13 @@
 .card--jasmine p{color:var(--ink-2)}
 .portrait .photo{aspect-ratio:4/5}
 @media (min-width:60rem){ .portrait{max-width:30rem} }
+.nt-people{display:grid;gap:clamp(2rem,1.4rem + 2.4vw,4rem)}
+@media (min-width:60rem){.nt-people{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}}
+.nt-list{display:grid;gap:var(--s-3);margin-block-start:var(--s-4)}
+.nt-list li{padding-inline-start:1.25rem;position:relative;color:var(--ink-2)}
+.nt-list li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:.45rem;height:.45rem;border-radius:50%;background:var(--ink)}
+.nt-seats .card .btn{margin-block-start:auto;align-self:flex-start}
+.nt-seats .card p{color:var(--ink-2)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -73,7 +80,6 @@
         <li><a class="site-nav__link" href="/results.html">Results</a></li>
         <li><a class="site-nav__link" href="/language.html">Language</a></li>
         <li><a class="site-nav__link" href="/next-steps.html">Roadmap</a></li>
-        <li><a class="site-nav__link" href="/notes.html">Notes</a></li>
         <li><a class="site-nav__link" href="/faq.html">FAQ</a></li>
       </ul>
     </nav>
@@ -93,7 +99,6 @@
       <li><a class="site-menu__link" href="/results.html">Results<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       <li><a class="site-menu__link" href="/language.html">Language<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       <li><a class="site-menu__link" href="/next-steps.html">Roadmap<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a class="site-menu__link" href="/notes.html">Notes<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       <li><a class="site-menu__link" href="/faq.html">FAQ<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     </ul>
   </nav>
@@ -125,7 +130,6 @@
       <h2 id="problem-title" data-reveal>Too few health workers, and the gap falls hardest on women</h2>
       <div class="prose" data-reveal style="--i:1">
         <p>WHO projects a worldwide shortfall of <a class="src" href="/credits.html#sources">11 million health workers<sup aria-hidden="true">1</sup><span class="visually-hidden"> (source: WHO)</span></a> by 2030, mostly in low and lower-middle income countries. Those are the same countries where about <a class="src" href="/credits.html#sources">92% of maternal deaths<sup aria-hidden="true">2</sup><span class="visually-hidden"> (source: WHO)</span></a> happen.</p>
-        <p>The gap shows up in ordinary moments. A woman starts bleeding in pregnancy and has no one to ask whether it is dangerous. The trip to a doctor can take a day and may need a relative to go with her, so she waits.</p>
       </div>
     </div>
     <div class="stat-strip mt-8" data-reveal>
@@ -171,36 +175,6 @@
 </section>
 
 <!-- ===== The idea ===== -->
-<section class="section section--rule" aria-labelledby="idea-title">
-  <div class="wrap">
-    <div class="split split--text-wide split--reverse">
-      <div class="stack" data-reveal style="--i:1">
-        <h2 id="idea-title">A health check she can use alone, in private</h2>
-        <div class="prose">
-          <p>Jasmine is our health check kiosk, designed to sit in a clinic's women's room. A woman taps big buttons or answers out loud. It asks how bad each symptom is on a scale of 1 to 10, then gives her one of three answers.</p>
-        </div>
-        <ul class="outcomes">
-          <li class="outcome outcome--home"><span class="outcome__dot" aria-hidden="true"></span><div><h3>Care at home</h3><p>Advice she can follow, and the signs that mean she should come back.</p></div></li>
-          <li class="outcome outcome--worker"><span class="outcome__dot" aria-hidden="true"></span><div><h3>See a health worker</h3><p>Where to go, and what to tell them.</p></div></li>
-          <li class="outcome outcome--now"><span class="outcome__dot" aria-hidden="true"></span><div><h3>Go now</h3><p>First aid, and a plain instruction to get help today.</p></div></li>
-        </ul>
-        <div class="prose">
-          <p>Her answers never leave the box. Finished checks are saved without her name, and nothing is sent anywhere, because Jasmine has no connection to send it through.</p>
-        </div>
-        <p class="caption">The picture is a render of the Jasmine design. The first unit has not been built yet.</p>
-      </div>
-      <figure class="render render--bleed" data-reveal style="--bleed-x:16;--bleed-t:3;--bleed-b:0">
-        <img src="/assets/renders3/hero-left-alpha-1200.webp" srcset="/assets/renders3/hero-left-alpha-1200.webp 1200w, /assets/renders3/hero-left-alpha.webp 2400w" sizes="(min-width: 60rem) 60vw, 100vw" width="2400" height="1500" loading="lazy" decoding="async" alt="Render of Jasmine from the front left: a white box with a touchscreen, a microphone and camera on arms, and a speaker grille.">
-      </figure>
-    </div>
-    <div class="stat-strip mt-8" data-reveal>
-      <div class="stat"><span class="stat__value">50</span><span class="stat__label">Conditions</span><p class="stat__detail">Chosen for women's health: 40 for care at home or with a health worker, 10 serious.</p></div>
-      <div class="stat"><span class="stat__value">51</span><span class="stat__label">Danger rules</span><p class="stat__detail">Fixed rules, checked on every answer.</p></div>
-      <div class="stat"><span class="stat__value">2,208</span><span class="stat__label">Questions</span><p class="stat__detail">Written in English, with Dari and Pashto drafts for 1,289 of them so far.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ===== What it is and is not ===== -->
 <section class="section section--rule" aria-labelledby="isnot-title">
   <div class="wrap">
@@ -236,7 +210,7 @@
 <!-- ===== Who it is for ===== -->
 <section class="section section--rule" aria-labelledby="who-title">
   <div class="wrap">
-    <div class="split split--top">
+    <div>
       <div class="stack">
         <h2 id="who-title" data-reveal>Women first, then the clinics that serve them</h2>
         <div class="prose" data-reveal style="--i:1">
@@ -245,18 +219,6 @@
           <p>Clinics gain too. A woman who learns her problem can be cared for at home leaves a scarce appointment free for someone who needs it.</p>
         </div>
       </div>
-      <article class="chart-card" data-reveal style="--i:1">
-        <h3>50 conditions, 10 of them serious</h3>
-        <figure class="chart">
-          <ul class="key">
-            <li><i aria-hidden="true"></i><span>Care at home or with a health worker <b>40</b></span></li>
-            <li><i class="is-accent" aria-hidden="true"></i><span>Serious <b>10</b></span></li>
-          </ul>
-          <div class="dotgrid" style="--cols:10;--max:21rem" role="img" aria-label="50 conditions: 40 that can be cared for at home or with a health worker's help, and 10 serious."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i><i class="is-accent"></i></div>
-          <p class="chart__sub">Of the 10 serious conditions, 4 are emergencies, 3 are urgent and 3 need a clinic.</p>
-          <figcaption>Draft condition list. A doctor or midwife will review every condition before real use.</figcaption>
-        </figure>
-      </article>
     </div>
   </div>
 
@@ -312,25 +274,6 @@
 </section>
 
 <!-- ===== Safety ===== -->
-<section class="section section--rule" aria-labelledby="safety-title">
-  <div class="wrap">
-    <div class="split split--media-wide">
-      <div class="stack" data-reveal>
-        <h2 id="safety-title">Fixed rules decide emergencies</h2>
-        <div class="prose">
-          <p>51 danger rules, written in plain code, decide every emergency, and nothing the AI says can lower them. Advice comes from a fixed library written in advance.</p>
-          <p>Jasmine names no medicines and no doses. It tells her to ask a pharmacist or a health worker.</p>
-          <p>A physician advisor checked the danger rules during development. Before any woman relies on Jasmine, a doctor or midwife will review every rule and every line of advice, and native speakers will check the wording.</p>
-        </div>
-        <p><a class="btn btn--ghost" href="/results.html">See the test results<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-      </div>
-      <figure class="render render--bleed" data-reveal style="--i:1;--bleed-x:6;--bleed-t:10;--bleed-b:8">
-        <img src="/assets/renders3/rear-alpha-800.webp" srcset="/assets/renders3/rear-alpha-800.webp 800w, /assets/renders3/rear-alpha.webp 1600w" sizes="(min-width: 60rem) 58vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Render of Jasmine from behind: a plain white back with one power inlet and a row of cooling slots on the side.">
-      </figure>
-    </div>
-  </div>
-</section>
-
 <figure class="photo-wide photo-wide--inset" data-reveal>
   <div class="photo"><img src="/assets/photos3/india-breastfeeding-counsellor.webp" width="1920" height="1280" loading="lazy" decoding="async" style="object-position:50% 45%" alt="Varshna, a breastfeeding counsellor, talks with mothers at a nutrition clinic in Madhya Pradesh, India."></div>
   <figcaption class="wrap"><strong>Madhya Pradesh, India.</strong> Varshna, a breastfeeding counsellor, talks with mothers at a nutrition clinic. <span class="credit">Photo: <a href="/credits.html#photos">DFID, CC BY 2.0</a></span></figcaption>
@@ -352,28 +295,52 @@
 </section>
 
 <!-- ===== People ===== -->
-<section class="section section--flush-top" aria-label="Health workers and mothers around the world">
+<section class="section" id="team" aria-labelledby="team-title">
   <div class="wrap">
-    <div class="mosaic mosaic--4">
-      <figure class="figure">
-  <div class="photo"><img src="/assets/photos3/burkina-faso-gynaecologist.webp" width="1400" height="933" loading="lazy" decoding="async" style="object-position:38% 30%" alt="Professor Michel Akotionga, a gynaecologist, at his desk in Suka Clinic, Burkina Faso."></div>
-  <figcaption><strong>Professor Michel Akotionga</strong>, gynaecologist, Burkina Faso. <span class="credit">Photo: <a href="/credits.html#photos">Jessica Lea / DFID, CC BY 2.0</a></span></figcaption>
-</figure>
-      <figure class="figure">
-  <div class="photo"><img src="/assets/photos3/nigeria-midwifery-student-jigawa.webp" width="1400" height="933" loading="lazy" decoding="async" style="object-position:22% 30%" alt="A midwifery student at the Jigawa State School of Midwifery, northern Nigeria."></div>
-  <figcaption><strong>A midwifery student</strong>, Jigawa State, Nigeria. <span class="credit">Photo: <a href="/credits.html#photos">DFID, CC BY-SA 2.0</a></span></figcaption>
-</figure>
-      <figure class="figure">
-  <div class="photo"><img src="/assets/photos3/sierra-leone-mother-baby.webp" width="1050" height="1400" loading="lazy" decoding="async" style="object-position:55% 55%" alt="A mother and baby on the day Sierra Leone launched free healthcare for pregnant women and young children."></div>
-  <figcaption><strong>A mother and her baby</strong>, Sierra Leone. <span class="credit">Photo: <a href="/credits.html#photos">Robert Yates / DFID, CC BY 2.0</a></span></figcaption>
-</figure>
-      <figure class="figure">
-  <div class="photo"><img src="/assets/photos3/brazil-mobile-clinic-health-worker.webp" width="1400" height="933" loading="lazy" decoding="async" style="object-position:30% 30%" alt="A health worker reviews paperwork with a mother and child at a mobile health unit in Porto Alegre, Brazil."></div>
-  <figcaption><strong>A health worker</strong> with a mother and child, Porto Alegre, Brazil. <span class="credit">Photo: <a href="/credits.html#photos">Cristine Rochol/PMPA, free licence</a></span></figcaption>
-</figure>
+    <div class="nt-people">
+      <div data-reveal>
+        <h2 id="team-title">Who is behind Corpus</h2>
+        <div class="prose mt-5">
+          <p><strong>Arsalan Amiri, founder.</strong> Arsalan is a student. He wrote the knowledge base, fine-tuned the speech and language models, built the HEARD method and designed Jasmine. He has paid for the work himself, with money from a job.</p>
+          <p>Two advisors help him. They stay unnamed until both agree in writing to be listed.</p>
+        </div>
+        <ul class="nt-list">
+          <li>A research mentor who co-authored the HEARD paper.</li>
+          <li>A physician who checked the danger rules and their thresholds.</li>
+        </ul>
+      </div>
+      <figure class="render" data-reveal style="--i:1">
+        <img src="/assets/renders3/exploded-alpha-800.webp" srcset="/assets/renders3/exploded-alpha-800.webp 800w, /assets/renders3/exploded-alpha.webp 1600w" sizes="(min-width: 60rem) 30rem, 100vw" width="1600" height="2000" loading="lazy" decoding="async" alt="Render of Jasmine with its shell lifted off, showing the speaker, computer, battery pack and power supply on the base tray.">
+      </figure>
     </div>
-    <p class="small muted mt-6 max-prose">The people shown on this page work or seek care at their own clinics, schools and health posts. None of them has used Jasmine.</p>
-    <p class="mt-4"><a class="link-arrow" href="/credits.html"><span>See photo credits</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+
+    <div class="nt-seats mt-8">
+      <h3 class="h3" data-reveal>Two seats we need to fill</h3>
+      <p class="max-prose mt-4" data-reveal>Corpus needs two kinds of people before any woman uses Jasmine.</p>
+      <div class="grid grid--2 mt-6">
+        <div class="card" data-reveal>
+          <h4 class="h4">Clinical reviewer</h4>
+          <p>A doctor or midwife, ideally Afghan, to review every danger rule and piece of advice.</p>
+          <a class="btn btn--ghost" href="/donate.html#contact" data-contact data-subject="Clinical review">Offer clinical review<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="card" data-reveal style="--i:1">
+          <h4 class="h4">Language reviewers</h4>
+          <p>Native Dari and Pashto speakers to correct the wording, which is a draft today.</p>
+          <a class="btn btn--ghost" href="/donate.html#contact" data-contact data-subject="Language review">Offer language review<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-pair mt-8">
+      <figure class="figure" data-reveal>
+        <div class="photo"><img src="/assets/photos3/cambodia-midwifery-students-practice.webp" width="960" height="540" loading="lazy" decoding="async" style="object-position:40% 35%" alt="A midwifery student listens with a stethoscope during a simulation class in Phnom Penh, Cambodia."></div>
+        <figcaption><strong>Phnom Penh, Cambodia.</strong> A midwifery student practises on a training mannequin. <span class="credit">Photo: <a href="/credits.html#photos">DFAT, CC BY 2.0</a></span></figcaption>
+      </figure>
+      <figure class="figure" data-reveal style="--i:1">
+        <div class="photo"><img src="/assets/photos3/bangladesh-researcher-laptop.webp" width="1400" height="933" loading="lazy" decoding="async" style="object-position:35% 40%" alt="Ngatho Mugo, a maternal and child health researcher, works at a laptop in Dhaka, Bangladesh."></div>
+        <figcaption><strong>Dhaka, Bangladesh.</strong> Ngatho Mugo, a maternal and child health researcher, at work. <span class="credit">Photo: <a href="/credits.html#photos">DFAT, CC BY 4.0</a></span></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -430,7 +397,7 @@
         <nav aria-labelledby="foot-read">
           <h2 class="site-footer__title" id="foot-read">Read</h2>
           <ul class="site-footer__list">
-            <li><a href="/notes.html">Notes from the build</a></li>
+            <li><a href="/about.html#team">Team</a></li>
             <li><a href="/credits.html">Photo and data credits</a></li>
           </ul>
         </nav>
