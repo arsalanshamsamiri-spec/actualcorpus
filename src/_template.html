@@ -1,325 +1,529 @@
 <!doctype html>
+<!--
+  PAGE TEMPLATE (round 3). Copy this file, rename it, then delete what you do not need.
+  The rules live in /DESIGN.md at the repo root. Read it before you build.
+
+  Checklist for a new page
+  1. <title>, description, canonical and og:url from docs/writing/copy3/shared.md. Remove the robots noindex line.
+  2. In the header and the mobile menu, add aria-current="page" to this page's link.
+  3. One <h1>. Headings go h1, h2, h3 with no gaps. No small label above a heading.
+  4. One red button (.btn--primary) per screenful at most. Everything else is .btn--ghost, .btn--dark or .link-arrow.
+  5. Every <img> has width, height, alt and loading="lazy" (not the first image on the page).
+  6. Photos sit in .photo with a caption and a credit link. Renders never get a frame or a caption credit.
+  7. The page stays white. Only the footer is black. No other background colours than --surface tiles.
+  8. If the page needs its own CSS, put it in a <style> block in the head and use the tokens from site.css.
+     Do not edit /css/site.css or /js/site.js.
+-->
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page title under 60 characters: Corpus Medtech</title>
-<meta name="description" content="One or two plain sentences, 120 to 160 characters, taken from the page table in the shared copy file.">
+<meta name="description" content="One or two plain sentences, 120 to 160 characters, taken from the meta table in docs/writing/copy3/shared.md.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#fdfcfa">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://actualcorpus.vercel.app/page.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Corpus Medtech">
+<meta property="og:url" content="https://actualcorpus.vercel.app/page.html">
 <meta property="og:title" content="Page title under 60 characters: Corpus Medtech">
-<meta property="og:description" content="One or two plain sentences, 120 to 160 characters, taken from the page table in the shared copy file.">
-<meta property="og:image" content="https://actualcorpus.vercel.app/assets/img/kiosk-hero.jpg">
+<meta property="og:description" content="One or two plain sentences, 120 to 160 characters, taken from the meta table in docs/writing/copy3/shared.md.">
+<meta property="og:image" content="https://actualcorpus.vercel.app/assets/renders3/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Corpus Medtech mark and name beside a render of Jasmine, a white box with a touchscreen, microphone and camera.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="twitter:title" content="Page title under 60 characters: Corpus Medtech">
+<meta name="twitter:description" content="One or two plain sentences, 120 to 160 characters, taken from the meta table in docs/writing/copy3/shared.md.">
+<meta name="twitter:image" content="https://actualcorpus.vercel.app/assets/renders3/og-image.jpg">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
+<!-- Icon sprite and logo. Keep this block as it is on every page. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="logo-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="300"><rect width="300" height="300" fill="#fff"/><path d="M150 104.5H300V195.5H150Z"/><path d="M49 78L107 78L107 121L150 121L150 179L107 179L107 222L49 222L49 179L6 179L6 121L49 121Z"/></mask>
+  </defs>
+  <symbol id="logo-mark" viewBox="0 0 300 300"><path class="logo-c" fill-rule="evenodd" mask="url(#logo-cut)" d="M285 150C285 248.73 242.88 293.5 150 293.5C57.12 293.5 15 248.73 15 150C15 51.27 57.12 6.5 150 6.5C242.88 6.5 285 51.27 285 150ZM222.5 150C222.5 212.61 199.88 241 150 241C100.12 241 77.5 212.61 77.5 150C77.5 87.39 100.12 59 150 59C199.88 59 222.5 87.39 222.5 150Z"/><path class="logo-cross" d="M58 87L98 87L98 130L141 130L141 170L98 170L98 213L58 213L58 170L15 170L15 130L58 130Z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-mark" viewBox="0 0 14 14"><path d="M6 0h2v2H6zM4 2h6v2H4zM2 4h10v2H2zM0 6h6v2H0zM8 6h6v2H8zM2 8h10v2H2zM4 10h6v2H4zM6 12h2v2H6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></symbol>
 </svg>
-<header class="site-header" data-theme="light">
-  <div class="wrap site-header__bar">
+
+<!-- Header. Add aria-current="page" to the link for this page, here and in the mobile menu. -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
     <a class="brand" href="/" aria-label="Corpus Medtech home">
-      <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
-      <span class="brand__name">Corpus<span class="brand__rest"> Medtech</span></span>
+      <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="brand__name">Corpus <span>Medtech</span></span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <ul class="nav__list">
-        <li><a class="nav__link" href="/about.html">About</a></li>
-        <li><a class="nav__link" href="/how-it-works.html">How it works</a></li>
-        <li><a class="nav__link" href="/results.html">What we built</a></li>
-        <li><a class="nav__link" href="/language.html">Her language</a></li>
-        <li><a class="nav__link" href="/next-steps.html">Roadmap</a></li>
-        <li><a class="nav__link" href="/notes.html">Notes</a></li>
-        <li><a class="nav__link" href="/faq.html">FAQ</a></li>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/about.html">About</a></li>
+        <li><a class="site-nav__link" href="/how-it-works.html">How it works</a></li>
+        <li><a class="site-nav__link" href="/results.html">Results</a></li>
+        <li><a class="site-nav__link" href="/language.html">Language</a></li>
+        <li><a class="site-nav__link" href="/next-steps.html">Roadmap</a></li>
+        <li><a class="site-nav__link" href="/notes.html">Notes</a></li>
+        <li><a class="site-nav__link" href="/faq.html">FAQ</a></li>
       </ul>
     </nav>
-    <a class="btn btn--solid btn--sm" href="/donate.html">Donate</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
-      <span class="menu-toggle__bars" aria-hidden="true"></span>
-      <span class="menu-toggle__label">Menu</span>
-    </button>
-  </div>
-  <div class="site-menu" id="site-menu" data-theme="light" hidden>
-    <nav aria-label="All pages">
-      <ul class="site-menu__list">
-        <li><a class="site-menu__link" href="/">Home</a></li>
-        <li><a class="site-menu__link" href="/about.html">About</a></li>
-        <li><a class="site-menu__link" href="/how-it-works.html">How it works</a></li>
-        <li><a class="site-menu__link" href="/results.html">What we built</a></li>
-        <li><a class="site-menu__link" href="/language.html">Her language</a></li>
-        <li><a class="site-menu__link" href="/next-steps.html">Roadmap</a></li>
-        <li><a class="site-menu__link" href="/notes.html">Notes</a></li>
-        <li><a class="site-menu__link" href="/faq.html">FAQ</a></li>
-      </ul>
-    </nav>
-    <div class="site-menu__foot">
-      <a class="btn btn--solid btn--block" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="site-header__actions">
+      <a class="btn btn--dark btn--sm" href="/donate.html">Donate</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span data-nav-label>Menu</span>
+      </button>
     </div>
   </div>
 </header>
-<!--
-  PAGE SKELETON FOR INNER PAGES. Copy this file to <slug>.html and edit. Full reference: /DESIGN.md.
+<div class="site-menu" id="site-menu" hidden>
+  <nav aria-label="Main, mobile">
+    <ul class="site-menu__list">
+      <li><a class="site-menu__link" href="/about.html">About<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/how-it-works.html">How it works<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/results.html">Results<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/language.html">Language<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/next-steps.html">Roadmap<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/notes.html">Notes<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="site-menu__link" href="/faq.html">FAQ<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </nav>
+  <p class="site-menu__cta"><a class="btn btn--primary btn--lg" href="/donate.html">Support Jasmine</a></p>
+</div>
 
-  1. HEAD: set <title>, the description, og:title and og:description (table in the shared copy file). Remove the robots noindex line.
-  2. NAV: add aria-current="page" to this page's link in BOTH lists (.nav__list and .site-menu__list). Change nothing else in the header or footer.
-  3. ORDER OF GROUND: the page starts on white (data-theme="light"), may use one blush band, then crosses the weave ONCE into
-     data-theme="dark" and stays dark to the footer. Never go back to light after the weave. Short pages may skip the dark part:
-     then end with the contact band (madder) and the footer.
-  4. Every band is <section class="band" data-theme="..."> with a .wrap inside. The header reads data-theme from the band under it.
-  5. Madder red is for action only: links, buttons, the "next" marker. Never decorate with it.
-  6. No kicker or eyebrow line above headings. No stat tiles. No card grids of icons. Numbers go in a .ledger, .proof or .meters row.
-  7. Images: <figure class="figure"> + .figure__frame + figcaption (+ .credit for photographs). width/height on every img,
-     loading="lazy" below the first screen. Photos need a row in /assets/photos/credits.json and on /credits.html.
-  8. Charts: inline the SVG from /assets/charts/ inside <figure class="chart"><div class="chart__scroll" data-scroll-x ...>.
-     Use the plain file on light bands and the -dark file on dark bands.
-  9. Every link and button must go somewhere real. No href="#".
--->
 <main id="main">
 
-  <!-- Page hero: h1 plus one lead paragraph. No kicker. -->
-  <section class="band page-hero" data-theme="light" aria-labelledby="page-title">
-    <div class="wrap">
-      <h1 class="display" id="page-title" style="max-width:16em">Page title that says the point in one sentence</h1>
-      <p class="lead" style="max-width:38em">A lead paragraph of two or three sentences. It tells an investor what this page proves and why it matters, in plain words.</p>
+<!-- ===== PAGE HERO =====
+     Left aligned by default. Add .page-hero--center to centre it.
+     Optional: a render or a photo under the text in .page-hero__media. -->
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <h1 id="page-title" data-words>Page headline in sentence case</h1>
+    <p class="lead">The lead says what this page is for in one or two sentences. It is the only large paragraph on the page.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/donate.html">Support Jasmine</a>
+      <a class="btn btn--ghost" href="/how-it-works.html">See how it works<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-  </section>
+    <figure class="render page-hero__media">
+      <img src="/assets/renders3/hero-1200.webp" srcset="/assets/renders3/hero-1200.webp 1200w, /assets/renders3/hero.webp 2400w" sizes="(min-width: 80rem) 76rem, 100vw" width="2400" height="1500" fetchpriority="high" decoding="async" alt="Render of Jasmine: a white box with a touchscreen, a microphone and a camera on flexible necks, and a round speaker grille.">
+    </figure>
+  </div>
+</section>
 
-  <!-- Full-bleed photograph band. Caption inside the margins, credit under it. -->
-  <section class="band band--flush-top" data-theme="light" aria-labelledby="first-title">
-    <figure class="photo-band">
-      <div class="photo-band__frame" data-reveal>
-        <img src="/assets/img/kiosk-top.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe what the picture shows in one sentence.">
+<!-- ===== TEXT SECTION =====
+     .section gives the vertical rhythm. .section--rule draws a hairline above it.
+     .section--tight for short sections, .section--flush-top / --flush-bottom to join two sections. -->
+<section class="section section--rule" aria-labelledby="text-title">
+  <div class="wrap">
+    <div class="split split--top">
+      <h2 id="text-title" data-reveal>A section headline that states the point</h2>
+      <div class="prose" data-reveal style="--i:1">
+        <p>Body text sits in .prose, which sets the measure (66 characters), the paragraph spacing and the colour. Write one idea per paragraph.</p>
+        <p>Vary the rhythm on purpose. A long sentence that carries the detail, then a short one that lands it.</p>
+        <ul>
+          <li>Lists inside .prose get bullets and spacing.</li>
+          <li><strong>Bold</strong> is for the one phrase a skimmer must not miss.</li>
+        </ul>
+        <p><a class="link-arrow" href="/about.html"><span>A text link with an arrow</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       </div>
-      <div class="wrap"><figcaption class="figcaption">Caption in one sentence. <span class="credit">Photo: Name, <a href="/credits.html">licence</a></span></figcaption></div>
+    </div>
+    <p class="note mt-7"><strong>Tested on simulated patients.</strong> Use .note for a limit or caveat that must be read. Use .note--line for a quieter version.</p>
+  </div>
+</section>
+
+<!-- ===== SECTION HEAD + STAT STRIP =====
+     .section-head holds an h2 and an optional .lead. Add .section-head--center to centre it.
+     .stat-strip: two to four figures. Set style="--cols:4" for four. -->
+<section class="section section--rule" aria-labelledby="stats-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 id="stats-title">Numbers, each with its test named</h2>
+      <p class="lead">Every number on the site says what it was measured on.</p>
+    </div>
+    <div class="stat-strip" data-reveal>
+      <div class="stat"><span class="stat__value">86.7<small>%</small></span><span class="stat__label">Right condition named first</span><p class="stat__detail">On 10,000 simulated patients across 50 conditions.</p></div>
+      <div class="stat"><span class="stat__value">51</span><span class="stat__label">Danger rules</span><p class="stat__detail">Checked on every answer.</p></div>
+      <div class="stat"><span class="stat__value">2,208</span><span class="stat__label">Questions</span><p class="stat__detail">In Dari, Pashto and English.</p></div>
+    </div>
+    <p class="caption">A caption under the strip carries the caveat.</p>
+  </div>
+</section>
+
+<!-- ===== SPLIT: TEXT BESIDE A RENDER =====
+     .split = two equal columns. .split--text-wide (7/5), .split--media-wide (5/7), .split--reverse (media first), .split--top.
+     Whole-product renders use the -alpha file with .render--bleed so the product reads large:
+       --bleed-x, --bleed-t, --bleed-b are percentages of the column width.
+     .hotspots + .hotspot place numbered markers (--x, --y in percent of the image). Pair them with an ol.legend. -->
+<section class="section section--rule" aria-labelledby="split-title">
+  <div class="wrap">
+    <div class="split split--media-wide">
+      <div class="stack" data-reveal>
+        <h2 id="split-title">Text beside a render</h2>
+        <p class="lead">Use .stack to space a heading, a paragraph and a list.</p>
+        <ol class="legend">
+          <li><span><strong>Touchscreen</strong>, 10.1 inch</span></li>
+          <li><span><strong>Camera</strong>, on its own arm</span></li>
+          <li><span><strong>Microphone</strong>, aimed at her</span></li>
+        </ol>
+      </div>
+      <figure class="render render--bleed hotspots" data-reveal style="--i:1;--bleed-x:12;--bleed-t:20;--bleed-b:16">
+        <img src="/assets/renders3/front-alpha-900.webp" srcset="/assets/renders3/front-alpha-900.webp 900w, /assets/renders3/front-alpha.webp 1800w" sizes="(min-width: 60rem) 55vw, 100vw" width="1800" height="1800" loading="lazy" decoding="async" alt="Render of Jasmine from the front: touchscreen above a white box, speaker grille centred, microphone left, camera right.">
+        <span class="hotspot" style="--x:37;--y:48.5" aria-hidden="true">1</span>
+        <span class="hotspot" style="--x:77.5;--y:24.5" aria-hidden="true">2</span>
+        <span class="hotspot" style="--x:24.5;--y:32" aria-hidden="true">3</span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEPS and OUTCOMES =====
+     ol.steps: numbered steps, stacked. Add .steps--row for four across on desktop. Numbers only where order matters.
+     ul.outcomes: the three answers Jasmine gives. The only place status colours appear. Add .outcomes--row for three across. -->
+<section class="section section--rule" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal><h2 id="steps-title">Steps and outcomes</h2></div>
+    <ol class="steps steps--row">
+      <li class="step" data-reveal><div><h3>She answers</h3><p>She chooses Dari, Pashto or English, then taps or speaks.</p></div></li>
+      <li class="step" data-reveal style="--i:1"><div><h3>Jasmine asks</h3><p>It picks the question that tells it the most.</p></div></li>
+      <li class="step" data-reveal style="--i:2"><div><h3>It checks for danger</h3><p>51 fixed danger rules run on every answer.</p></div></li>
+      <li class="step" data-reveal style="--i:3"><div><h3>It advises</h3><p>Care at home, see a health worker, or go now.</p></div></li>
+    </ol>
+    <ul class="outcomes outcomes--row mt-7">
+      <li class="outcome outcome--home"><span class="outcome__dot" aria-hidden="true"></span><div><h3>Care at home</h3><p>Advice she can follow, and the signs that mean she should come back.</p></div></li>
+      <li class="outcome outcome--worker"><span class="outcome__dot" aria-hidden="true"></span><div><h3>See a health worker</h3><p>Where to go, and what to tell them.</p></div></li>
+      <li class="outcome outcome--now"><span class="outcome__dot" aria-hidden="true"></span><div><h3>Go now</h3><p>First aid, and a plain instruction to get help today.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== RENDER TILES (BENTO) =====
+     .bento is a six-column grid. Children span 3 by default; .span-2, .span-4, .span-6 change that.
+     .tile                 whole-product -alpha render, centred with padding, text under it.
+     .tile--bleed          close-up that runs off the TOP of its frame: picture first, flush to the tile edge.
+     .tile--bleed-bottom   close-up that runs off the BOTTOM or sides: text first, picture flush to the bottom.
+     Check each close-up: where the render is cut by its own frame, that edge must touch the tile edge. -->
+<section class="section section--rule" aria-labelledby="tiles-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal><h2 id="tiles-title">Render tiles</h2></div>
+    <div class="bento">
+      <figure class="tile tile--bleed span-2" data-reveal>
+        <div class="tile__media"><img src="/assets/renders3/speaker-grille-alpha-800.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Render of the round speaker grille on the front of the box, with the speaker and its green light ring behind it."></div>
+        <figcaption class="tile__body"><h3>The speaker sits behind a grille</h3><p>One short line of detail.</p></figcaption>
+      </figure>
+      <figure class="tile tile--bleed-bottom span-2" data-reveal style="--i:1">
+        <figcaption class="tile__body"><h3>The camera has its own arm</h3><p>One short line of detail.</p></figcaption>
+        <div class="tile__media"><img src="/assets/renders3/camera-alpha-600.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Render of the camera on its flexible black neck, beside the touchscreen."></div>
+      </figure>
+      <figure class="tile tile--bleed-bottom span-2" data-reveal style="--i:2">
+        <figcaption class="tile__body"><h3>The microphone bends toward her</h3><p>One short line of detail.</p></figcaption>
+        <div class="tile__media"><img src="/assets/renders3/microphone-alpha-600.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Render of the microphone on its flexible black neck, in front of the touchscreen."></div>
+      </figure>
+      <figure class="tile" data-reveal>
+        <div class="tile__media"><img src="/assets/renders3/rear-alpha-800.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Render of Jasmine from behind: a plain white back with one power inlet and a row of cooling slots on the side."></div>
+        <figcaption class="tile__body"><h3>One power inlet, no loose wires</h3><p>One short line of detail.</p></figcaption>
+      </figure>
+      <div class="tile tile--text" data-reveal style="--i:1">
+        <h3 class="h3">A text tile</h3>
+        <p class="small muted">.tile--text holds a short statement on the same grey as the render tiles. Do not put a card inside a tile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHOTOGRAPHS =====
+     Every photo: .photo frame (rounded), a caption "Place. Who or what.", and a credit that links to /credits.html#photos.
+     Data for alt text, author and licence: /assets/photos3/credits.json. Read usage_note before you place a photo.
+     Captions never suggest Jasmine is in use where the photo was taken.
+     Crop with .ratio-3x2, .ratio-4x3, .ratio-1x1, .ratio-4x5, .ratio-16x9; aim the crop with style="object-position:x% y%" on the img. -->
+<section class="section section--rule" aria-labelledby="photos-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal><h2 id="photos-title">Photographs</h2></div>
+
+    <!-- One photo -->
+    <figure class="figure">
+  <div class="photo ratio-16x9"><img src="/assets/photos3/nepal-health-post-blood-pressure.webp" width="1400" height="933" alt="Health worker Bisnu Poudel checks Sabina Rai&#x27;s blood pressure at Batulechaur Health Post, Pokhara, Nepal." loading="lazy" decoding="async"></div>
+  <figcaption><strong>Pokhara, Nepal.</strong> Health worker Bisnu Poudel checks a blood pressure at Batulechaur Health Post. <span class="credit">Photo: <a href="/credits.html#photos">DFAT, CC BY 4.0</a></span></figcaption>
+</figure>
+
+    <!-- Two photos, one wide and one tall -->
+    <div class="photo-pair mt-7">
+      <figure class="figure">
+  <div class="photo"><img src="/assets/photos3/afghanistan-midwife-teaching-women.webp" width="1400" height="930" alt="Nadima, a practising midwife, teaches a women&#x27;s health class with a projector in Shinkay, Afghanistan." loading="lazy" decoding="async" style="object-position:40% 30%"></div>
+  <figcaption><strong>Shinkay, Afghanistan.</strong> Nadima, a practising midwife, teaches a women's and children's health class. <span class="credit">Photo: <a href="/credits.html#photos">Sgt. Debra Richardson, Public domain</a></span></figcaption>
+</figure>
+      <figure class="figure">
+  <div class="photo"><img src="/assets/photos3/bangladesh-health-worker-korail.webp" width="1400" height="933" alt="Community health worker Parvin visits families in the Korail neighbourhood of Dhaka, Bangladesh." loading="lazy" decoding="async" style="object-position:50% 25%"></div>
+  <figcaption><strong>Dhaka, Bangladesh.</strong> Parvin, a community health worker, visits families in the Korail neighbourhood. <span class="credit">Photo: <a href="/credits.html#photos">DFID, CC BY-SA 2.0</a></span></figcaption>
+</figure>
+    </div>
+
+    <!-- Portrait grid. .mosaic--4 or .mosaic--6 sets the desktop column count. -->
+    <div class="mosaic mosaic--4 mt-7">
+      <figure class="figure">
+  <div class="photo"><img src="/assets/photos3/nigeria-midwife-njideka.webp" width="1400" height="933" alt="Njideka, a midwife in northern Nigeria." loading="lazy" decoding="async" style="object-position:80% 30%"></div>
+  <figcaption><strong>Njideka</strong>, midwife, northern Nigeria. <span class="credit">Photo: <a href="/credits.html#photos">DFID, CC BY-SA 2.0</a></span></figcaption>
+</figure>
+      <figure class="figure">
+  <div class="photo"><img src="/assets/photos3/malawi-nurse-family-planning.webp" width="1920" height="1280" alt="Nurse Chipiliro Musowa, who works in a family planning programme in Malawi, smiles at the camera." loading="lazy" decoding="async" style="object-position:82% 30%"></div>
+  <figcaption><strong>Chipiliro Musowa</strong>, nurse, Malawi. <span class="credit">Photo: <a href="/credits.html#photos">DFID, CC BY 2.0</a></span></figcaption>
+</figure>
+      <figure class="figure">
+  <div class="photo"><img src="/assets/photos3/ethiopia-graduate-midwife.webp" width="931" height="1400" alt="A newly graduated midwife from the Hamlin Fistula Hospital in Ethiopia, photographed in 2009." loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+  <figcaption><strong>A newly graduated midwife</strong>, Ethiopia. <span class="credit">Photo: <a href="/credits.html#photos">Lucy Horodny / AusAID, CC BY 2.0</a></span></figcaption>
+</figure>
+      <figure class="figure">
+  <div class="photo"><img src="/assets/photos3/vanuatu-midwife-jenny-shaw.webp" width="960" height="640" alt="Midwife Jenny Shaw at work on the maternity ward of a hospital in Vanuatu." loading="lazy" decoding="async" style="object-position:45% 30%"></div>
+  <figcaption><strong>Jenny Shaw</strong>, midwife, Vanuatu. <span class="credit">Photo: <a href="/credits.html#photos">DFAT, CC BY 4.0</a></span></figcaption>
+</figure>
+    </div>
+  </div>
+
+  <!-- Moving strip. It sits outside .wrap so it runs edge to edge. site.js makes it move on desktop;
+       on phones and under reduced motion it is a row the reader swipes. Keep the pause button. -->
+  <div class="photo-band mt-8" data-photo-band>
+    <div class="photo-band__viewport" tabindex="0" role="region" aria-label="Photographs of health workers and clinics around the world">
+      <ul class="photo-band__track">
+        <li class="photo-band__item"><div class="photo"><img src="/assets/photos3/brazil-antenatal-checkup.webp" width="1400" height="926" loading="lazy" decoding="async" alt="A nurse checks a pregnant woman at an antenatal care day in Olinda, Brazil."></div><p class="caption"><strong>Olinda, Brazil.</strong> A nurse checks a pregnant woman at an antenatal care day. <span class="credit">Photo: <a href="/credits.html#photos">Prefeitura de Olinda, CC BY 2.0</a></span></p></li>
+        <li class="photo-band__item"><div class="photo"><img src="/assets/photos3/ethiopia-health-worker-bicycle.webp" width="1400" height="932" loading="lazy" decoding="async" alt="A health extension worker with the bicycle she uses to reach far-flung villages in Ethiopia."></div><p class="caption"><strong>Ethiopia.</strong> A health extension worker with the bicycle she rides to far villages. <span class="credit">Photo: <a href="/credits.html#photos">USAID Ethiopia, CC BY 2.0</a></span></p></li>
+        <li class="photo-band__item"><div class="photo"><img src="/assets/photos3/fiji-maternity-ward-nurses.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Nurses on a maternity ward in Fiji, 2011."></div><p class="caption"><strong>Fiji.</strong> Nurses on a maternity ward, 2011. <span class="credit">Photo: <a href="/credits.html#photos">Maggie Boyle / DFAT, CC BY 2.0</a></span></p></li>
+        <li class="photo-band__item"><div class="photo"><img src="/assets/photos3/peru-rural-health-post.webp" width="1400" height="929" loading="lazy" decoding="async" alt="The health post of Andamarca district, in the highlands of Junín, Peru."></div><p class="caption"><strong>Junín, Peru.</strong> The health post of Andamarca district. <span class="credit">Photo: <a href="/credits.html#photos">Johann Wilde Huaman Ricaldi, CC BY-SA 4.0</a></span></p></li>
+      </ul>
+    </div>
+    <div class="wrap photo-band__controls">
+      <p class="small max-prose">A sourced line can sit under the strip. <span class="muted">Source: <a href="/credits.html#sources">WHO, 2025</a>.</span></p>
+      <button class="photo-band__toggle" type="button" data-band-toggle aria-pressed="false">
+        <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
+        <span data-band-label>Pause photos</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- One wide photograph between two sections. It sits outside any .wrap. Remove .photo-wide--inset for a true edge-to-edge band. -->
+<figure class="photo-wide photo-wide--inset" data-reveal>
+  <div class="photo"><img src="/assets/photos3/nepal-health-worker-blood-pressure.webp" width="1920" height="1280" loading="lazy" decoding="async" style="object-position:50% 38%" alt="Health worker Bishnu Maya Thapa checks a woman's blood pressure at Batulechaur Health Post, Pokhara, Nepal."></div>
+  <figcaption class="wrap"><strong>Pokhara, Nepal.</strong> Health worker Bishnu Maya Thapa checks a woman's blood pressure at Batulechaur Health Post. <span class="credit">Photo: <a href="/credits.html#photos">DFAT, CC BY 4.0</a></span></figcaption>
+</figure>
+
+<!-- ===== CHARTS =====
+     Charts are HTML and CSS. Black is the result, grey (.bar--before) is the starting point, red (.bar--accent,
+     .meter--accent) marks the one figure to look at, at most once per chart. Every chart has a caption that names
+     the test. Give the chart role="img" and an aria-label that states the finding. Add data-grow to animate bars once.
+     .chart-card is the grey card; a chart can also stand alone in a figure.chart. -->
+<section class="section" aria-labelledby="charts-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal><h2 id="charts-title">Charts</h2></div>
+    <div class="grid grid--3">
+      <article class="chart-card" data-reveal>
+        <h3>Meters</h3>
+        <p>One sentence that states the finding in words.</p>
+        <figure class="chart" data-grow>
+          <div class="meter" role="img" aria-label="Right condition named first: 86.7%">
+            <div class="meter__head"><span>Right condition named first</span><span class="meter__value">86.7%</span></div>
+            <div class="meter__track"><span class="meter__fill" style="--v:86.7"></span></div>
+          </div>
+          <div class="meter" role="img" aria-label="Serious cases sent to the right urgency: 96%">
+            <div class="meter__head"><span>Serious cases, right urgency</span><span class="meter__value">96%</span></div>
+            <div class="meter__track"><span class="meter__fill" style="--v:96;--i:1"></span></div>
+          </div>
+          <figcaption>10,000 simulated patients, 50 conditions.</figcaption>
+        </figure>
+      </article>
+      <article class="chart-card" data-reveal style="--i:1">
+        <h3>Bars</h3>
+        <p>--v is the bar length on a scale of 0 to 100.</p>
+        <figure class="chart" data-grow>
+          <div class="bars" role="img" aria-label="Pashto word error rate: 96% before, 42% after on the same test, 22% on unseen recordings.">
+            <div class="bars__group">
+              <p class="bars__title">Pashto words wrong</p>
+              <div class="bar bar--before"><span class="bar__label">Before</span><span class="bar__track"><span class="bar__fill" style="--v:96"></span></span><span class="bar__value">96%</span></div>
+              <div class="bar"><span class="bar__label">After, same test</span><span class="bar__track"><span class="bar__fill" style="--v:42;--i:1"></span></span><span class="bar__value">42%</span></div>
+              <div class="bar bar--accent"><span class="bar__label">After, unseen recordings</span><span class="bar__track"><span class="bar__fill" style="--v:22;--i:2"></span></span><span class="bar__value">22%</span></div>
+            </div>
+          </div>
+          <figcaption>Word error rate, lower is better. Public test sets FLEURS and Common Voice.</figcaption>
+        </figure>
+      </article>
+      <article class="chart-card" data-reveal style="--i:2">
+        <h3>Dot grid</h3>
+        <p>One dot per item. --cols sets the dots per row. Add class is-empty to a dot for a miss.</p>
+        <figure class="chart">
+          <div class="dotgrid-row">
+            <div class="dotgrid-row__label"><span>Test patients handled</span><b>50 of 50</b></div>
+            <div class="dotgrid" style="--cols:25;--max:100%" role="img" aria-label="50 of 50 test patients handled"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <figcaption>Hand-written test patients.</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <!-- Stacked bar: parts of one total. --v is each part's value; the bar shares the width between them. -->
+    <figure class="chart mt-7" style="max-width:36rem">
+      <div class="stackbar" role="img" aria-label="Cost of one Jasmine: kiosk $740, setup and clinical tools $110, spares and shipping $80, total $930.">
+        <span class="stackbar__seg" style="--v:740"></span><span class="stackbar__seg" style="--v:110"></span><span class="stackbar__seg" style="--v:80"></span>
+      </div>
+      <ul class="stackbar-legend">
+        <li><span>Kiosk</span><b>$740</b></li>
+        <li><span>Setup and clinical tools</span><b>$110</b></li>
+        <li><span>Spares and shipping</span><b>$80</b></li>
+        <li class="is-total"><span>One Jasmine</span><b>$930</b></li>
+      </ul>
     </figure>
 
-    <!-- Heading left, reading text right. -->
-    <div class="wrap" style="margin-block-start:var(--space-8)">
-      <div class="grid">
-        <h2 class="h2 col-1-5" id="first-title">Section heading, sentence case</h2>
-        <div class="prose col-7-12">
-          <p>Body text. Vary long and short sentences. Keep every number exactly as the project files give it.</p>
-          <p>A second paragraph. <a href="/results.html">An inline link</a> is underlined and madder red.</p>
-          <p><a class="link-arrow" href="/results.html">A standalone link <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </div>
-      </div>
+    <!-- Table. Wrap it in .table-wrap so it scrolls sideways on a phone. Numbers get class="num". -->
+    <div class="table-wrap mt-7">
+      <table class="table">
+        <caption>Source: the buy sheet in the project files.</caption>
+        <thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col" class="num">Price</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Row heading</th><td>Plain description.</td><td class="num">$0</td></tr>
+          <tr><th scope="row">Row heading</th><td>Plain description.</td><td class="num">$0</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td></td><td class="num">$0</td></tr></tfoot>
+      </table>
     </div>
-  </section>
-
-  <!-- Blush band: picture bleeding off the left edge, text on the right. Use at most one per page. -->
-  <section class="band" data-theme="blush" aria-labelledby="second-title">
-    <div class="wrap">
-      <div class="grid" style="align-items:center">
-        <figure class="figure col-1-6 bleed-start">
-          <div class="figure__frame ratio-3x2" data-reveal>
-            <img src="/assets/img/kiosk-front.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe the render.">
-          </div>
-          <figcaption class="wrap" style="padding-inline-end:0">Renders are always labelled as renders.</figcaption>
-        </figure>
-        <div class="col-8-12 stack">
-          <h2 class="h2" id="second-title">Second section heading</h2>
-          <p>Text beside a picture.</p>
-          <!-- Ledger: facts as ruled rows. Number and noun sit at reading size. -->
-          <dl class="ledger">
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Row label</dt><dd class="ledger__value">Value</dd><dd class="ledger__note">Optional note under the row.</dd></div>
-            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Row label</dt><dd class="ledger__value">Value</dd></div>
-          </dl>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Light band with a chart, an accordion and a timeline. -->
-  <section class="band" data-theme="light" aria-labelledby="third-title">
-    <div class="wrap stack-lg stack">
-      <div class="section-head">
-        <h2 class="h2" id="third-title">Third section heading</h2>
-        <p class="lead">Optional lead under a section heading.</p>
-      </div>
-
-      <!-- Proof line: four short facts on one ruled row. -->
-      <ul class="proof" aria-label="Short facts">
-        <li class="proof__item"><b>3</b> languages</li>
-        <li class="proof__item"><b>50</b> conditions</li>
-        <li class="proof__item"><b>51</b> danger rules</li>
-        <li class="proof__item"><b>No</b> internet needed</li>
-      </ul>
-
-      <!-- Chart: the wrapper div below, then the SVG markup pasted from /assets/charts/<name>.svg without its width and height attributes. -->
-      <figure class="chart">
-        <div class="chart__scroll" data-scroll-x role="group" aria-label="Chart. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="speech-errors-t speech-errors-d" class="cc"><title id="speech-errors-t">Retraining cut speech errors in Dari and Pashto</title><desc id="speech-errors-d">Dot chart of word error rate. Dari on the FLEURS test: 54.7% for stock Whisper, 16.6% after retraining. Pashto on the FLEURS test: 96.3% stock, 42.4% after retraining. Pashto on a separate held-out Common Voice set: 22.2% after retraining.</desc><style>
-.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#121414)}
-.cc .m{fill:var(--chart-muted,#545757)}
-.cc .b{font-weight:700}
-.cc .tn{font-variant-numeric:tabular-nums}
-.cc .g{stroke:var(--chart-grid,#E3DED6);stroke-width:1;fill:none;shape-rendering:crispEdges}
-.cc .a{fill:var(--chart-accent,#EE5520)}
-.cc .x{fill:var(--chart-context,#86817B)}
-.cc .tr{fill:var(--chart-track,#FBDCCD)}
-.cc .ln{stroke:var(--chart-context,#86817B);stroke-width:2;stroke-linecap:round;fill:none}
-
-.cc .br{stroke:var(--chart-muted,#545757);stroke-width:1;fill:none}
-.cc .ring{stroke:var(--chart-surface,#FFFFFF);stroke-width:2}
-.cc .oa{fill:var(--chart-on-accent,#121414)!important}
-.cc .ox{fill:var(--chart-on-context,#121414)!important}
-</style><g transform="translate(0,4)"><circle cx="6.0" cy="13.0" r="6" class="x ring"/><text x="20.0" y="18.0" font-size="15" class="m">Stock Whisper</text><circle cx="153.4" cy="13.0" r="6" class="a ring"/><text x="167.4" y="18.0" font-size="15" class="m">After retraining</text><text x="0.0" y="76.0" font-size="17" class="b">Dari</text><text x="0.0" y="95.0" font-size="14" class="m">FLEURS test</text><text x="0.0" y="148.0" font-size="17" class="b">Pashto</text><text x="0.0" y="167.0" font-size="14" class="m">FLEURS test</text><line x1="170.0" y1="44.0" x2="170.0" y2="270.0" class="g"/><text x="170.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">0%</text><line x1="280.0" y1="44.0" x2="280.0" y2="270.0" class="g"/><text x="280.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">25%</text><line x1="390.0" y1="44.0" x2="390.0" y2="270.0" class="g"/><text x="390.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">50%</text><line x1="500.0" y1="44.0" x2="500.0" y2="270.0" class="g"/><text x="500.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">75%</text><line x1="610.0" y1="44.0" x2="610.0" y2="270.0" class="g"/><text x="610.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">100%</text><line x1="252.0" y1="82.0" x2="401.7" y2="82.0" class="ln"/><circle cx="410.7" cy="82.0" r="7" class="x ring"/><circle cx="243.0" cy="82.0" r="7" class="a ring"/><text x="410.7" y="66.0" font-size="15" text-anchor="middle" class="m">54.7%</text><text x="243.0" y="66.0" font-size="17" text-anchor="middle" class="b">16.6%</text><line x1="365.6" y1="154.0" x2="584.7" y2="154.0" class="ln"/><circle cx="593.7" cy="154.0" r="7" class="x ring"/><circle cx="356.6" cy="154.0" r="7" class="a ring"/><text x="593.7" y="138.0" font-size="15" text-anchor="middle" class="m">96.3%</text><text x="356.6" y="138.0" font-size="17" text-anchor="middle" class="b">42.4%</text><text x="0.0" y="226.0" font-size="17" class="b">Pashto</text><text x="0.0" y="245.0" font-size="14" class="m">separate held-out set</text><circle cx="267.7" cy="232.0" r="7" class="a ring"/><text x="267.7" y="216.0" font-size="17" text-anchor="middle" class="b">22.2%</text><text x="283.7" y="237.0" font-size="14" class="m">Common Voice recordings it never trained on</text><text x="610.0" y="314.0" font-size="14" text-anchor="end" class="m">Word error rate, lower is better</text></g></svg></div>
-        <figcaption>What the chart shows, and its source.</figcaption>
-      </figure>
-
-      <!-- Meters: a share out of 100. -->
-      <dl class="meters">
-        <div class="meter" style="--v:86.7%"><dt class="meter__label">Named the right condition first</dt><dd class="meter__value">86.7%</dd></div>
-      </dl>
-
-      <!-- FAQ accordion: native details, works without script. -->
-      <div class="faq">
-        <details class="faq__item">
-          <summary class="faq__q">A question an investor would ask?</summary>
-          <div class="faq__a"><p>The answer, in two to four sentences.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary class="faq__q">A second question?</summary>
-          <div class="faq__a"><p>The answer.</p></div>
-        </details>
-      </div>
-
-      <!-- Timeline. data-state: done | next | (none). Add timeline--across for four stops in a row on wide screens. -->
-      <ol class="timeline timeline--across">
-        <li class="timeline__stop" data-state="done"><span class="timeline__when">Built</span><span class="timeline__what">What exists today.</span></li>
-        <li class="timeline__stop" data-state="next"><span class="timeline__when">Next</span><span class="timeline__what">What happens next.</span></li>
-        <li class="timeline__stop"><span class="timeline__when">Then</span><span class="timeline__what">The step after.</span></li>
-        <li class="timeline__stop"><span class="timeline__when">Later</span><span class="timeline__what">The long view.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- The weave: white turns to black here, once per page. Keep this markup exactly. -->
-  <div class="weave" data-weave data-theme="light" aria-hidden="true">
-    <div class="weave__pick"></div>
-    <div class="weave__row" style="--i:0;--n:1"></div>
-    <div class="weave__row" style="--i:1;--n:3"></div>
-    <div class="weave__row" style="--i:2;--n:5"></div>
-    <div class="weave__row" style="--i:3;--n:7"></div>
-    <div class="weave__row" style="--i:4;--n:9"></div>
-    <div class="weave__row" style="--i:5;--n:11"></div>
-    <div class="weave__row weave__row--full" style="--i:6"></div>
   </div>
+</section>
 
-  <!-- Dark band. Everything from here to the footer stays dark. -->
-  <section class="band" data-theme="dark" aria-labelledby="dark-title">
-    <div class="wrap">
-      <div class="grid">
-        <div class="col-1-5 stack">
-          <h2 class="h2" id="dark-title">Heading on the dark ground</h2>
-          <p class="muted">Secondary text uses .muted. It passes AA on every ground.</p>
-          <p><a class="btn btn--line" href="/results.html">Outlined button <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </div>
-        <figure class="figure col-7-12">
-          <div class="figure__frame ratio-3x2" data-reveal>
-            <img src="/assets/img/kiosk-jetson.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe the render.">
-          </div>
-          <figcaption>Caption.</figcaption>
-        </figure>
-      </div>
-    </div>
+<!-- ===== KIOSK SCREENS =====
+     The auto-advancing walkthrough from /assets/ui (see /assets/ui/README.md). It needs the two stylesheets in the
+     head and the two scripts at the end of the body:
+       <link rel="stylesheet" href="/assets/ui/ui3-screens.css"> <link rel="stylesheet" href="/assets/ui/showcase.css">
+       <script src="/assets/ui/ui3-screens.js" defer></script> <script src="/assets/ui/showcase.js" defer></script>
+     Markup:
+       <div class="ui3-showcase" data-ui3-showcase data-ui3-lang="en">
+         <img src="/assets/ui/screens/start-1280.webp" width="1280" height="800" loading="lazy" alt="Screen: the Jasmine start screen with one button that says Start now.">
+       </div>
+     Give it the full .wrap width so the step list sits beside the device. Never build click tabs numbered 1 2 3 4. -->
 
-    <!-- Gallery: a sideways scroller whose next plate shows past the edge. -->
-    <div class="gallery" data-scroll-x role="group" aria-label="Say what the pictures are. Scroll sideways for more." style="margin-block-start:var(--space-8)">
-      <figure class="figure"><div class="figure__frame ratio-3x2"><img src="/assets/img/kiosk-camera.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe the render."></div><figcaption>Caption.</figcaption></figure>
-      <figure class="figure"><div class="figure__frame ratio-3x2"><img src="/assets/img/kiosk-speaker.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe the render."></div><figcaption>Caption.</figcaption></figure>
-      <figure class="figure"><div class="figure__frame ratio-3x2"><img src="/assets/img/kiosk-mic.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe the render."></div><figcaption>Caption.</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- Next-page link (table of pairs in the shared copy file). -->
-  <section class="band band--tight" data-theme="dark">
-    <div class="wrap">
-      <a class="next-page" href="/how-it-works.html"><span>Next: How it works</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-  </section>
-
-  <!-- Contact band: the same on every page. Keep the two small weaves around it.
-       The FAQ page must also put id="contact" on this section: the footer "Contact" link points to /faq.html#contact.
-       When the owner supplies a contact address, change the second button to
-       <a class="btn btn--line" href="mailto:ADDRESS">Email the founder</a>. Until then it links to the FAQ. -->
-  <div class="weave weave--small" data-theme="dark" aria-hidden="true" style="--weave-to:var(--madder-600)">
-    <div class="weave__row" style="--i:0;--n:2"></div>
-    <div class="weave__row" style="--i:1;--n:4"></div>
+<!-- ===== LANGUAGE CARDS =====
+     Dari and Pashto text always carries lang and dir. site.css switches the typeface to Noto Naskh Arabic. -->
+<section class="section section--rule" aria-labelledby="lang-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal><h2 id="lang-title">Language cards</h2></div>
+    <ul class="lang-cards">
+      <li class="lang-card" data-reveal><p class="lang-card__name">Dari <span lang="fa-AF" dir="rtl">دری</span></p><p class="lang-card__text" lang="fa-AF" dir="rtl">آیا درد ساعت به ساعت شدیدتر می شود؟</p></li>
+      <li class="lang-card" data-reveal style="--i:1"><p class="lang-card__name">Pashto <span lang="ps" dir="rtl">پښتو</span></p><p class="lang-card__text" lang="ps" dir="rtl">آیا درد ساعت په ساعت سختیږي؟</p></li>
+      <li class="lang-card" data-reveal style="--i:2"><p class="lang-card__name">English</p><p class="lang-card__text">Is the pain getting stronger, hour by hour?</p></li>
+    </ul>
+    <p class="caption mt-4">The Dari and Pashto are drafts until native speakers review them.</p>
   </div>
-  <section class="band cta-band" data-theme="madder" aria-labelledby="cta-title">
-    <div class="wrap">
-      <div class="grid" style="align-items:end">
-        <h2 class="cta-band__title col-1-7" id="cta-title">Help us put the first kiosk in a clinic</h2>
-        <div class="col-8-12 stack">
-          <p class="cta-band__body">Corpus Medtech is raising money for its first pilot kiosk and the clinical review that must come before it. If you fund health work in Afghanistan, run a women’s clinic, or speak Dari or Pashto and want to review the wording, we want to hear from you.</p>
-          <div class="cluster">
-            <a class="btn btn--solid" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--line" href="/faq.html">Read all questions</a>
-          </div>
-          <p class="cta-band__fine">Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <div class="weave weave--small" data-theme="madder" aria-hidden="true" style="--weave-to:var(--wool-950)">
-    <div class="weave__row" style="--i:0;--n:2"></div>
-    <div class="weave__row" style="--i:1;--n:4"></div>
+</section>
+
+<!-- ===== TIMELINE =====
+     Vertical by default. .timeline--row lays the stops across on desktop (set style="--cols:5" for five).
+     .is-done = finished (black dot). .is-next = the one step in progress (red dot, once). No dates. -->
+<section class="section section--rule" aria-labelledby="time-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal><h2 id="time-title">Timeline</h2></div>
+    <ol class="timeline timeline--row">
+      <li class="timeline__stop is-done"><span class="timeline__dot" aria-hidden="true"></span><h3>Built</h3><p>Software, speech recognition and the kiosk design, tested on simulated patients.</p></li>
+      <li class="timeline__stop is-next"><span class="timeline__dot" aria-hidden="true"></span><h3>Next</h3><p>A doctor or midwife reviews every rule and line of advice.</p></li>
+      <li class="timeline__stop"><span class="timeline__dot" aria-hidden="true"></span><h3>Then</h3><p>Build the first Jasmine and test it with recorded speech, after ethics review.</p></li>
+      <li class="timeline__stop"><span class="timeline__dot" aria-hidden="true"></span><h3>Later</h3><p>Clinics that serve women where female health workers are scarce.</p></li>
+    </ol>
   </div>
+</section>
+
+<!-- ===== CARDS and QUESTIONS =====
+     .card: a bordered block, or a link (a.card). Use .grid.grid--2, --3 or --4 around them. Never a card inside a card.
+     .faq: native details elements, so it works with no script. Give each details an id so other pages can link to it. -->
+<section class="section section--rule" aria-labelledby="cards-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal><h2 id="cards-title">Cards and questions</h2></div>
+    <div class="grid grid--3">
+      <div class="card"><p class="card__price">$15</p><h3>A card with a price</h3><p>One or two lines of plain detail.</p></div>
+      <div class="card"><h3>A plain card</h3><p>One or two lines of plain detail.</p></div>
+      <a class="card" href="/faq.html"><h3>A card that is a link</h3><p>The whole card is the link. Say where it goes.</p></a>
+    </div>
+    <div class="faq mt-7 wrap--narrow">
+      <details id="example-question"><summary>A question, written the way a reader would ask it</summary><p>The answer, in two or three plain sentences.</p></details>
+      <details><summary>A second question</summary><p>The answer.</p><p>A second paragraph if it is needed.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT BLOCK =====
+     The same block closes every inner page, above the next-page link. Copy: docs/writing/copy3/shared.md.
+     data-contact: /js/config.js turns the link into a mailto when a contact address is set. Until then it goes to /donate.html#contact. -->
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap">
+    <h2 id="cta-title" data-reveal>Help build the first Jasmine</h2>
+    <p class="lead" data-reveal style="--i:1">Corpus Medtech is raising money to build the first kiosk and pay for the medical review that comes before any woman uses it. If you fund women's health, run a clinic, or speak Dari or Pashto, we would like to hear from you.</p>
+    <div class="btn-row" data-reveal style="--i:2">
+      <a class="btn btn--primary btn--lg" href="/donate.html">Support Jasmine</a>
+      <a class="btn btn--ghost btn--lg" href="/donate.html#contact" data-contact>Contact the founder<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEXT PAGE =====
+     The last thing in <main> on every inner page. The table of which page comes next is in shared.md. -->
+<a class="next-page" href="/how-it-works.html">
+  <span class="wrap next-page__inner">
+    <span><span class="next-page__label">Next</span><span class="next-page__title">How it works</span></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+  </span>
+</a>
 
 </main>
-<footer class="site-footer" data-theme="dark">
+
+<!-- Footer. The only black area on the site. Keep it identical on every page. -->
+<footer class="site-footer">
   <div class="wrap">
-    <div class="site-footer__grid">
-      <div class="site-footer__about">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
         <a class="brand" href="/" aria-label="Corpus Medtech home">
-          <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
-          Corpus Medtech
+          <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="brand__name">Corpus <span>Medtech</span></span>
         </a>
-        <p>An offline women’s health check for Afghanistan, in Dari, Pashto and English.</p>
+        <p class="site-footer__blurb">Corpus Medtech builds Jasmine, a private health check for women that runs with no internet.</p>
+        <a class="btn btn--light btn--sm" href="/donate.html">Donate</a>
       </div>
-      <nav aria-labelledby="foot-project">
-        <h2 class="site-footer__title" id="foot-project">The project</h2>
-        <ul class="site-footer__links">
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/how-it-works.html">How it works</a></li>
-          <li><a href="/results.html">What we built</a></li>
-          <li><a href="/language.html">Her language</a></li>
-        </ul>
-      </nav>
-      <nav aria-labelledby="foot-involved">
-        <h2 class="site-footer__title" id="foot-involved">Get involved</h2>
-        <ul class="site-footer__links">
-          <li><a href="/next-steps.html">Roadmap</a></li>
-          <li><a href="/donate.html">Donate</a></li>
-          <li><a href="/faq.html">FAQ</a></li>
-          <li><a href="/faq.html#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <nav aria-labelledby="foot-read">
-        <h2 class="site-footer__title" id="foot-read">Read</h2>
-        <ul class="site-footer__links">
-          <li><a href="/notes.html">Notes from the build</a></li>
-          <li><a href="/credits.html">Credits</a></li>
-        </ul>
-      </nav>
+      <div class="site-footer__cols">
+        <nav aria-labelledby="foot-project">
+          <h2 class="site-footer__title" id="foot-project">Project</h2>
+          <ul class="site-footer__list">
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/how-it-works.html">How it works</a></li>
+            <li><a href="/results.html">Results</a></li>
+            <li><a href="/language.html">Language</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-involved">
+          <h2 class="site-footer__title" id="foot-involved">Get involved</h2>
+          <ul class="site-footer__list">
+            <li><a href="/next-steps.html">Roadmap</a></li>
+            <li><a href="/donate.html">Give</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/donate.html#contact" data-contact>Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-read">
+          <h2 class="site-footer__title" id="foot-read">Read</h2>
+          <ul class="site-footer__list">
+            <li><a href="/notes.html">Notes from the build</a></li>
+            <li><a href="/credits.html">Photo and data credits</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
     <div class="site-footer__legal">
-      <p>© <span data-year>2026</span> Corpus Medtech</p>
-      <p>Corpus is a research prototype. It is not for patient use until a doctor or midwife has reviewed its rules and advice.</p>
-      <p>Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
+      <p>Jasmine is a research prototype. It is not for patient use until a doctor or midwife has reviewed its rules and advice.</p>
+      <p>Images of Jasmine are computer renders of the design.</p>
+      <p>© 2026 Corpus Medtech</p>
     </div>
-    <p class="site-footer__wordmark" aria-hidden="true">Corpus</p>
   </div>
 </footer>
+
+<script src="/js/config.js" defer></script>
 <script src="/js/site.js" defer></script>
 </body>
 </html>

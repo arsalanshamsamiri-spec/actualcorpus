@@ -1,197 +1,250 @@
-/* Corpus Medtech site behaviour. No dependencies.
-   1 menu  2 header and page theme follow the section under the bar  3 the weave
-   4 switchers (steps, voices)  5 reveals  6 footer year
-   Everything on the page reads and works without this file. */
-(() => {
+/* Corpus Medtech: shared behaviour for every page. No dependencies, no build step.
+   Every feature is optional: pages read and work with this file missing.
+
+   Hooks
+     [data-nav-toggle] + #site-menu   mobile menu
+     [data-film]                      hero film (loads the video, pause control, chapters)
+     [data-photo-band]                moving strip of photos
+     [data-reveal]                    fade up once when scrolled into view (--i sets the order)
+     [data-grow]                      chart bars grow once when scrolled into view
+     [data-words]                     staggered word reveal for one headline
+*/
+(function () {
   'use strict';
-  const root = document.documentElement;
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const header = $('.site-header');
 
-  /* 1. Mobile menu: a disclosure that behaves like a dialog while it is open */
-  const toggle = $('.menu-toggle');
-  const menu = $('#site-menu');
+  var doc = document;
+  var root = doc.documentElement;
+  var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduced = function () { return !!(reduceQuery && reduceQuery.matches); };
+  var finePointer = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)').matches : true;
+  var $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
+
+  /* Header hairline once the page has scrolled ----------------------------- */
+  var header = $('.site-header');
+  if (header) {
+    var setScrolled = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+    setScrolled();
+    window.addEventListener('scroll', setScrolled, { passive: true });
+  }
+
+  /* Mobile menu ------------------------------------------------------------ */
+  var toggle = $('[data-nav-toggle]');
+  var menu = $('#site-menu');
   if (toggle && menu) {
-    const label = $('.menu-toggle__label', toggle);
-    const others = $$('main, .site-footer');
-    const setOpen = (open, returnFocus = true) => {
-      toggle.setAttribute('aria-expanded', String(open));
-      if (label) label.textContent = open ? 'Close' : 'Menu';
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    var label = $('[data-nav-label]', toggle);
+    var behind = $$('main, .site-footer');
+    var setMenu = function (open, returnFocus) {
       menu.hidden = !open;
-      document.body.classList.toggle('menu-open', open);
-      others.forEach((el) => { el.inert = open; });
-      if (open) {
-        const first = $('a', menu);
-        if (first) first.focus({ preventScroll: true });
-      } else if (returnFocus) {
-        toggle.focus({ preventScroll: true });
-      }
+      toggle.setAttribute('aria-expanded', String(open));
+      if (label) label.textContent = open ? 'Close menu' : 'Menu';
+      doc.body.classList.toggle('is-menu-open', open);
+      behind.forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+      if (open) { var first = $('a', menu); if (first) first.focus({ preventScroll: true }); }
+      else if (returnFocus) toggle.focus({ preventScroll: true });
     };
-    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
-    toggle.addEventListener('click', () => setOpen(!isOpen()));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isOpen()) setOpen(false);
-    });
-    /* Keep Tab inside the bar and the open panel */
-    menu.addEventListener('keydown', (e) => {
+    toggle.addEventListener('click', function () { setMenu(menu.hidden, true); });
+    doc.addEventListener('keydown', function (e) {
+      if (menu.hidden) return;
+      if (e.key === 'Escape') { setMenu(false, true); return; }
       if (e.key !== 'Tab') return;
-      const links = $$('a, button', menu);
-      const last = links[links.length - 1];
-      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); toggle.focus(); }
-      if (e.shiftKey && document.activeElement === links[0]) { e.preventDefault(); toggle.focus(); }
+      /* Keep focus inside the header and the open menu. */
+      var items = $$('a[href], button:not([disabled])', header).concat($$('a[href], button:not([disabled])', menu))
+        .filter(function (el) { return el.offsetParent !== null; });
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
     });
-    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false, false); });
-    window.matchMedia('(min-width: 66rem)').addEventListener('change', (e) => { if (e.matches && isOpen()) setOpen(false, false); });
-  }
-
-  /* 2. The bar and the page take the theme of the section under the bar */
-  const themed = $$('main [data-theme], .site-footer[data-theme]');
-  const metaTheme = $('meta[name="theme-color"]:not([media])');
-  const barColors = { light: '#fdfcfa', blush: '#fde2e3', dark: '#0c0a08', madder: '#b01e25' };
-  let currentTheme = '';
-  const applyTheme = (theme) => {
-    if (!theme || theme === currentTheme) return;
-    currentTheme = theme;
-    if (header) header.dataset.theme = theme;
-    if (menu) menu.dataset.theme = theme === 'madder' ? 'dark' : theme;
-    root.dataset.pageTheme = theme === 'dark' || theme === 'madder' ? 'dark' : 'light';
-    if (metaTheme) metaTheme.setAttribute('content', barColors[theme] || barColors.light);
-  };
-  const readTheme = () => {
-    const probe = (header ? header.offsetHeight : 64) + 1;
-    let theme = themed.length ? themed[0].dataset.theme : 'light';
-    for (const el of themed) {
-      const r = el.getBoundingClientRect();
-      if (r.top <= probe && r.bottom > probe) { theme = el.dataset.theme; break; }
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false, false); });
+    if (window.matchMedia) {
+      var wide = window.matchMedia('(min-width: 68rem)');
+      var onWide = function () { if (wide.matches && !menu.hidden) setMenu(false, false); };
+      if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
     }
-    applyTheme(theme);
-  };
-
-  /* 3. The weave: black weft rows cross the cloth as the band travels up the screen */
-  const weaves = $$('[data-weave]');
-  const readWeave = () => {
-    if (reduceMotion.matches) return;
-    const vh = window.innerHeight;
-    weaves.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -vh || r.top > vh * 2) return;
-      /* 0 when the band's top meets the bottom of the screen, 1 when its foot reaches 45% up */
-      const start = vh;
-      const end = vh * 0.55 - r.height;
-      const p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
-      el.style.setProperty('--p', p.toFixed(4));
-    });
-  };
-
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { ticking = false; readTheme(); readWeave(); });
-  };
-  if (themed.length || weaves.length) {
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    reduceMotion.addEventListener('change', () => {
-      if (reduceMotion.matches) weaves.forEach((el) => el.style.removeProperty('--p'));
-      else readWeave();
-    });
-    readTheme();
-    readWeave();
   }
 
-  /* 3b. Sideways scrollers (gallery, charts on small screens) take keyboard focus only while they overflow */
-  const scrollers = $$('[data-scroll-x]');
-  const readScrollers = () => scrollers.forEach((el) => {
-    if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0;
-    else el.removeAttribute('tabindex');
-  });
-  if (scrollers.length) {
-    readScrollers();
-    window.addEventListener('resize', readScrollers, { passive: true });
-    window.addEventListener('load', readScrollers, { once: true });
-  }
-
-  /* 4. Switchers: a group of pressed buttons that shows one panel at a time.
-        Without this script every panel is simply visible, one after another. */
-  $$('[data-switcher]').forEach((group) => {
-    const panels = $$('[data-switch-panel]', group);
-    if (panels.length < 2) return;
-    let buttons = $$('[data-switch-for]', group).map((head) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = head.className;
-      btn.dataset.switchFor = head.dataset.switchFor;
-      while (head.firstChild) btn.appendChild(head.firstChild);
-      head.replaceWith(btn);
-      return btn;
-    });
-    const tabs = $('[data-switch-tabs]', group);
-    if (!buttons.length && tabs) {
-      buttons = panels.map((panel) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = tabs.dataset.switchTabs || '';
-        btn.dataset.switchFor = panel.id;
-        btn.textContent = panel.dataset.switchLabel || panel.id;
-        tabs.appendChild(btn);
-        return btn;
-      });
-      tabs.hidden = false;
-    }
-    if (!buttons.length) return;
-    const select = (id) => {
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.switchFor === id)));
-      panels.forEach((p) => { p.hidden = p.id !== id; });
-    };
-    buttons.forEach((b) => {
-      b.setAttribute('aria-controls', b.dataset.switchFor);
-      b.addEventListener('click', () => select(b.dataset.switchFor));
-    });
-    group.classList.add('is-enhanced');
-    select(panels[0].id);
-  });
-
-  /* 5. Reveals, each once */
-  const revealEls = $$('[data-reveal]');
-  const wordEls = $$('[data-word-reveal]');
-  const splitWords = (el) => {
-    const text = el.textContent || '';
+  /* Scroll reveals --------------------------------------------------------- */
+  $$('[data-words]').forEach(function (el) {
+    /* Split a plain-text headline into words. The full text stays readable to assistive tech. */
+    if (el.children.length) return;
+    var text = el.textContent.trim();
+    el.setAttribute('aria-label', text);
     el.textContent = '';
-    el.setAttribute('aria-label', text.trim().replace(/\s+/g, ' '));
-    let i = 0;
-    text.split(/(\s+)/).forEach((part) => {
-      if (!part.trim()) { if (part) el.appendChild(document.createTextNode(' ')); return; }
-      const word = document.createElement('span');
-      word.className = 'word-reveal__word';
-      word.setAttribute('aria-hidden', 'true');
-      word.style.setProperty('--word-index', i++);
-      word.textContent = part;
-      el.appendChild(word);
+    text.split(/\s+/).forEach(function (word, i, all) {
+      var span = doc.createElement('span');
+      span.className = 'w';
+      span.setAttribute('aria-hidden', 'true');
+      span.style.setProperty('--i', i);
+      span.textContent = word;
+      el.appendChild(span);
+      if (i < all.length - 1) el.appendChild(doc.createTextNode(' '));
     });
-  };
-  if (reduceMotion.matches || !('IntersectionObserver' in window)) {
-    revealEls.concat(wordEls).forEach((el) => el.classList.add('is-ready', 'is-visible'));
-  } else {
-    const io = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
+  });
+
+  var revealEls = $$('[data-reveal], [data-grow], [data-words]');
+  if (revealEls.length) {
+    if (!('IntersectionObserver' in window) || reduced()) {
+      revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+      var revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          revealIO.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      revealEls.forEach(function (el) { revealIO.observe(el); });
+      /* Safety net: never leave content hidden if the observer does not fire. */
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          revealEls.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('is-in');
+          });
+        }, 1200);
       });
-    }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
-    revealEls.forEach((el) => io.observe(el));
-    /* Nothing may stay masked if the observer never reports (print preview, odd embeds) */
-    window.addEventListener('load', () => setTimeout(() => {
-      revealEls.forEach((el) => { if (el.getBoundingClientRect().bottom < 0) el.classList.add('is-visible'); });
-    }, 0), { once: true });
-    const startWords = () => wordEls.forEach((el) => { splitWords(el); el.classList.add('is-ready'); io.observe(el); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(startWords); else startWords();
+    }
   }
 
-  /* 6. Footer year */
-  $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+  /* Hero film -------------------------------------------------------------- */
+  $$('[data-film]').forEach(function (film) {
+    var video = $('video', film);
+    if (!video) return;
+    var toggleBtn = $('[data-film-toggle]', film);
+    var toggleText = toggleBtn ? $('.visually-hidden', toggleBtn) : null;
+    var chapters = $$('[data-film-chapter]', film);
+    var caption = $('[data-film-caption]', film);
+    var starts = chapters.map(function (c) { return parseFloat(c.getAttribute('data-film-chapter')) || 0; });
+    var total = parseFloat(film.getAttribute('data-film-length')) || 12.5;
+    var loaded = false, userPaused = false, inView = true, raf = 0, activeIndex = -1;
+
+    var conn = navigator.connection || {};
+    var small = window.innerWidth < 768 || conn.saveData === true;
+
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      var suffix = small ? '-sm' : '';
+      [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (pair) {
+        var src = video.getAttribute('data-' + pair[0] + suffix) || video.getAttribute('data-' + pair[0]);
+        if (!src) return;
+        var s = doc.createElement('source');
+        s.src = src; s.type = pair[1];
+        video.appendChild(s);
+      });
+      video.load();
+    }
+    function play() {
+      load();
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { setState(false); });
+    }
+    function setState(playing) {
+      film.classList.toggle('is-playing', playing);
+      if (playing) film.classList.add('has-started');
+      if (toggleBtn) toggleBtn.setAttribute('aria-label', playing ? 'Pause the film' : 'Play the film');
+      if (toggleText) toggleText.textContent = playing ? 'Pause the film' : 'Play the film';
+      cancelAnimationFrame(raf);
+      if (playing) tick(); else paint();
+    }
+    function paint() {
+      var t = video.currentTime || 0;
+      var idx = 0;
+      chapters.forEach(function (c, i) {
+        var from = starts[i], to = i + 1 < starts.length ? starts[i + 1] : total;
+        var p = Math.max(0, Math.min(1, (t - from) / (to - from)));
+        var bar = $('i', c);
+        if (bar) bar.style.setProperty('--p', p.toFixed(3));
+        if (t >= from) idx = i;
+      });
+      if (idx !== activeIndex) {
+        activeIndex = idx;
+        chapters.forEach(function (c, i) {
+          c.classList.toggle('is-active', i === idx);
+          if (i === idx) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+        });
+        if (caption && chapters[idx]) caption.textContent = chapters[idx].getAttribute('data-caption') || '';
+      }
+    }
+    function tick() { paint(); raf = requestAnimationFrame(tick); }
+
+    video.addEventListener('playing', function () { setState(true); });
+    video.addEventListener('pause', function () { setState(false); });
+    video.addEventListener('seeked', paint);
+
+    if (toggleBtn) toggleBtn.addEventListener('click', function () {
+      if (video.paused) { userPaused = false; play(); }
+      else { userPaused = true; video.pause(); }
+    });
+    chapters.forEach(function (c, i) {
+      c.addEventListener('click', function () {
+        load();
+        var seek = function () { try { video.currentTime = starts[i] + 0.05; } catch (e) {} film.classList.add('has-started'); paint(); };
+        if (video.readyState >= 1) seek(); else video.addEventListener('loadedmetadata', seek, { once: true });
+        /* Choosing a part is a request to watch it, except under reduced motion, where it only shows that frame. */
+        if (!reduced()) { userPaused = false; play(); }
+      });
+    });
+
+    paint();
+    if (!reduced()) {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          inView = entries[0].isIntersecting;
+          if (inView && !userPaused) play();
+          else if (!inView && !video.paused) video.pause();
+        }, { threshold: 0.15 }).observe(film);
+      } else { play(); }
+      doc.addEventListener('visibilitychange', function () {
+        if (doc.hidden) { if (!video.paused) video.pause(); }
+        else if (inView && !userPaused) play();
+      });
+    }
+  });
+
+  /* Photo band ------------------------------------------------------------- */
+  $$('[data-photo-band]').forEach(function (band) {
+    var track = $('.photo-band__track', band);
+    var btn = $('[data-band-toggle]', band);
+    if (!track || reduced() || !finePointer) return;   /* touch and reduced motion keep the swipeable row */
+    var items = $$('.photo-band__item', track);
+    if (items.length < 3) return;
+    var speed = parseFloat(band.getAttribute('data-speed')) || 34;   /* px per second */
+
+    items.forEach(function (item) {
+      var clone = item.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      $$('a', clone).forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+      $$('img', clone).forEach(function (img) { img.setAttribute('alt', ''); });
+      track.appendChild(clone);
+    });
+    function measure() {
+      var firstClone = track.children[items.length];
+      var shift = firstClone.offsetLeft - items[0].offsetLeft;
+      band.style.setProperty('--band-shift', shift + 'px');
+      band.style.setProperty('--band-time', (shift / speed).toFixed(1) + 's');
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    band.classList.add('is-running');
+
+    var userPaused = false, hover = false, focus = false, offscreen = false;
+    var label = btn ? $('[data-band-label]', btn) : null;
+    function sync() {
+      band.classList.toggle('is-paused', userPaused || hover || focus || offscreen);
+      if (btn) btn.setAttribute('aria-pressed', String(userPaused));
+      if (label) label.textContent = userPaused ? 'Play photos' : 'Pause photos';
+    }
+    track.addEventListener('mouseenter', function () { hover = true; sync(); });
+    track.addEventListener('mouseleave', function () { hover = false; sync(); });
+    track.addEventListener('focusin', function () { focus = true; sync(); });
+    track.addEventListener('focusout', function () { focus = false; sync(); });
+    if (btn) btn.addEventListener('click', function () { userPaused = !userPaused; sync(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { offscreen = !entries[0].isIntersecting; sync(); }).observe(band);
+    }
+    sync();
+  });
 })();
