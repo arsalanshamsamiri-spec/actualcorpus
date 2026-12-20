@@ -1,1 +1,197 @@
-(()=>{'use strict';const MARK=[0,1400,6e3,13e3,23e3,34e3,39e3,45e3,5e4,54e3];const N=9;const NAMES=['Start','Manifesto','About','How it works','What we built','Her language','Next steps','Notes','Contact'];const PAPER=[3,6,8];const root=document.documentElement;const $=(s,el=document)=>el.querySelector(s);const $$=(s,el=document)=>[...el.querySelectorAll(s)];const sleep=ms=>new Promise((r=>setTimeout(r,ms)));const slides=$$('.sl');const SL=n=>slides[n-1];const card=$('#card'),bar=$('#tl'),rst=$('#rst');const kabulFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kabul',hour:'2-digit',minute:'2-digit',hour12:false});function clocks(){const[h,m]=kabulFmt.format(new Date).split(':');$$('.kabul').forEach((el=>{el.innerHTML=`${h}<span class='colon'>:</span>${m}`}))}clocks();setInterval(clocks,15e3);const ATOM=['etoile','forme','arr','btn__arrow','dot','rb','kabul'];function wrap(node,i){const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');const wi=document.createElement('span');wi.className='wi';wi.style.setProperty('--i',i);w.appendChild(wi);return[w,wi]}function split(el){let i=0;if(!el.matches('ul,ol,.avatars,.stat'))el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());const walk=node=>{[...node.childNodes].forEach((c=>{if(c.nodeType===3){const frag=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach((p=>{if(!p)return;if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(' '));return}const[w,wi]=wrap(null,i++);wi.textContent=p;frag.appendChild(w)}));c.replaceWith(frag)}else if(c.nodeType===1){if(ATOM.some((k=>c.classList.contains(k)))||!c.textContent.trim()){const[w,wi]=wrap(null,i++);c.replaceWith(w);wi.appendChild(c)}else walk(c)}}))};walk(el);if(el.matches('ul,ol,.avatars,.stat'))$$('.w',el).forEach((w=>w.removeAttribute('aria-hidden')))}$$('[data-split]').forEach(split);$$('.subs,.cases,.quotes,.who,.places,.news,.pline,.formes4,.smallrow,.wordmark').forEach(((el,k)=>{el.classList.add('fade');if(!el.style.getPropertyValue('--d'))el.style.setProperty('--d','360ms')}));const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced||location.hash==='#page'){root.classList.add('as-page');$$('.num').forEach((el=>el.textContent=(+el.dataset.to).toLocaleString('en-US')));$('#aspage').textContent='View as slides';$('#aspage').addEventListener('click',(e=>{e.preventDefault();location.hash='';location.reload()}));$$('[data-go]').forEach((a=>a.addEventListener('click',(e=>{e.preventDefault();SL(+a.dataset.go).scrollIntoView({behavior:'auto'})}))));return}$('#aspage').addEventListener('click',(e=>{e.preventDefault();location.hash='page';location.reload()}));function fit(){const s=Math.min(innerWidth/1280,innerHeight/832);root.style.setProperty('--s',innerWidth>=940?s:1)}const E={lin:p=>p,out:p=>1-Math.pow(1-p,4),io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2};const T=[];const tween=(t0,ms,fn,ease=E.out)=>T.push({t0:t0,ms:ms,fn:fn,ease:ease});const at=(t0,fn)=>tween(t0,0,fn,E.lin);let VT=0;function setTime(vt){VT=vt;for(const x of T){const p=x.ms?Math.min(1,Math.max(0,(vt-x.t0)/x.ms)):vt>=x.t0?1:0;x.fn(x.ease(p))}}const story={seek:t=>setTime(t)};const op=(el,a,b)=>p=>{el.style.opacity=a+(b-a)*p};const xfade=(list,t0,every,dur=500)=>list.forEach(((el,k)=>{if(k===0)return;tween(t0+every*k,dur,op(el,0,1),E.io);tween(t0+every*k,dur,op(list[k-1],1,0),E.io)}));const fmt=n=>Math.round(n).toLocaleString('en-US');const setOn=(els,k)=>els.forEach(((el,j)=>el.classList.toggle('on',j===k)));$$('.plaque').reverse().forEach(((pl,k)=>tween(MARK[0]+80*k,600,(p=>pl.style.setProperty('--fan',`${(p*4).toFixed(2)}px`)))));xfade($$('.s1i'),0,450,400);tween(MARK[1],4600,(p=>{$('#kb').style.transform=`scale(${1+.12*p}) translate(${-1.5*p}%,${-1*p}%)`}),E.lin);xfade($$('.s2i'),MARK[1],2300,900);xfade($$('.s3i'),MARK[2],1200);$$('.num').forEach((el=>{const to=+el.dataset.to,from=+(el.dataset.from||0);tween(MARK[2],2e3,(p=>{el.textContent=fmt(from+(to-from)*p)}))}));{const rows=$$('.acc__row'),subs=$$('.sub'),imgs=$$('.s4i');const step=(MARK[4]-MARK[3])/4;tween(MARK[3],MARK[4]-MARK[3],(()=>{const k=Math.min(3,Math.max(0,Math.floor((VT-MARK[3])/step)));rows.forEach(((r,j)=>r.classList.toggle('open',j===k)));setOn(subs,k)}),E.lin);xfade(imgs,MARK[3],step,500)}{const cases=$$('.case'),seg=(MARK[5]-MARK[4])/3;tween(MARK[4],MARK[5]-MARK[4],(()=>{const k=Math.min(2,Math.max(0,Math.floor((VT-MARK[4])/seg)));setOn(cases,k);const f=Math.min(1,Math.max(0,(VT-MARK[4]-k*seg)/(seg-400)));$('#pline').style.transform=`scaleX(${f})`}),E.lin);[1,2].forEach((k=>tween(MARK[4]+seg*k-700,900,(p=>{$('#track').style.transform=`translateX(${-(k-1+p)*100/3}%)`}),E.io)))}{const qs=$$('.q'),avs=$$('.av');tween(MARK[5],MARK[6]-MARK[5],(()=>{const t=VT-MARK[5],k=Math.min(2,Math.floor(t/1700));setOn(qs,k);avs.forEach(((a,j)=>a.classList.toggle('is-on',j===k)));$('#qcount').textContent='0'+(k+1);$('#vtime').textContent='0:0'+Math.min(4,Math.floor(t/1e3*.8))}),E.lin)}{const pl=$$('.place'),seg=(MARK[7]-MARK[6])/4;tween(MARK[6],MARK[7]-MARK[6],(()=>setOn(pl,Math.min(3,Math.floor((VT-MARK[6])/seg)))),E.lin);xfade($$('.s7i'),MARK[6],seg,500)}$$('.s8i').forEach(((el,k)=>{const t0=MARK[7]+200+k*1500;tween(t0,700,(p=>{el.style.opacity=p;el.style.transform=`scale(${.6+.4*p})`}));tween(t0+150,900,(p=>{el.querySelector('.burst').style.transform=`scale(${p}) rotate(${(1-p)*-90}deg)`}));if(k)tween(t0,500,op($$('.s8i')[k-1],1,0),E.io)}));$$('.nw').forEach(((el,k)=>tween(MARK[7]+200+k*1500,600,(p=>{el.style.opacity=.35+.65*p}))));tween(MARK[8],1600,(p=>{$('.wordmark').style.translate=`0 ${(1-p)*60}px`}));function slotRect(n){if(n===2)return{left:0,top:0,width:innerWidth,height:innerHeight};const s=$(`[data-slot='${n}']`);const r=s.getBoundingClientRect();return{left:r.left,top:r.top,width:r.width,height:r.height}}function place(n){const r=slotRect(n);Object.assign(card.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});card.style.transform=n===1?'rotate(-4deg)':'none';card.dataset.scene=n;card.classList.toggle('gone',n===9)}const outTimers={};function hide(n){const sl=SL(n);sl.classList.remove('in');sl.classList.add('out');clearTimeout(outTimers[n]);outTimers[n]=setTimeout((()=>sl.classList.remove('out')),900)}function show(n){const sl=SL(n);clearTimeout(outTimers[n]);sl.classList.remove('out');void sl.offsetWidth;sl.classList.add('in')}const ticks=$('#ticks');for(let n=1;n<=N;n++){const b=document.createElement('button');b.setAttribute('aria-label',`Go to ${NAMES[n-1]}`);b.innerHTML=`<span>${NAMES[n-1]}</span>`;b.addEventListener('click',(()=>go(n)));ticks.appendChild(b)}const setTick=n=>$$('button',ticks).forEach(((b,k)=>{b.classList.toggle('on',k===n-1);b.toggleAttribute('aria-current',k===n-1)}));let barTimer;function playTo(to,from,id){return new Promise((res=>{clearTimeout(barTimer);setTime(from);bar.style.opacity=1;bar.style.transform='scaleX(0)';let last=performance.now();const loop=now=>{if(id!==tk){res();return}VT=Math.min(to,VT+(now-last));last=now;setTime(VT);bar.style.transform=`scaleX(${(VT-from)/(to-from)})`;if(VT<to)requestAnimationFrame(loop);else{bar.style.transform='scaleX(1)';barTimer=setTimeout((()=>{bar.style.opacity=0}),650);res()}};requestAnimationFrame(loop)}))}let cur=1,busy=false,tk=0;function step(d){go((cur-1+d+N)%N+1);return true}function go(n){const from=cur,id=++tk;busy=true;cur=n;closeDD();if(n!==from)hide(from);root.dataset.s=n;setTick(n);place(n);setTime(MARK[n-1]);show(n);playTo(MARK[n],MARK[n-1],id).then((()=>{if(id===tk)busy=false}))}let wLock=false,wLast=0,wAcc=0;addEventListener('wheel',(e=>{if(e.target.closest('.R')&&innerWidth<600&&Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();const now=performance.now();if(now-wLast>160){wLock=false;wAcc=0}wLast=now;if(wLock)return;wAcc+=e.deltaY;if(Math.abs(wAcc)<30)return;const d=wAcc>0?1:-1;wAcc=0;wLock=true;flash(d>0?'down':'up');step(d)}),{passive:false});let tx=0,ty=null;addEventListener('touchstart',(e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX}),{passive:true});addEventListener('touchend',(e=>{if(ty===null)return;const dy=ty-e.changedTouches[0].clientY,dx=tx-e.changedTouches[0].clientX;ty=null;if(Math.abs(dy)>40&&Math.abs(dy)>Math.abs(dx)*1.2)step(dy>0?1:-1)}));addEventListener('touchmove',(e=>{if(!e.target.closest('.R'))e.preventDefault()}),{passive:false});const keyEls=Object.fromEntries($$('#keys i').map((i=>[i.dataset.k,i])));function flash(k){const el=keyEls[k];if(!el)return;el.classList.add('hit');setTimeout((()=>el.classList.remove('hit')),260)}addEventListener('keydown',(e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(e.target.closest('input,textarea'))return;const map={ArrowDown:'down',PageDown:'down',' ':'down',ArrowRight:'right',ArrowUp:'up',PageUp:'up',ArrowLeft:'left'};if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();flash(map[e.key]);step(1)}else if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();flash(map[e.key]);step(-1)}else if(e.key==='Home'){e.preventDefault();go(1)}else if(e.key==='End'){e.preventDefault();go(N)}}));keyEls.up.addEventListener('click',(()=>{flash('up');step(-1)}));keyEls.down.addEventListener('click',(()=>{flash('down');step(1)}));keyEls.left.addEventListener('click',(()=>{flash('left');step(-1)}));keyEls.right.addEventListener('click',(()=>{flash('right');step(1)}));$$('[data-go]').forEach((a=>a.addEventListener('click',(e=>{e.preventDefault();go(+a.dataset.go)}))));const dd=$('.dd'),ddBtn=$('.dd__btn');function closeDD(){dd.classList.remove('open');ddBtn.setAttribute('aria-expanded','false')}ddBtn.addEventListener('click',(e=>{e.stopPropagation();const o=dd.classList.toggle('open');ddBtn.setAttribute('aria-expanded',o)}));addEventListener('click',(e=>{if(!e.target.closest('.dd'))closeDD()}));$$('.acc__row').forEach(((r,k)=>r.addEventListener('click',(()=>{if(busy)return;$$('.acc__row').forEach(((x,j)=>x.classList.toggle('open',j===k)));setOn($$('.sub'),k);$$('.s4i').forEach(((im,j)=>im.style.opacity=j===k?1:0))}))));$$('.av').forEach(((a,k)=>a.addEventListener('click',(()=>{if(busy)return;setOn($$('.q'),k);$$('.av').forEach(((x,j)=>x.classList.toggle('is-on',j===k)));$('#qcount').textContent='0'+(k+1)}))));async function replay(){if(busy||cur===1||cur===9)return;const id=++tk;busy=true;const ghost=card.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');ghost.style.cssText=card.style.cssText+';opacity:1';document.body.appendChild(ghost);setTime(MARK[cur-1]);requestAnimationFrame((()=>requestAnimationFrame((()=>{ghost.style.opacity=0}))));setTimeout((()=>ghost.remove()),650);await playTo(MARK[cur],MARK[cur-1],id);if(id===tk)busy=false}rst.addEventListener('click',replay);card.addEventListener('click',replay);const cursor=$('.curseur');let px=-100,py=-100;addEventListener('pointermove',(e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;cursor.style.transform=`translate(${px}px,${py}px)`;const r=card.getBoundingClientRect();const over=!card.classList.contains('gone')&&px>r.left&&px<r.right&&py>r.top&&py<r.bottom&&cur!==2;cursor.classList.toggle('pill',over&&cur!==1);const showR=over&&cur!==1&&cur!==9&&!busy;rst.classList.toggle('on',showR);if(showR){const cx=r.left+r.width/2,cy=r.top+r.height/2;rst.style.left=cx+(px-cx)*.35+'px';rst.style.top=cy+(py-cy)*.35+'px'}}));card.style.cursor='none';$$('.stats,.places,.news,.subs,.cases,.quotes').forEach((R=>{const items=[...R.children];if(items.length<2)return;const pg=document.createElement('div');pg.className='pager';pg.setAttribute('aria-hidden','true');items.forEach(((_,k)=>pg.appendChild(Object.assign(document.createElement('i'),{className:k?'':'on'}))));R.after(pg);R.addEventListener('scroll',(()=>{const k=Math.round(R.scrollLeft/(R.scrollWidth/items.length));[...pg.children].forEach(((d,j)=>d.classList.toggle('on',j===k)))}),{passive:true})}));addEventListener('resize',(()=>{fit();card.classList.add('notrans');place(cur);void card.offsetWidth;card.classList.remove('notrans')}));fit();card.classList.add('notrans');place(1);setTime(0);void card.offsetWidth;card.classList.remove('notrans');setTick(1);const start=async()=>{const id=++tk;busy=true;await sleep(200);show(1);await sleep(750);if(id!==tk)return;await playTo(MARK[1],MARK[0],id);if(id===tk)busy=false};(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then((()=>{card.classList.add('notrans');place(1);void card.offsetWidth;card.classList.remove('notrans');start()}))})();
+/* Corpus Medtech site behaviour. No dependencies.
+   1 menu  2 header and page theme follow the section under the bar  3 the weave
+   4 switchers (steps, voices)  5 reveals  6 footer year
+   Everything on the page reads and works without this file. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const header = $('.site-header');
+
+  /* 1. Mobile menu: a disclosure that behaves like a dialog while it is open */
+  const toggle = $('.menu-toggle');
+  const menu = $('#site-menu');
+  if (toggle && menu) {
+    const label = $('.menu-toggle__label', toggle);
+    const others = $$('main, .site-footer');
+    const setOpen = (open, returnFocus = true) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      if (label) label.textContent = open ? 'Close' : 'Menu';
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.hidden = !open;
+      document.body.classList.toggle('menu-open', open);
+      others.forEach((el) => { el.inert = open; });
+      if (open) {
+        const first = $('a', menu);
+        if (first) first.focus({ preventScroll: true });
+      } else if (returnFocus) {
+        toggle.focus({ preventScroll: true });
+      }
+    };
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) setOpen(false);
+    });
+    /* Keep Tab inside the bar and the open panel */
+    menu.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const links = $$('a, button', menu);
+      const last = links[links.length - 1];
+      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); toggle.focus(); }
+      if (e.shiftKey && document.activeElement === links[0]) { e.preventDefault(); toggle.focus(); }
+    });
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false, false); });
+    window.matchMedia('(min-width: 66rem)').addEventListener('change', (e) => { if (e.matches && isOpen()) setOpen(false, false); });
+  }
+
+  /* 2. The bar and the page take the theme of the section under the bar */
+  const themed = $$('main [data-theme], .site-footer[data-theme]');
+  const metaTheme = $('meta[name="theme-color"]:not([media])');
+  const barColors = { light: '#fdfcfa', blush: '#fde2e3', dark: '#0c0a08', madder: '#b01e25' };
+  let currentTheme = '';
+  const applyTheme = (theme) => {
+    if (!theme || theme === currentTheme) return;
+    currentTheme = theme;
+    if (header) header.dataset.theme = theme;
+    if (menu) menu.dataset.theme = theme === 'madder' ? 'dark' : theme;
+    root.dataset.pageTheme = theme === 'dark' || theme === 'madder' ? 'dark' : 'light';
+    if (metaTheme) metaTheme.setAttribute('content', barColors[theme] || barColors.light);
+  };
+  const readTheme = () => {
+    const probe = (header ? header.offsetHeight : 64) + 1;
+    let theme = themed.length ? themed[0].dataset.theme : 'light';
+    for (const el of themed) {
+      const r = el.getBoundingClientRect();
+      if (r.top <= probe && r.bottom > probe) { theme = el.dataset.theme; break; }
+    }
+    applyTheme(theme);
+  };
+
+  /* 3. The weave: black weft rows cross the cloth as the band travels up the screen */
+  const weaves = $$('[data-weave]');
+  const readWeave = () => {
+    if (reduceMotion.matches) return;
+    const vh = window.innerHeight;
+    weaves.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      /* 0 when the band's top meets the bottom of the screen, 1 when its foot reaches 45% up */
+      const start = vh;
+      const end = vh * 0.55 - r.height;
+      const p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
+      el.style.setProperty('--p', p.toFixed(4));
+    });
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; readTheme(); readWeave(); });
+  };
+  if (themed.length || weaves.length) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    reduceMotion.addEventListener('change', () => {
+      if (reduceMotion.matches) weaves.forEach((el) => el.style.removeProperty('--p'));
+      else readWeave();
+    });
+    readTheme();
+    readWeave();
+  }
+
+  /* 3b. Sideways scrollers (gallery, charts on small screens) take keyboard focus only while they overflow */
+  const scrollers = $$('[data-scroll-x]');
+  const readScrollers = () => scrollers.forEach((el) => {
+    if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0;
+    else el.removeAttribute('tabindex');
+  });
+  if (scrollers.length) {
+    readScrollers();
+    window.addEventListener('resize', readScrollers, { passive: true });
+    window.addEventListener('load', readScrollers, { once: true });
+  }
+
+  /* 4. Switchers: a group of pressed buttons that shows one panel at a time.
+        Without this script every panel is simply visible, one after another. */
+  $$('[data-switcher]').forEach((group) => {
+    const panels = $$('[data-switch-panel]', group);
+    if (panels.length < 2) return;
+    let buttons = $$('[data-switch-for]', group).map((head) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = head.className;
+      btn.dataset.switchFor = head.dataset.switchFor;
+      while (head.firstChild) btn.appendChild(head.firstChild);
+      head.replaceWith(btn);
+      return btn;
+    });
+    const tabs = $('[data-switch-tabs]', group);
+    if (!buttons.length && tabs) {
+      buttons = panels.map((panel) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = tabs.dataset.switchTabs || '';
+        btn.dataset.switchFor = panel.id;
+        btn.textContent = panel.dataset.switchLabel || panel.id;
+        tabs.appendChild(btn);
+        return btn;
+      });
+      tabs.hidden = false;
+    }
+    if (!buttons.length) return;
+    const select = (id) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.switchFor === id)));
+      panels.forEach((p) => { p.hidden = p.id !== id; });
+    };
+    buttons.forEach((b) => {
+      b.setAttribute('aria-controls', b.dataset.switchFor);
+      b.addEventListener('click', () => select(b.dataset.switchFor));
+    });
+    group.classList.add('is-enhanced');
+    select(panels[0].id);
+  });
+
+  /* 5. Reveals, each once */
+  const revealEls = $$('[data-reveal]');
+  const wordEls = $$('[data-word-reveal]');
+  const splitWords = (el) => {
+    const text = el.textContent || '';
+    el.textContent = '';
+    el.setAttribute('aria-label', text.trim().replace(/\s+/g, ' '));
+    let i = 0;
+    text.split(/(\s+)/).forEach((part) => {
+      if (!part.trim()) { if (part) el.appendChild(document.createTextNode(' ')); return; }
+      const word = document.createElement('span');
+      word.className = 'word-reveal__word';
+      word.setAttribute('aria-hidden', 'true');
+      word.style.setProperty('--word-index', i++);
+      word.textContent = part;
+      el.appendChild(word);
+    });
+  };
+  if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+    revealEls.concat(wordEls).forEach((el) => el.classList.add('is-ready', 'is-visible'));
+  } else {
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+    revealEls.forEach((el) => io.observe(el));
+    /* Nothing may stay masked if the observer never reports (print preview, odd embeds) */
+    window.addEventListener('load', () => setTimeout(() => {
+      revealEls.forEach((el) => { if (el.getBoundingClientRect().bottom < 0) el.classList.add('is-visible'); });
+    }, 0), { once: true });
+    const startWords = () => wordEls.forEach((el) => { splitWords(el); el.classList.add('is-ready'); io.observe(el); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(startWords); else startWords();
+  }
+
+  /* 6. Footer year */
+  $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+})();

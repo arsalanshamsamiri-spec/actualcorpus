@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 218" width="640" height="218" role="img" aria-labelledby="engine-simulated-dk-t engine-simulated-dk-d" class="cc"><title id="engine-simulated-dk-t">The diagnosis engine on 10,000 simulated patients</title><desc id="engine-simulated-dk-d">Two progress meters. Right condition named first: 86.7%. Serious cases sent to the right level of urgency: 96%. Out of 10,000 simulated patients.</desc><style>
+.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
+.cc .m{fill:var(--chart-muted,#ABA69E)}
+.cc .b{font-weight:700}
+.cc .tn{font-variant-numeric:tabular-nums}
+.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
+.cc .a{fill:var(--chart-accent,#FC622A)}
+.cc .x{fill:var(--chart-context,#6F6B66)}
+.cc .tr{fill:var(--chart-track,#4A2618)}
+.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
+
+.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
+.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
+.cc .oa{fill:var(--chart-on-accent,#121414)!important}
+.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
+</style><g transform="translate(0,4)"><text x="0.0" y="30.0" font-size="17" class="b">Named the right condition first</text><rect x="0.0" y="46.0" width="500.0" height="14.0" rx="7" class="tr"/><rect x="0.0" y="46.0" width="433.5" height="14.0" rx="7" class="a"/><text x="634.0" y="61.0" font-size="34" text-anchor="end" class="b">86.7%</text><text x="0.0" y="120.0" font-size="17" class="b">Sent serious cases to the right level of urgency</text><rect x="0.0" y="136.0" width="500.0" height="14.0" rx="7" class="tr"/><rect x="0.0" y="136.0" width="480.0" height="14.0" rx="7" class="a"/><text x="634.0" y="151.0" font-size="34" text-anchor="end" class="b">96%</text><text x="0.0" y="200.0" font-size="14" class="m">Out of 10,000 simulated patients</text></g></svg>

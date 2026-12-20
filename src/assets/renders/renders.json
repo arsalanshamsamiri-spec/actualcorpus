@@ -1,0 +1,300 @@
+{
+  "base_path": "/assets/renders/",
+  "about": "Product renders of the Corpus kiosk prototype (Jasmine station), made from the CAD assembly with Blender Cycles. They are renders of a prototype design, with no photos and no clinic setting. The on-screen Dari text is the demo app's draft wording, pending native-speaker review.",
+  "usage": "Set width and height from this file on every img. Use loading=lazy on all but the home hero. Opaque files sit on pure white or pure black: on the site's off-white or near-black sections use the alpha variant, or mix-blend-mode multiply (light) or screen (dark).",
+  "renders": [
+    {
+      "file": "hero-light.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Render of the Corpus kiosk on a white background: a 10-inch touchscreen on a stand showing a yes or no question in Dari and English, with a webcam and ring light above it.",
+      "placement": "Home page hero on the white first screen. Also fits the top of how-it-works.",
+      "background": "white (#ffffff). On an off-white section add mix-blend-mode: multiply, or use the alpha variant.",
+      "srcset": [
+        {
+          "file": "hero-light-1200.webp",
+          "width": 1200,
+          "height": 750,
+          "bytes": 40892
+        }
+      ],
+      "fallback": {
+        "file": "hero-light.jpg",
+        "width": 2400,
+        "height": 1500,
+        "bytes": 197129
+      },
+      "alpha_variant": "hero-light-alpha.webp",
+      "loading": "eager",
+      "bytes": 103756
+    },
+    {
+      "file": "hero-light-alpha.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Render of the Corpus kiosk with a transparent background and a soft floor shadow.",
+      "placement": "Same shot as hero-light with real alpha. Use on any light or tinted section.",
+      "background": "transparent, shadow in alpha",
+      "srcset": [
+        {
+          "file": "hero-light-alpha-1200.webp",
+          "width": 1200,
+          "height": 750,
+          "bytes": 86218
+        }
+      ],
+      "bytes": 193748
+    },
+    {
+      "file": "hero-dark.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Render of the Corpus kiosk on black, with its ring light and screen glowing and a faint reflection on the floor.",
+      "placement": "First black section of the home page, same camera as hero-light so the two can cross-fade.",
+      "background": "black (#000000). On a near-black section add mix-blend-mode: screen, or use the alpha variant.",
+      "srcset": [
+        {
+          "file": "hero-dark-1200.webp",
+          "width": 1200,
+          "height": 750,
+          "bytes": 41768
+        }
+      ],
+      "fallback": {
+        "file": "hero-dark.jpg",
+        "width": 2400,
+        "height": 1500,
+        "bytes": 196100
+      },
+      "alpha_variant": "hero-dark-alpha.webp",
+      "bytes": 105836
+    },
+    {
+      "file": "hero-dark-alpha.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Render of the Corpus kiosk lit for a dark background, with a transparent background.",
+      "placement": "Dark sections of any colour. No floor reflection, real alpha.",
+      "background": "transparent, lit for dark sections",
+      "srcset": [
+        {
+          "file": "hero-dark-alpha-1200.webp",
+          "width": 1200,
+          "height": 750,
+          "bytes": 61736
+        }
+      ],
+      "bytes": 128046
+    },
+    {
+      "file": "kiosk-cutout.webp",
+      "width": 1600,
+      "height": 1451,
+      "alt": "Cutout render of the whole Corpus kiosk with a transparent background.",
+      "placement": "Overlays, cards, the donation page and anywhere the kiosk sits over a coloured panel.",
+      "background": "transparent, shadow in alpha",
+      "srcset": [
+        {
+          "file": "kiosk-cutout-800.webp",
+          "width": 800,
+          "height": 726,
+          "bytes": 76464
+        }
+      ],
+      "fallback": {
+        "file": "kiosk-cutout.png",
+        "width": 700,
+        "height": 635,
+        "bytes": 190274
+      },
+      "master": {
+        "file": "kiosk-cutout-full.png",
+        "width": 1600,
+        "height": 1451,
+        "bytes": 691753,
+        "note": "Full-size PNG for slides and print. Too heavy for a page."
+      },
+      "bytes": 197164
+    },
+    {
+      "file": "patient-eye.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Render from where the patient sits: the screen asks in Dari and English if she has a fever, with three large buttons for yes, no and not sure.",
+      "placement": "How-it-works, beside the step where the kiosk asks a question.",
+      "background": "white (#ffffff). On an off-white section add mix-blend-mode: multiply, or use the alpha variant.",
+      "srcset": [
+        {
+          "file": "patient-eye-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 20730
+        }
+      ],
+      "bytes": 49032
+    },
+    {
+      "file": "side.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Side render of the Corpus kiosk showing the screen tilted back 10 degrees on its pole, with the camera and ring light on top.",
+      "placement": "Hardware section or about page, as a tall image beside text.",
+      "background": "white (#ffffff). On an off-white section add mix-blend-mode: multiply, or use the alpha variant.",
+      "srcset": [
+        {
+          "file": "side-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 23278
+        }
+      ],
+      "bytes": 57212
+    },
+    {
+      "file": "rear.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Rear render of the Corpus kiosk: cables run down the back of the pole to the Jetson computer, with the battery backup beside the plywood base.",
+      "placement": "Hardware section, next to the parts list or the offline and power copy.",
+      "background": "white (#ffffff). On an off-white section add mix-blend-mode: multiply, or use the alpha variant.",
+      "srcset": [
+        {
+          "file": "rear-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 27976
+        }
+      ],
+      "bytes": 70822
+    },
+    {
+      "file": "top.webp",
+      "width": 1400,
+      "height": 1050,
+      "alt": "Top-down render of the 520 by 320 mm plywood base with the microphone, accessory tray, stand, speakerphone and Jetson case laid out, and the battery backup at the left.",
+      "placement": "Hardware section as a layout diagram. Works with callout labels over it.",
+      "background": "white (#ffffff). On an off-white section add mix-blend-mode: multiply, or use the alpha variant.",
+      "srcset": [
+        {
+          "file": "top-700.webp",
+          "width": 700,
+          "height": 525,
+          "bytes": 30820
+        }
+      ],
+      "bytes": 78318
+    },
+    {
+      "file": "jetson-exploded.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Exploded render of the printed Jetson case: cream lid, fan, heatsink and the Jetson Orin Nano board lifted out of the pink vented base.",
+      "placement": "Hardware section, beside the copy about the offline computer.",
+      "background": "white (#ffffff). On an off-white section add mix-blend-mode: multiply, or use the alpha variant.",
+      "srcset": [
+        {
+          "file": "jetson-exploded-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 26460
+        }
+      ],
+      "bytes": 64862
+    },
+    {
+      "file": "speaker.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Close-up render of the speakerphone in its pink printed cradle on the plywood base, with the vented Jetson case behind it.",
+      "placement": "Detail grid in the hardware section, or beside copy about spoken answers.",
+      "background": "white (#ffffff). On an off-white section add mix-blend-mode: multiply, or use the alpha variant.",
+      "srcset": [
+        {
+          "file": "speaker-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 46822
+        }
+      ],
+      "bytes": 108690
+    },
+    {
+      "file": "microphone.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Close-up render of the gooseneck microphone in its printed dock, with a red ring lit while it listens.",
+      "placement": "Beside the speech recognition numbers, or in the hardware detail grid.",
+      "background": "white (#ffffff). On an off-white section add mix-blend-mode: multiply, or use the alpha variant.",
+      "srcset": [
+        {
+          "file": "microphone-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 34020
+        }
+      ],
+      "bytes": 82484
+    },
+    {
+      "file": "camera.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Close-up render of the webcam inside its ring light on the pink pan-tilt mount, glowing against black.",
+      "placement": "Black section about the photo step, or the hardware detail grid.",
+      "background": "black (#000000). On a near-black section add mix-blend-mode: screen, or use the alpha variant.",
+      "srcset": [
+        {
+          "file": "camera-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 22786
+        }
+      ],
+      "bytes": 50776
+    },
+    {
+      "file": "screen.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Close-up render of the kiosk screen on black: a fever question in Dari and English above large yes, no and not sure buttons.",
+      "placement": "Black section about the three languages or the question flow.",
+      "background": "black (#000000). On a near-black section add mix-blend-mode: screen, or use the alpha variant.",
+      "srcset": [
+        {
+          "file": "screen-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 32350
+        }
+      ],
+      "bytes": 71788
+    },
+    {
+      "file": "screen-ui.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "The kiosk screen as shown in the renders: a fever question in Dari with an English gloss, and buttons for yes, no and not sure.",
+      "placement": "Flat screen image for a device frame or a how-it-works step. The wording is draft, pending native-speaker review.",
+      "background": "opaque, the app's own paper colour (#f6f3ee)",
+      "srcset": [
+        {
+          "file": "screen-ui-800.webp",
+          "width": 800,
+          "height": 500,
+          "bytes": 27150
+        }
+      ],
+      "bytes": 61492
+    },
+    {
+      "file": "og-image.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "The Corpus kiosk beside the words: Corpus Medtech, an offline health check for Afghan women, in Dari, Pashto and English.",
+      "placement": "og:image and twitter:image meta tags on every page. Not for use inside a page.",
+      "background": "white (#ffffff), text baked in",
+      "srcset": [],
+      "bytes": 77820
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page title under 60 characters: Corpus Medtech</title>
+<meta name="description" content="One or two plain sentences, 120 to 160 characters, taken from the page table in the shared copy file.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fdfcfa">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page title under 60 characters: Corpus Medtech">
+<meta property="og:description" content="One or two plain sentences, 120 to 160 characters, taken from the page table in the shared copy file.">
+<meta property="og:image" content="https://corpus-medtech.vercel.app/assets/img/kiosk-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 14 14"><path d="M6 0h2v2H6zM4 2h6v2H4zM2 4h10v2H2zM0 6h6v2H0zM8 6h6v2H8zM2 8h10v2H2zM4 10h6v2H4zM6 12h2v2H6z"/></symbol>
+</svg>
+<header class="site-header" data-theme="light">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="/" aria-label="Corpus Medtech home">
+      <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="brand__name">Corpus<span class="brand__rest"> Medtech</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="/about.html">About</a></li>
+        <li><a class="nav__link" href="/how-it-works.html">How it works</a></li>
+        <li><a class="nav__link" href="/results.html">What we built</a></li>
+        <li><a class="nav__link" href="/language.html">Her language</a></li>
+        <li><a class="nav__link" href="/next-steps.html">Roadmap</a></li>
+        <li><a class="nav__link" href="/notes.html">Notes</a></li>
+        <li><a class="nav__link" href="/faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--solid btn--sm" href="/donate.html">Donate</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+      <span class="menu-toggle__label">Menu</span>
+    </button>
+  </div>
+  <div class="site-menu" id="site-menu" data-theme="light" hidden>
+    <nav aria-label="All pages">
+      <ul class="site-menu__list">
+        <li><a class="site-menu__link" href="/">Home</a></li>
+        <li><a class="site-menu__link" href="/about.html">About</a></li>
+        <li><a class="site-menu__link" href="/how-it-works.html">How it works</a></li>
+        <li><a class="site-menu__link" href="/results.html">What we built</a></li>
+        <li><a class="site-menu__link" href="/language.html">Her language</a></li>
+        <li><a class="site-menu__link" href="/next-steps.html">Roadmap</a></li>
+        <li><a class="site-menu__link" href="/notes.html">Notes</a></li>
+        <li><a class="site-menu__link" href="/faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="site-menu__foot">
+      <a class="btn btn--solid btn--block" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</header>
+<!--
+  PAGE SKELETON FOR INNER PAGES. Copy this file to <slug>.html and edit. Full reference: /DESIGN.md.
+
+  1. HEAD: set <title>, the description, og:title and og:description (table in the shared copy file). Remove the robots noindex line.
+  2. NAV: add aria-current="page" to this page's link in BOTH lists (.nav__list and .site-menu__list). Change nothing else in the header or footer.
+  3. ORDER OF GROUND: the page starts on white (data-theme="light"), may use one blush band, then crosses the weave ONCE into
+     data-theme="dark" and stays dark to the footer. Never go back to light after the weave. Short pages may skip the dark part:
+     then end with the contact band (madder) and the footer.
+  4. Every band is <section class="band" data-theme="..."> with a .wrap inside. The header reads data-theme from the band under it.
+  5. Madder red is for action only: links, buttons, the "next" marker. Never decorate with it.
+  6. No kicker or eyebrow line above headings. No stat tiles. No card grids of icons. Numbers go in a .ledger, .proof or .meters row.
+  7. Images: <figure class="figure"> + .figure__frame + figcaption (+ .credit for photographs). width/height on every img,
+     loading="lazy" below the first screen. Photos need a row in /assets/photos/credits.json and on /credits.html.
+  8. Charts: inline the SVG from /assets/charts/ inside <figure class="chart"><div class="chart__scroll" data-scroll-x ...>.
+     Use the plain file on light bands and the -dark file on dark bands.
+  9. Every link and button must go somewhere real. No href="#".
+-->
+<main id="main">
+
+  <!-- Page hero: h1 plus one lead paragraph. No kicker. -->
+  <section class="band page-hero" data-theme="light" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1 class="display" id="page-title" style="max-width:16em">Page title that says the point in one sentence</h1>
+      <p class="lead" style="max-width:38em">A lead paragraph of two or three sentences. It tells an investor what this page proves and why it matters, in plain words.</p>
+    </div>
+  </section>
+
+  <!-- Full-bleed photograph band. Caption inside the margins, credit under it. -->
+  <section class="band band--flush-top" data-theme="light" aria-labelledby="first-title">
+    <figure class="photo-band">
+      <div class="photo-band__frame" data-reveal>
+        <img src="/assets/img/kiosk-top.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe what the picture shows in one sentence.">
+      </div>
+      <div class="wrap"><figcaption class="figcaption">Caption in one sentence. <span class="credit">Photo: Name, <a href="/credits.html">licence</a></span></figcaption></div>
+    </figure>
+
+    <!-- Heading left, reading text right. -->
+    <div class="wrap" style="margin-block-start:var(--space-8)">
+      <div class="grid">
+        <h2 class="h2 col-1-5" id="first-title">Section heading, sentence case</h2>
+        <div class="prose col-7-12">
+          <p>Body text. Vary long and short sentences. Keep every number exactly as the project files give it.</p>
+          <p>A second paragraph. <a href="/results.html">An inline link</a> is underlined and madder red.</p>
+          <p><a class="link-arrow" href="/results.html">A standalone link <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blush band: picture bleeding off the left edge, text on the right. Use at most one per page. -->
+  <section class="band" data-theme="blush" aria-labelledby="second-title">
+    <div class="wrap">
+      <div class="grid" style="align-items:center">
+        <figure class="figure col-1-6 bleed-start">
+          <div class="figure__frame ratio-3x2" data-reveal>
+            <img src="/assets/img/kiosk-front.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe the render.">
+          </div>
+          <figcaption class="wrap" style="padding-inline-end:0">Renders are always labelled as renders.</figcaption>
+        </figure>
+        <div class="col-8-12 stack">
+          <h2 class="h2" id="second-title">Second section heading</h2>
+          <p>Text beside a picture.</p>
+          <!-- Ledger: facts as ruled rows. Number and noun sit at reading size. -->
+          <dl class="ledger">
+            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Row label</dt><dd class="ledger__value">Value</dd><dd class="ledger__note">Optional note under the row.</dd></div>
+            <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Row label</dt><dd class="ledger__value">Value</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Light band with a chart, an accordion and a timeline. -->
+  <section class="band" data-theme="light" aria-labelledby="third-title">
+    <div class="wrap stack-lg stack">
+      <div class="section-head">
+        <h2 class="h2" id="third-title">Third section heading</h2>
+        <p class="lead">Optional lead under a section heading.</p>
+      </div>
+
+      <!-- Proof line: four short facts on one ruled row. -->
+      <ul class="proof" aria-label="Short facts">
+        <li class="proof__item"><b>3</b> languages</li>
+        <li class="proof__item"><b>50</b> conditions</li>
+        <li class="proof__item"><b>51</b> danger rules</li>
+        <li class="proof__item"><b>No</b> internet needed</li>
+      </ul>
+
+      <!-- Chart: the wrapper div below, then the SVG markup pasted from /assets/charts/<name>.svg without its width and height attributes. -->
+      <figure class="chart">
+        <div class="chart__scroll" data-scroll-x role="group" aria-label="Chart. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="speech-errors-t speech-errors-d" class="cc"><title id="speech-errors-t">Retraining cut speech errors in Dari and Pashto</title><desc id="speech-errors-d">Dot chart of word error rate. Dari on the FLEURS test: 54.7% for stock Whisper, 16.6% after retraining. Pashto on the FLEURS test: 96.3% stock, 42.4% after retraining. Pashto on a separate held-out Common Voice set: 22.2% after retraining.</desc><style>
+.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#121414)}
+.cc .m{fill:var(--chart-muted,#545757)}
+.cc .b{font-weight:700}
+.cc .tn{font-variant-numeric:tabular-nums}
+.cc .g{stroke:var(--chart-grid,#E3DED6);stroke-width:1;fill:none;shape-rendering:crispEdges}
+.cc .a{fill:var(--chart-accent,#EE5520)}
+.cc .x{fill:var(--chart-context,#86817B)}
+.cc .tr{fill:var(--chart-track,#FBDCCD)}
+.cc .ln{stroke:var(--chart-context,#86817B);stroke-width:2;stroke-linecap:round;fill:none}
+
+.cc .br{stroke:var(--chart-muted,#545757);stroke-width:1;fill:none}
+.cc .ring{stroke:var(--chart-surface,#FFFFFF);stroke-width:2}
+.cc .oa{fill:var(--chart-on-accent,#121414)!important}
+.cc .ox{fill:var(--chart-on-context,#121414)!important}
+</style><g transform="translate(0,4)"><circle cx="6.0" cy="13.0" r="6" class="x ring"/><text x="20.0" y="18.0" font-size="15" class="m">Stock Whisper</text><circle cx="153.4" cy="13.0" r="6" class="a ring"/><text x="167.4" y="18.0" font-size="15" class="m">After retraining</text><text x="0.0" y="76.0" font-size="17" class="b">Dari</text><text x="0.0" y="95.0" font-size="14" class="m">FLEURS test</text><text x="0.0" y="148.0" font-size="17" class="b">Pashto</text><text x="0.0" y="167.0" font-size="14" class="m">FLEURS test</text><line x1="170.0" y1="44.0" x2="170.0" y2="270.0" class="g"/><text x="170.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">0%</text><line x1="280.0" y1="44.0" x2="280.0" y2="270.0" class="g"/><text x="280.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">25%</text><line x1="390.0" y1="44.0" x2="390.0" y2="270.0" class="g"/><text x="390.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">50%</text><line x1="500.0" y1="44.0" x2="500.0" y2="270.0" class="g"/><text x="500.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">75%</text><line x1="610.0" y1="44.0" x2="610.0" y2="270.0" class="g"/><text x="610.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">100%</text><line x1="252.0" y1="82.0" x2="401.7" y2="82.0" class="ln"/><circle cx="410.7" cy="82.0" r="7" class="x ring"/><circle cx="243.0" cy="82.0" r="7" class="a ring"/><text x="410.7" y="66.0" font-size="15" text-anchor="middle" class="m">54.7%</text><text x="243.0" y="66.0" font-size="17" text-anchor="middle" class="b">16.6%</text><line x1="365.6" y1="154.0" x2="584.7" y2="154.0" class="ln"/><circle cx="593.7" cy="154.0" r="7" class="x ring"/><circle cx="356.6" cy="154.0" r="7" class="a ring"/><text x="593.7" y="138.0" font-size="15" text-anchor="middle" class="m">96.3%</text><text x="356.6" y="138.0" font-size="17" text-anchor="middle" class="b">42.4%</text><text x="0.0" y="226.0" font-size="17" class="b">Pashto</text><text x="0.0" y="245.0" font-size="14" class="m">separate held-out set</text><circle cx="267.7" cy="232.0" r="7" class="a ring"/><text x="267.7" y="216.0" font-size="17" text-anchor="middle" class="b">22.2%</text><text x="283.7" y="237.0" font-size="14" class="m">Common Voice recordings it never trained on</text><text x="610.0" y="314.0" font-size="14" text-anchor="end" class="m">Word error rate, lower is better</text></g></svg></div>
+        <figcaption>What the chart shows, and its source.</figcaption>
+      </figure>
+
+      <!-- Meters: a share out of 100. -->
+      <dl class="meters">
+        <div class="meter" style="--v:86.7%"><dt class="meter__label">Named the right condition first</dt><dd class="meter__value">86.7%</dd></div>
+      </dl>
+
+      <!-- FAQ accordion: native details, works without script. -->
+      <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__q">A question an investor would ask?</summary>
+          <div class="faq__a"><p>The answer, in two to four sentences.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">A second question?</summary>
+          <div class="faq__a"><p>The answer.</p></div>
+        </details>
+      </div>
+
+      <!-- Timeline. data-state: done | next | (none). Add timeline--across for four stops in a row on wide screens. -->
+      <ol class="timeline timeline--across">
+        <li class="timeline__stop" data-state="done"><span class="timeline__when">Built</span><span class="timeline__what">What exists today.</span></li>
+        <li class="timeline__stop" data-state="next"><span class="timeline__when">Next</span><span class="timeline__what">What happens next.</span></li>
+        <li class="timeline__stop"><span class="timeline__when">Then</span><span class="timeline__what">The step after.</span></li>
+        <li class="timeline__stop"><span class="timeline__when">Later</span><span class="timeline__what">The long view.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- The weave: white turns to black here, once per page. Keep this markup exactly. -->
+  <div class="weave" data-weave data-theme="light" aria-hidden="true">
+    <div class="weave__pick"></div>
+    <div class="weave__row" style="--i:0;--n:1"></div>
+    <div class="weave__row" style="--i:1;--n:3"></div>
+    <div class="weave__row" style="--i:2;--n:5"></div>
+    <div class="weave__row" style="--i:3;--n:7"></div>
+    <div class="weave__row" style="--i:4;--n:9"></div>
+    <div class="weave__row" style="--i:5;--n:11"></div>
+    <div class="weave__row weave__row--full" style="--i:6"></div>
+  </div>
+
+  <!-- Dark band. Everything from here to the footer stays dark. -->
+  <section class="band" data-theme="dark" aria-labelledby="dark-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="col-1-5 stack">
+          <h2 class="h2" id="dark-title">Heading on the dark ground</h2>
+          <p class="muted">Secondary text uses .muted. It passes AA on every ground.</p>
+          <p><a class="btn btn--line" href="/results.html">Outlined button <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
+        <figure class="figure col-7-12">
+          <div class="figure__frame ratio-3x2" data-reveal>
+            <img src="/assets/img/kiosk-jetson.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe the render.">
+          </div>
+          <figcaption>Caption.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Gallery: a sideways scroller whose next plate shows past the edge. -->
+    <div class="gallery" data-scroll-x role="group" aria-label="Say what the pictures are. Scroll sideways for more." style="margin-block-start:var(--space-8)">
+      <figure class="figure"><div class="figure__frame ratio-3x2"><img src="/assets/img/kiosk-camera.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe the render."></div><figcaption>Caption.</figcaption></figure>
+      <figure class="figure"><div class="figure__frame ratio-3x2"><img src="/assets/img/kiosk-speaker.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe the render."></div><figcaption>Caption.</figcaption></figure>
+      <figure class="figure"><div class="figure__frame ratio-3x2"><img src="/assets/img/kiosk-mic.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Describe the render."></div><figcaption>Caption.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Next-page link (table of pairs in the shared copy file). -->
+  <section class="band band--tight" data-theme="dark">
+    <div class="wrap">
+      <a class="next-page" href="/how-it-works.html"><span>Next: How it works</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Contact band: the same on every page. Keep the two small weaves around it.
+       The FAQ page must also put id="contact" on this section: the footer "Contact" link points to /faq.html#contact.
+       When the owner supplies a contact address, change the second button to
+       <a class="btn btn--line" href="mailto:ADDRESS">Email the founder</a>. Until then it links to the FAQ. -->
+  <div class="weave weave--small" data-theme="dark" aria-hidden="true" style="--weave-to:var(--madder-600)">
+    <div class="weave__row" style="--i:0;--n:2"></div>
+    <div class="weave__row" style="--i:1;--n:4"></div>
+  </div>
+  <section class="band cta-band" data-theme="madder" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="grid" style="align-items:end">
+        <h2 class="cta-band__title col-1-7" id="cta-title">Help us put the first kiosk in a clinic</h2>
+        <div class="col-8-12 stack">
+          <p class="cta-band__body">Corpus Medtech is raising money for its first pilot kiosk and the clinical review that must come before it. If you fund health work in Afghanistan, run a women’s clinic, or speak Dari or Pashto and want to review the wording, we want to hear from you.</p>
+          <div class="cluster">
+            <a class="btn btn--solid" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--line" href="/faq.html">Read all questions</a>
+          </div>
+          <p class="cta-band__fine">Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="weave weave--small" data-theme="madder" aria-hidden="true" style="--weave-to:var(--wool-950)">
+    <div class="weave__row" style="--i:0;--n:2"></div>
+    <div class="weave__row" style="--i:1;--n:4"></div>
+  </div>
+
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <a class="brand" href="/" aria-label="Corpus Medtech home">
+          <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
+          Corpus Medtech
+        </a>
+        <p>An offline women’s health check for Afghanistan, in Dari, Pashto and English.</p>
+      </div>
+      <nav aria-labelledby="foot-project">
+        <h2 class="site-footer__title" id="foot-project">The project</h2>
+        <ul class="site-footer__links">
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/how-it-works.html">How it works</a></li>
+          <li><a href="/results.html">What we built</a></li>
+          <li><a href="/language.html">Her language</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-involved">
+        <h2 class="site-footer__title" id="foot-involved">Get involved</h2>
+        <ul class="site-footer__links">
+          <li><a href="/next-steps.html">Roadmap</a></li>
+          <li><a href="/donate.html">Donate</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/faq.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-read">
+        <h2 class="site-footer__title" id="foot-read">Read</h2>
+        <ul class="site-footer__links">
+          <li><a href="/notes.html">Notes from the build</a></li>
+          <li><a href="/credits.html">Credits</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__legal">
+      <p>© <span data-year>2026</span> Corpus Medtech</p>
+      <p>Corpus is a research prototype. It is not for patient use until a doctor or midwife has reviewed its rules and advice.</p>
+      <p>Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
+    </div>
+    <p class="site-footer__wordmark" aria-hidden="true">Corpus</p>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
