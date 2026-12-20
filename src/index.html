@@ -8,13 +8,21 @@
 <meta name="theme-color" content="#fdfcfa">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Corpus Medtech">
 <meta property="og:title" content="Corpus Medtech: an offline health check for Afghan women">
 <meta property="og:description" content="A private health check that tells Afghan women, in Dari or Pashto, whether a symptom can wait. Runs offline on one small computer. Built and tested.">
-<meta property="og:image" content="https://corpus-medtech.vercel.app/assets/img/kiosk-hero.jpg">
+<meta property="og:image" content="https://corpus-medtech.vercel.app/assets/renders/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Corpus kiosk beside the words: Corpus Medtech, an offline health check for Afghan women, in Dari, Pashto and English.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Corpus Medtech: an offline health check for Afghan women">
+<meta name="twitter:description" content="A private health check that tells Afghan women, in Dari or Pashto, whether a symptom can wait. Runs offline on one small computer. Built and tested.">
+<meta name="twitter:image" content="https://corpus-medtech.vercel.app/assets/renders/og-image.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/home-opus.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -67,7 +75,7 @@
 </header>
 <main id="main">
 
-  <!-- 1. Hero -->
+  <!-- 1. Hero (white) -->
   <section class="band hero" data-theme="light" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="grid hero__grid">
@@ -79,13 +87,12 @@
             <a class="btn btn--line" href="/how-it-works.html">See how it works</a>
           </div>
         </div>
-        <div class="hero__media bleed-end">
-          <figure class="figure">
-            <!-- TODO(assets): swap for the white-background hero render from /assets/renders/ when it lands (stand-in: existing studio render). -->
+        <div class="hero__media bleed-end ho-bare ho-zoom" style="--zoom:1.25">
+          <figure class="figure figure--bare">
             <div class="figure__frame" data-enter="mask" style="--enter-delay:60ms">
-              <img src="/assets/img/kiosk-hero.webp" width="1800" height="1200" alt="Render of the Corpus kiosk: a 10-inch touchscreen on a stand, with a camera and ring light above it." fetchpriority="high" decoding="async" style="object-position:58% 50%">
+              <img src="/assets/renders/hero-light-alpha.webp" srcset="/assets/renders/hero-light-alpha-1200.webp 1200w, /assets/renders/hero-light-alpha.webp 2400w" sizes="(min-width: 56rem) 46vw, 100vw" width="2400" height="1500" alt="Render of the Corpus kiosk on a white background: a 10-inch touchscreen on a stand showing a yes or no question in Dari and English, with a webcam and ring light above it." fetchpriority="high" decoding="async">
             </div>
-            <figcaption>Render of the first kiosk. Its printed parts are pink, and the screen shows a question in Dari.</figcaption>
+            <figcaption>Render of the first kiosk. Its printed parts are pink, and the screen asks a question in Dari and English.</figcaption>
           </figure>
         </div>
       </div>
@@ -98,39 +105,50 @@
     </div>
   </section>
 
-  <!-- 2. Why now -->
+  <!-- 2. Why now (white): Kabul, the problem, the women who train to care for women -->
   <section class="band band--flush-top" data-theme="light" aria-labelledby="why-title">
     <figure class="photo-band">
-      <!-- TODO(assets): swap for the Kabul wide view from /assets/photos/ and restore its caption and credit:
-           "Kabul. Afghan women's access to health care depends on how many female health workers they can reach." -->
       <div class="photo-band__frame" data-reveal>
-        <img src="/assets/img/kiosk-top.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Render of the kiosk from above: every part sits on one wooden base board.">
+        <img src="/assets/photos/kabul-skyline-2009-1440.webp" srcset="/assets/photos/kabul-skyline-2009-1440.webp 1440w, /assets/photos/kabul-skyline-2009.webp 2400w" sizes="100vw" width="1440" height="964" loading="lazy" decoding="async" alt="Kabul in 2009: Soviet-era apartment blocks of the Microrayon district in front of a hillside packed with houses." style="object-position:50% 62%">
       </div>
-      <div class="wrap"><figcaption class="figcaption">Render of the kiosk from above. Every part sits on one base board that fits on a clinic table.</figcaption></div>
+      <div class="wrap"><figcaption class="figcaption">Kabul, 2009. Afghan women’s access to health care depends on how many female health workers they can reach. <span class="credit">Photo: Olgamielnikiewicz, <a href="/credits.html#photos">CC BY-SA 4.0</a></span></figcaption></div>
     </figure>
-    <div class="wrap" style="margin-block-start:var(--space-8)">
+    <div class="wrap stack" style="--stack-gap:var(--space-9);margin-block-start:var(--space-8)">
       <div class="grid">
         <h2 class="h2 col-1-5" id="why-title">Fewer women can train to care for women</h2>
         <div class="prose col-7-12">
-          <p>Many women in Afghanistan will only see a female health worker, and there are too few of them. In December 2024 the Taliban barred women from training as nurses and midwives, which closed one of the last paths into medicine still open to them. The shortage will grow.</p>
+          <p>Many women in Afghanistan will only see a female health worker, and there are too few of them. In December 2024 the Taliban barred women from training as nurses and midwives. That closed one of the last paths into medicine still open to them. The shortage will grow.</p>
           <p>Picture a woman who starts bleeding in the fifth month of her pregnancy. The nearest female doctor may be a day’s travel away, she may need a male relative to take her, and the trip costs money. So she waits, and no one can tell her whether waiting is safe.</p>
           <p>Corpus gives her that answer in a few minutes, in private, before she decides whether to travel.</p>
           <p><a class="link-arrow" href="/about.html">Read why it exists <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
       </div>
+      <div class="ho-collage" style="margin-block-start:var(--space-9)">
+        <figure class="figure ho-c-a">
+          <div class="figure__frame ratio-4x5" data-reveal>
+            <img src="/assets/photos/health-kabul-medical-university.webp" width="1400" height="1844" loading="lazy" decoding="async" alt="Women students talk outside the entrance of Kabul Medical University, its sign in Dari, Pashto and English." style="object-position:50% 35%">
+          </div>
+          <figcaption>Kabul Medical University, 2006. The sign is in Dari, Pashto and English, the three languages Corpus speaks. <span class="credit">Photo: Ben Barber (USAID), <a href="/credits.html#photos">Public domain</a></span></figcaption>
+        </figure>
+        <figure class="figure ho-c-b">
+          <div class="figure__frame ratio-16x9" data-reveal="end">
+            <img src="/assets/photos/health-female-doctors-teleconference.webp" width="1280" height="641" loading="lazy" decoding="async" alt="Afghan women OB-GYN doctors at a teleconference, learning from doctors on screen how to use a portable ultrasound.">
+          </div>
+          <figcaption>Kabul. Afghan women doctors learn a portable ultrasound from colleagues on a screen. Since December 2024, no new women can start nursing or midwifery training. <span class="credit">Photo: Peretz Partensky from San Francisco, USA, <a href="/credits.html#photos">CC BY-SA 2.0</a></span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- 3. What it is -->
+  <!-- 3. What it is (blush) -->
   <section class="band" data-theme="blush" aria-labelledby="what-title">
     <div class="wrap">
       <div class="grid" style="align-items:center">
-        <figure class="figure col-1-6 bleed-start">
-          <!-- TODO(assets): swap for the front-view render with the language screen from /assets/renders/ when it lands. -->
-          <div class="figure__frame ratio-3x2" data-reveal>
-            <img src="/assets/img/kiosk-front.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Render of the kiosk from the front, as a seated woman would see it: touchscreen, microphone and camera.">
+        <figure class="figure col-1-6 bleed-start ho-multiply">
+          <div class="figure__frame ratio-4x3" data-reveal>
+            <img src="/assets/renders/patient-eye.webp" srcset="/assets/renders/patient-eye-800.webp 800w, /assets/renders/patient-eye.webp 1600w" sizes="(min-width: 56rem) 45vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Render from where the patient sits: the screen asks in Dari and English if she has a fever, with three large buttons for yes, no and not sure.">
           </div>
-          <figcaption class="wrap" style="padding-inline-end:0">Render of the kiosk as she sees it from her chair.</figcaption>
+          <figcaption class="wrap" style="padding-inline-end:0">Render of the kiosk from her chair. The screen asks if she has a fever, with buttons for yes, no and not sure.</figcaption>
         </figure>
         <div class="col-8-12 stack">
           <h2 class="h2" id="what-title">A kiosk in the women’s room</h2>
@@ -146,7 +164,7 @@
     </div>
   </section>
 
-  <!-- 4. How it works -->
+  <!-- 4. How it works (white): the real app screens -->
   <section class="band" data-theme="light" aria-labelledby="how-title">
     <div class="wrap stack stack-lg">
       <h2 class="h2" id="how-title">Four steps, all on the device</h2>
@@ -159,71 +177,59 @@
         </ol>
         <div class="steps__stage">
           <figure class="stage" id="screen-1" data-switch-panel>
-            <div class="stage__crop" role="img" aria-label="Kiosk screen, redrawn: Choose your language, with buttons for Dari, Pashto and English. Dari is selected.">
-              <div class="kiosk" aria-hidden="true"><div class="ks-screen">
-                <div class="ks-bar"><span></span><span class="ks-bar__title">Women’s Health Check</span></div>
-                <div class="ks-body">
-                  <div><p class="ks-q" lang="fa" dir="rtl">زبان خود را انتخاب کنید</p><p class="ks-q" lang="ps" dir="rtl">خپله ژبه وټاکئ</p><p class="ks-q ks-q--latin" dir="ltr" style="text-align:end">Choose your language</p></div>
-                  <div class="ks-lang ks-lang--on" lang="fa" dir="rtl">دری</div>
-                  <div class="ks-lang" lang="ps" dir="rtl">پښتو</div>
-                  <div class="ks-lang">English</div>
-                </div>
-              </div></div>
-            </div>
-            <figcaption>Step 1. The first screen asks her to choose Dari, Pashto or English.</figcaption>
+            <div class="stage__crop ho-shot"><img src="/assets/photos/kiosk-screen-language-choice.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Kiosk screen: &#x27;Choose your language&#x27; in Dari, Pashto and English, with three large buttons: Dari, Pashto, English."></div>
+            <figcaption>Step 1. The first screen asks her to choose Dari, Pashto or English. Screenshot from the working app.</figcaption>
           </figure>
           <figure class="stage" id="screen-2" data-switch-panel>
-            <div class="stage__crop" role="img" aria-label="Kiosk screen, redrawn: a question in Dari asks how bad her headache is, above a row of buttons numbered 1 to 10 that run from green to red.">
-              <div class="kiosk" aria-hidden="true"><div class="ks-screen">
-                <div class="ks-bar"><span class="ks-restart" lang="fa" dir="rtl">از نو شروع</span><span class="ks-bar__title">Women’s Health Check</span></div>
-                <div class="ks-body" lang="fa" dir="rtl">
-                  <p class="ks-q">سردرد تان چقدر شدید است؟ یک عدد از ۱ (خیلی کم) تا ۱۰ (بدترین حالت) را بزنید.</p>
-                  <div class="ks-scale"><span style="--k:1">1</span><span style="--k:2">2</span><span style="--k:3">3</span><span style="--k:4">4</span><span style="--k:5">5</span><span style="--k:6">6</span><span style="--k:7" class="is-on">7</span><span style="--k:8">8</span><span style="--k:9">9</span><span style="--k:10">10</span></div>
-                  <div class="ks-ends" dir="ltr"><span lang="fa">خیلی کم</span><span lang="fa">بدترین</span></div>
-                  <div class="ks-ans" style="min-block-size:3.25rem"><i class="ks-bar-line" style="--w:14%"></i></div>
-                  <div class="ks-lines"><i class="ks-bar-line" style="--w:28%"></i></div>
-                  <div class="ks-card" style="min-block-size:5rem"></div>
-                </div>
-              </div></div>
-            </div>
-            <figcaption>Step 2. In Dari: “How bad is your headache? Tap a number from 1 (very little) to 10 (the worst).”</figcaption>
+            <div class="stage__crop ho-shot"><img src="/assets/photos/kiosk-screen-severity-scale.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Kiosk screen in Dari asking how severe a headache is on a 1 to 10 scale, with colour-coded buttons from green to red, a &#x27;not sure&#x27; button and a box to answer in your own words."></div>
+            <figcaption>Step 2. In Dari: “How bad is your headache?” She taps a number from 1 to 10, says she is not sure, or answers in her own words.</figcaption>
           </figure>
           <figure class="stage" id="screen-3" data-switch-panel>
-            <div class="stage__crop" role="img" aria-label="Kiosk screen, redrawn: a red-bordered alert in Dari tells her to go to a health worker now. A small line reads: Draft, not for patient use.">
-              <div class="kiosk" aria-hidden="true"><div class="ks-screen">
-                <div class="ks-bar"><span class="ks-restart" lang="fa" dir="rtl">از نو شروع</span><span class="ks-bar__title">Women’s Health Check</span></div>
-                <div class="ks-body" lang="fa" dir="rtl">
-                  <p class="ks-alert">به شما توصیه می‌کنم همین حالا نزد کارمند صحی بروید و کمک بگیرید. این می‌تواند خطرناک باشد.</p>
-                  <div class="ks-lines"><i class="ks-bar-line" style="--w:58%;block-size:.75rem"></i></div>
-                  <div class="ks-pair"><span class="ks-yes">بلی</span><span class="ks-no">نخیر</span></div>
-                  <p class="ks-note" lang="en">DRAFT - not for patient use.</p>
-                  <div class="ks-lines"><i class="ks-bar-line" style="--w:45%"></i><i class="ks-bar-line" style="--w:70%"></i><i class="ks-bar-line" style="--w:52%"></i></div>
-                </div>
-              </div></div>
-            </div>
-            <figcaption>Step 3. In Dari: “I advise you to go to a health worker right now and get help. This can be dangerous.” The prototype marks every screen as a draft.</figcaption>
+            <div class="stage__crop ho-shot"><img src="/assets/photos/kiosk-screen-alert-dari.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Kiosk danger alert in Dari: &#x27;I advise you to go to a health worker now and get help. This could be dangerous.&#x27; with yes and no buttons and a &#x27;DRAFT - not for patient use&#x27; note."></div>
+            <figcaption>Step 3. In Dari: “I advise you to go to a health worker now and get help. This could be dangerous.” The prototype marks every screen as a draft.</figcaption>
           </figure>
           <figure class="stage" id="screen-4" data-switch-panel>
-            <div class="stage__crop" role="img" aria-label="Kiosk screen, redrawn: a green banner in Dari says she can treat this at home, above a likely cause and a short list of advice.">
-              <div class="kiosk" aria-hidden="true"><div class="ks-screen">
-                <div class="ks-bar"><span class="ks-restart" lang="fa" dir="rtl">از نو شروع</span><span class="ks-bar__title">Women’s Health Check</span></div>
-                <div class="ks-body" lang="fa" dir="rtl">
-                  <p class="ks-result">می‌توانید این را در خانه تداوی کنید.</p>
-                  <div><p class="ks-kicker">علت احتمالی</p><p class="ks-strong">قبضیت</p></div>
-                  <div><p class="ks-kicker">چه باید کرد</p><p style="font-size:1.125rem">روزانه آب زیاد بنوشید.</p></div>
-                  <div class="ks-lines"><i class="ks-bar-line" style="--w:60%"></i><i class="ks-bar-line" style="--w:45%"></i><i class="ks-bar-line" style="--w:70%"></i><i class="ks-bar-line" style="--w:52%"></i></div>
-                </div>
-              </div></div>
-            </div>
-            <figcaption>Step 4. In Dari: “You can treat this at home.” Likely cause: constipation. First advice: drink plenty of water every day.</figcaption>
+            <div class="stage__crop ho-shot"><img src="/assets/photos/kiosk-screen-home-care-dari.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Kiosk result in Dari: &#x27;You can treat this at home&#x27;, probable cause constipation, with three self-care tips and a note that a health worker must confirm."></div>
+            <figcaption>Step 4. In Dari: “You can treat this at home.” Likely cause: constipation, with three self-care tips and a reminder that a health worker must confirm.</figcaption>
           </figure>
         </div>
       </div>
       <div class="cluster" style="justify-content:space-between">
-        <p class="caption" style="max-width:38em">Screens redrawn from the working app. The Dari and Pashto are drafts until native speakers review them.</p>
+        <p class="caption" style="max-width:38em">Screenshots from the working app. The Dari and Pashto are drafts until native speakers review them.</p>
         <a class="btn btn--line" href="/how-it-works.html">See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
+  </section>
+
+  <!-- 5. The kiosk, part by part (white) -->
+  <section class="band band--flush-bottom ho-parts" data-theme="light" aria-labelledby="parts-title" style="border-block-start:1px solid var(--color-border)">
+    <div class="wrap">
+      <div class="grid" style="align-items:center">
+        <div class="col-1-5 stack">
+          <h2 class="h2" id="parts-title">Every part sits on one board</h2>
+          <p>The whole kiosk is built on a plywood base 520 by 320 millimetres, small enough for a clinic table. The screen, microphone, speakerphone, camera and computer all sit on it, with a battery backup for power cuts.</p>
+          <p class="muted">Founder Arsalan Amiri designed the stand, the cradles and the computer case, and 3D-printed them in pink.</p>
+        </div>
+        <figure class="figure col-6-12 ho-plan ho-multiply ho-bare">
+          <div class="figure__frame" data-reveal="end">
+            <img src="/assets/renders/top.webp" srcset="/assets/renders/top-700.webp 700w, /assets/renders/top.webp 1400w" sizes="(min-width: 56rem) 55vw, 100vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Top-down render of the 520 by 320 mm plywood base with the microphone, accessory tray, stand, speakerphone and Jetson case laid out, and the battery backup at the left.">
+          </div>
+          <figcaption>Render from above. Microphone, tray, stand, speakerphone and computer case, with the battery backup at the left.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="gallery ho-multiply" data-scroll-x role="group" aria-label="Renders of the kiosk’s parts. Scroll sideways for more." style="margin-block-start:var(--space-8)">
+      <figure class="figure"><div class="figure__frame ratio-4x5"><img src="/assets/renders/side.webp" srcset="/assets/renders/side-600.webp 600w, /assets/renders/side.webp 1200w" sizes="34rem" width="1200" height="1600" loading="lazy" decoding="async" alt="Side render of the Corpus kiosk showing the screen tilted back 10 degrees on its pole, with the camera and ring light on top."></div><figcaption>The screen leans back 10 degrees toward a seated woman.</figcaption></figure>
+      <figure class="figure"><div class="figure__frame ratio-4x5"><img src="/assets/renders/microphone.webp" srcset="/assets/renders/microphone-600.webp 600w, /assets/renders/microphone.webp 1200w" sizes="34rem" width="1200" height="1600" loading="lazy" decoding="async" alt="Close-up render of the gooseneck microphone in its printed dock, with a red ring lit while it listens."></div><figcaption>The microphone’s red ring lights up while it listens.</figcaption></figure>
+      <figure class="figure"><div class="figure__frame ratio-4x5"><img src="/assets/renders/speaker.webp" srcset="/assets/renders/speaker-800.webp 800w, /assets/renders/speaker.webp 1600w" sizes="34rem" width="1600" height="1200" loading="lazy" decoding="async" alt="Close-up render of the speakerphone in its pink printed cradle on the plywood base, with the vented Jetson case behind it."></div><figcaption>The speakerphone reads each question aloud.</figcaption></figure>
+      <figure class="figure"><div class="figure__frame ratio-4x5"><img src="/assets/renders/rear.webp" srcset="/assets/renders/rear-800.webp 800w, /assets/renders/rear.webp 1600w" sizes="34rem" width="1600" height="1200" loading="lazy" decoding="async" alt="Rear render of the Corpus kiosk: cables run down the back of the pole to the Jetson computer, with the battery backup beside the plywood base."></div><figcaption>Cables run down the pole to the computer. The battery backup sits beside it.</figcaption></figure>
+    </div>
+    <figure class="photo-band ho-texture" style="margin-block-start:var(--space-9)">
+      <div class="photo-band__frame">
+        <img src="/assets/photos/textile-carpet-red.webp" width="1920" height="1280" loading="lazy" decoding="async" alt="Close-up of a deep red Afghan Aqchai carpet, folded back to show its dark guls and hand-knotted back.">
+      </div>
+      <div class="wrap"><figcaption class="figcaption">An Afghan Aqchai carpet, knotted by hand. This site is laid out like a flat-woven Afghan kilim: white first, then black. <span class="credit">Photo: Zaman Fawad, <a href="/credits.html#photos">CC BY-SA 4.0</a></span></figcaption></div>
+    </figure>
   </section>
 
   <!-- White turns black here -->
@@ -238,21 +244,29 @@
     <div class="weave__row weave__row--full" style="--i:6"></div>
   </div>
 
-  <!-- 5. What we have built -->
+  <!-- 6. What we have built (black) -->
   <section class="band" data-theme="dark" aria-labelledby="built-title" id="built">
     <div class="wrap stack stack-lg">
-      <div class="section-head">
-        <h2 class="h2" id="built-title">Built and tested on simulated patients</h2>
-        <p class="lead">Everything runs on one NVIDIA Jetson Orin Nano, a computer about 10 centimetres across, with no connection to the internet. Founder Arsalan Amiri built and tested every part on simulated patients. Real patients come after clinical review.</p>
+      <div class="grid" style="align-items:center">
+        <div class="section-head col-1-6">
+          <h2 class="h2" id="built-title">Built and tested on simulated patients</h2>
+          <p class="lead">Everything runs on one NVIDIA Jetson Orin Nano, a computer about 10 centimetres across, with no connection to the internet. Founder Arsalan Amiri built and tested every part on simulated patients. Real patients come after clinical review.</p>
+        </div>
+        <figure class="figure figure--bare ho-bare ho-zoom col-7-12 bleed-end" style="--zoom:1.35">
+          <div class="figure__frame ratio-16x9" data-reveal>
+            <img src="/assets/renders/hero-dark-alpha.webp" srcset="/assets/renders/hero-dark-alpha-1200.webp 1200w, /assets/renders/hero-dark-alpha.webp 2400w" sizes="(min-width: 56rem) 50vw, 100vw" width="2400" height="1500" loading="lazy" decoding="async" alt="Render of the Corpus kiosk on black, with its ring light and screen glowing and a faint reflection on the floor.">
+          </div>
+          <figcaption>Render of the kiosk lit for a dark room, ring light and screen on.</figcaption>
+        </figure>
       </div>
       <div class="results">
         <article class="grid result">
           <div class="col-1-5 stack">
             <h3 class="h3">Speech recognition that understands Pashto</h3>
-            <p class="muted">Off the shelf, Whisper got 96% of Pashto words wrong. Retrained on about 100,000 Pashto clips, it gets 22% wrong. Dari errors fell from 55% to 17%.</p>
+            <p class="muted">Off the shelf, Whisper misheard almost every Pashto word. Arsalan retrained it on about 100,000 Pashto clips. Pashto word errors fell from 96% to 42% on the same test set, and to 22% on recordings it never trained on. Dari errors fell from 55% to 17%.</p>
           </div>
           <figure class="chart col-7-12">
-            <div class="chart__scroll" data-scroll-x role="group" aria-label="Chart. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="speech-errors-dk-t speech-errors-dk-d" class="cc"><title id="speech-errors-dk-t">Retraining cut speech errors in Dari and Pashto</title><desc id="speech-errors-dk-d">Dot chart of word error rate. Dari on the FLEURS test: 54.7% for stock Whisper, 16.6% after retraining. Pashto on the FLEURS test: 96.3% stock, 42.4% after retraining. Pashto on a separate held-out Common Voice set: 22.2% after retraining.</desc><style>
+            <div class="chart__scroll" data-scroll-x role="group" aria-label="Chart. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="speech-errors-dk-t-home speech-errors-dk-d-home" class="cc"><title id="speech-errors-dk-t-home">Retraining cut speech errors in Dari and Pashto</title><desc id="speech-errors-dk-d-home">Dot chart of word error rate. Dari on the FLEURS test: 54.7% for stock Whisper, 16.6% after retraining. Pashto on the FLEURS test: 96.3% stock, 42.4% after retraining. Pashto on a separate held-out Common Voice set: 22.2% after retraining.</desc><style>
 .cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
 .cc .m{fill:var(--chart-muted,#ABA69E)}
 .cc .b{font-weight:700}
@@ -268,7 +282,7 @@
 .cc .oa{fill:var(--chart-on-accent,#121414)!important}
 .cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
 </style><g transform="translate(0,4)"><circle cx="6.0" cy="13.0" r="6" class="x ring"/><text x="20.0" y="18.0" font-size="15" class="m">Stock Whisper</text><circle cx="153.4" cy="13.0" r="6" class="a ring"/><text x="167.4" y="18.0" font-size="15" class="m">After retraining</text><text x="0.0" y="76.0" font-size="17" class="b">Dari</text><text x="0.0" y="95.0" font-size="14" class="m">FLEURS test</text><text x="0.0" y="148.0" font-size="17" class="b">Pashto</text><text x="0.0" y="167.0" font-size="14" class="m">FLEURS test</text><line x1="170.0" y1="44.0" x2="170.0" y2="270.0" class="g"/><text x="170.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">0%</text><line x1="280.0" y1="44.0" x2="280.0" y2="270.0" class="g"/><text x="280.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">25%</text><line x1="390.0" y1="44.0" x2="390.0" y2="270.0" class="g"/><text x="390.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">50%</text><line x1="500.0" y1="44.0" x2="500.0" y2="270.0" class="g"/><text x="500.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">75%</text><line x1="610.0" y1="44.0" x2="610.0" y2="270.0" class="g"/><text x="610.0" y="290.0" font-size="14" text-anchor="middle" class="m tn">100%</text><line x1="252.0" y1="82.0" x2="401.7" y2="82.0" class="ln"/><circle cx="410.7" cy="82.0" r="7" class="x ring"/><circle cx="243.0" cy="82.0" r="7" class="a ring"/><text x="410.7" y="66.0" font-size="15" text-anchor="middle" class="m">54.7%</text><text x="243.0" y="66.0" font-size="17" text-anchor="middle" class="b">16.6%</text><line x1="365.6" y1="154.0" x2="584.7" y2="154.0" class="ln"/><circle cx="593.7" cy="154.0" r="7" class="x ring"/><circle cx="356.6" cy="154.0" r="7" class="a ring"/><text x="593.7" y="138.0" font-size="15" text-anchor="middle" class="m">96.3%</text><text x="356.6" y="138.0" font-size="17" text-anchor="middle" class="b">42.4%</text><text x="0.0" y="226.0" font-size="17" class="b">Pashto</text><text x="0.0" y="245.0" font-size="14" class="m">separate held-out set</text><circle cx="267.7" cy="232.0" r="7" class="a ring"/><text x="267.7" y="216.0" font-size="17" text-anchor="middle" class="b">22.2%</text><text x="283.7" y="237.0" font-size="14" class="m">Common Voice recordings it never trained on</text><text x="610.0" y="314.0" font-size="14" text-anchor="end" class="m">Word error rate, lower is better</text></g></svg></div>
-            <figcaption>Word error rate before and after retraining. The Pashto “96% to 22%” compares two public test sets, FLEURS and Common Voice, so the chart keeps them apart. Details are on the results page.</figcaption>
+            <figcaption>Word error rate before and after retraining, lower is better. FLEURS is one public test set, measured before and after. The 22% comes from Common Voice recordings the model never heard in training. Source: Whisper retraining results, Corpus research write-up.</figcaption>
           </figure>
         </article>
         <article class="grid result">
@@ -281,7 +295,7 @@
               <div class="meter" style="--v:86.7%"><dt class="meter__label">Named the right condition first</dt><dd class="meter__value">86.7%</dd></div>
               <div class="meter" style="--v:96%"><dt class="meter__label">Sent serious cases to the right level of urgency</dt><dd class="meter__value">96%</dd></div>
             </dl>
-            <p class="caption muted" style="margin-block-start:var(--space-4)">Out of 10,000 simulated patients.</p>
+            <p class="caption muted" style="margin-block-start:var(--space-4)">Out of 10,000 simulated patients, built from the same knowledge base the engine uses. Real patients have not been tested yet.</p>
           </div>
         </article>
         <article class="grid result">
@@ -290,7 +304,7 @@
             <p class="muted">A small AI model runs on the kiosk and turns her answers into data. It handled all 50 hand-written test patients and read 97 of 97 severity answers, including number words in Dari and Pashto.</p>
           </div>
           <figure class="chart col-7-12">
-            <div class="chart__scroll" data-scroll-x role="group" aria-label="Chart. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 328" role="img" aria-labelledby="handwritten-patients-dk-t handwritten-patients-dk-d" class="cc"><title id="handwritten-patients-dk-t">Fewer mistakes on patients written by hand</title><desc id="handwritten-patients-dk-d">Dot chart of listening mistakes, earlier model v6 versus current model v7. 30 new patients: 23 mistakes down to 8, 30 of 30 results right. 8 patients typed in Latin letters: 30 down to 13, 7 of 8 right. First 20 patients: 2 mistakes in both, 20 of 20 right.</desc><style>
+            <div class="chart__scroll" data-scroll-x role="group" aria-label="Chart. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 328" role="img" aria-labelledby="handwritten-patients-dk-t-home handwritten-patients-dk-d-home" class="cc"><title id="handwritten-patients-dk-t-home">Fewer mistakes on patients written by hand</title><desc id="handwritten-patients-dk-d-home">Dot chart of listening mistakes, earlier model v6 versus current model v7. 30 new patients: 23 mistakes down to 8, 30 of 30 results right. 8 patients typed in Latin letters: 30 down to 13, 7 of 8 right. First 20 patients: 2 mistakes in both, 20 of 20 right.</desc><style>
 .cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
 .cc .m{fill:var(--chart-muted,#ABA69E)}
 .cc .b{font-weight:700}
@@ -306,6 +320,7 @@
 .cc .oa{fill:var(--chart-on-accent,#121414)!important}
 .cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
 </style><g transform="translate(0,4)"><circle cx="6.0" cy="13.0" r="6" class="x ring"/><text x="20.0" y="18.0" font-size="15" class="m">Earlier model (v6)</text><circle cx="192.4" cy="13.0" r="6" class="a ring"/><text x="206.4" y="18.0" font-size="15" class="m">Current model (v7)</text><line x1="230.0" y1="50.0" x2="230.0" y2="268.0" class="g"/><text x="230.0" y="288.0" font-size="14" text-anchor="middle" class="m tn">0</text><line x1="320.0" y1="50.0" x2="320.0" y2="268.0" class="g"/><text x="320.0" y="288.0" font-size="14" text-anchor="middle" class="m tn">10</text><line x1="410.0" y1="50.0" x2="410.0" y2="268.0" class="g"/><text x="410.0" y="288.0" font-size="14" text-anchor="middle" class="m tn">20</text><line x1="500.0" y1="50.0" x2="500.0" y2="268.0" class="g"/><text x="500.0" y="288.0" font-size="14" text-anchor="middle" class="m tn">30</text><text x="634.0" y="66.0" font-size="14" text-anchor="end" class="m">Right result</text><text x="634.0" y="84.0" font-size="14" text-anchor="end" class="m">with v7</text><text x="0.0" y="116.0" font-size="17" class="b">30 new patients</text><text x="0.0" y="135.0" font-size="14" class="m">Dari, Pashto, English</text><line x1="311.0" y1="122.0" x2="428.0" y2="122.0" class="ln"/><circle cx="437.0" cy="122.0" r="7" class="x ring"/><text x="437.0" y="106.0" font-size="15" text-anchor="middle" class="m">23</text><circle cx="302.0" cy="122.0" r="7" class="a ring"/><text x="302.0" y="106.0" font-size="17" text-anchor="middle" class="b">8</text><text x="634.0" y="127.0" font-size="17" text-anchor="end" class="b tn">30 of 30</text><text x="0.0" y="176.0" font-size="17" class="b">8 typed in Latin letters</text><text x="0.0" y="195.0" font-size="14" class="m">how many people text</text><line x1="356.0" y1="182.0" x2="491.0" y2="182.0" class="ln"/><circle cx="500.0" cy="182.0" r="7" class="x ring"/><text x="500.0" y="166.0" font-size="15" text-anchor="middle" class="m">30</text><circle cx="347.0" cy="182.0" r="7" class="a ring"/><text x="347.0" y="166.0" font-size="17" text-anchor="middle" class="b">13</text><text x="634.0" y="187.0" font-size="17" text-anchor="end" class="b tn">7 of 8</text><text x="0.0" y="236.0" font-size="17" class="b">First 20 patients</text><text x="0.0" y="255.0" font-size="14" class="m">Dari, Pashto, English</text><circle cx="248.0" cy="242.0" r="7" class="a ring"/><text x="262.0" y="247.0" font-size="15" class="m">2 in both</text><text x="634.0" y="247.0" font-size="17" text-anchor="end" class="b tn">20 of 20</text><text x="500.0" y="312.0" font-size="14" text-anchor="end" class="m">Listening mistakes, count</text></g></svg></div>
+            <figcaption>Listening mistakes on patient conversations written by hand, earlier model against current model. Source: Corpus listener v7 test report, 7 November 2026.</figcaption>
           </figure>
         </article>
       </div>
@@ -313,16 +328,15 @@
     </div>
   </section>
 
-  <!-- 6. Safety -->
-  <section class="band band--flush-top" data-theme="dark" aria-labelledby="safety-title">
-    <div class="wrap">
+  <!-- 7. Safety (black) -->
+  <section class="band" data-theme="dark" aria-labelledby="safety-title" style="border-block-start:1px solid var(--color-border)">
+    <div class="wrap stack stack-lg">
       <div class="grid" style="align-items:center">
-        <figure class="figure col-1-7 bleed-start">
-          <!-- TODO(assets): swap for the Jetson render on black from /assets/renders/ when it lands. -->
-          <div class="figure__frame ratio-3x2" data-reveal>
-            <img src="/assets/img/kiosk-jetson.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Render of the NVIDIA Jetson Orin Nano inside its printed pink case, with the lid lifted off.">
+        <figure class="figure figure--bare ho-bare col-1-6 bleed-start">
+          <div class="figure__frame ratio-4x3" data-reveal>
+            <img src="/assets/renders/jetson-exploded-alpha.webp" srcset="/assets/renders/jetson-exploded-alpha-800.webp 800w, /assets/renders/jetson-exploded-alpha.webp 1600w" sizes="(min-width: 56rem) 45vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Exploded render of the printed Jetson case: cream lid, fan, heatsink and the Jetson Orin Nano board lifted out of the pink vented base.">
           </div>
-          <figcaption class="wrap" style="padding-inline-end:0">Render of the computer inside its printed case. Nothing on it connects to the internet.</figcaption>
+          <figcaption class="wrap" style="padding-inline-end:0">Render of the computer, lifted out of its printed case. Nothing on it connects to the internet.</figcaption>
         </figure>
         <div class="col-8-12 stack">
           <h2 class="h2" id="safety-title" data-word-reveal>Rules decide emergencies. The AI never does.</h2>
@@ -330,10 +344,35 @@
           <p class="muted">When the engine is not sure, it says so and sends her to a health worker. Before any woman relies on it, a doctor or midwife will review every rule and every line of advice, and native speakers will check the Dari and Pashto.</p>
         </div>
       </div>
+      <div class="grid">
+        <div class="col-1-5 stack">
+          <h3 class="h3">Pregnancy runs through the danger rules</h3>
+          <p class="muted">Of the 16 emergency rules, 9 are about pregnancy or a recent birth. These rules fire before the engine makes any guess about the condition.</p>
+        </div>
+        <figure class="chart col-7-12">
+          <div class="chart__scroll" data-scroll-x role="group" aria-label="Chart. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 254" role="img" aria-labelledby="danger-rules-dk-t-home danger-rules-dk-d-home" class="cc"><title id="danger-rules-dk-t-home">51 danger rules, and pregnancy runs through them</title><desc id="danger-rules-dk-d-home">Stacked bar chart of 51 danger rules. Emergency: 16 rules, 9 about pregnancy or a recent birth and 7 other. Urgent: 24 rules, 9 pregnancy and 15 other. Clinic: 11 rules, all other.</desc><style>
+.cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
+.cc .m{fill:var(--chart-muted,#ABA69E)}
+.cc .b{font-weight:700}
+.cc .tn{font-variant-numeric:tabular-nums}
+.cc .g{stroke:var(--chart-grid,#2E3131);stroke-width:1;fill:none;shape-rendering:crispEdges}
+.cc .a{fill:var(--chart-accent,#FC622A)}
+.cc .x{fill:var(--chart-context,#6F6B66)}
+.cc .tr{fill:var(--chart-track,#4A2618)}
+.cc .ln{stroke:var(--chart-context,#6F6B66);stroke-width:2;stroke-linecap:round;fill:none}
+
+.cc .br{stroke:var(--chart-muted,#ABA69E);stroke-width:1;fill:none}
+.cc .ring{stroke:var(--chart-surface,#121414);stroke-width:2}
+.cc .oa{fill:var(--chart-on-accent,#121414)!important}
+.cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
+</style><g transform="translate(0,4)"><rect x="0.0" y="7.0" width="12.0" height="12.0" rx="3" class="a"/><text x="20.0" y="18.0" font-size="15" class="m">Pregnancy or a recent birth</text><rect x="256.6" y="7.0" width="12.0" height="12.0" rx="3" class="x"/><text x="276.6" y="18.0" font-size="15" class="m">Other danger signs</text><line x1="130.0" y1="46.0" x2="130.0" y2="198.0" class="g"/><text x="0.0" y="77.0" font-size="17" class="b">Emergency</text><rect x="130.0" y="60.0" width="167.8" height="24.0" rx="0" class="a"/><text x="140.0" y="77.0" font-size="15" class="b tn oa">9</text><path d="M299.8,60.0h126.2a4,4 0 0 1 4,4v16.0a4,4 0 0 1 -4,4h-126.2z" class="x"/><text x="309.8" y="77.0" font-size="15" class="b tn ox">7</text><text x="440.0" y="78.0" font-size="17" class="b tn">16</text><text x="0.0" y="129.0" font-size="17" class="b">Urgent</text><rect x="130.0" y="112.0" width="167.8" height="24.0" rx="0" class="a"/><text x="140.0" y="129.0" font-size="15" class="b tn oa">9</text><path d="M299.8,112.0h276.2a4,4 0 0 1 4,4v16.0a4,4 0 0 1 -4,4h-276.2z" class="x"/><text x="309.8" y="129.0" font-size="15" class="b tn ox">15</text><text x="590.0" y="130.0" font-size="17" class="b tn">24</text><text x="0.0" y="181.0" font-size="17" class="b">Clinic</text><path d="M130.0,164.0h202.2a4,4 0 0 1 4,4v16.0a4,4 0 0 1 -4,4h-202.2z" class="x"/><text x="140.0" y="181.0" font-size="15" class="b tn ox">11</text><text x="346.2" y="182.0" font-size="17" class="b tn">11</text><text x="0.0" y="236.0" font-size="14" class="m">Danger rules by the help they call for, 51 in all</text></g></svg></div>
+          <figcaption>The 51 danger rules by urgency. Draft rules: a doctor or midwife will review every one before real use. Source: Corpus women’s health knowledge base (draft).</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- 7. Her language -->
+  <!-- 8. Her language (black) -->
   <section class="band" data-theme="dark" aria-labelledby="language-title" style="border-block-start:1px solid var(--color-border)">
     <div class="wrap">
       <div class="grid">
@@ -343,7 +382,7 @@
             <div class="voices__tabs" data-switch-tabs="voices__tab" role="group" aria-label="Show the question in" hidden></div>
             <div class="voices__panels">
               <figure id="voice-dari" data-switch-panel data-switch-label="Dari">
-                <blockquote class="voice__quote" lang="fa" dir="rtl">آیا درد ساعت به ساعت شدیدتر می شود؟</blockquote>
+                <blockquote class="voice__quote" lang="fa-AF" dir="rtl">آیا درد ساعت به ساعت شدیدتر می شود؟</blockquote>
                 <figcaption class="voice__name">Dari</figcaption>
               </figure>
               <figure id="voice-pashto" data-switch-panel data-switch-label="Pashto">
@@ -356,32 +395,36 @@
               </figure>
             </div>
           </div>
-          <p class="muted" style="max-width:34em">One of 2,208 questions. The Dari and Pashto are drafts until native speakers review them.</p>
-          <p><a class="btn btn--line" href="/language.html">Hear the three languages <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          <p class="muted" style="max-width:34em">One of 2,208 questions. Dari and Pashto text exists for 1,289 of them so far, and those translations are drafts until native speakers review them.</p>
+          <p><a class="btn btn--line" href="/language.html">See the three languages <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
         <figure class="figure col-9-12 align-end">
-          <!-- TODO(assets): swap for the Herat Friday Mosque tilework detail from /assets/photos/ and restore its caption and credit:
-               "Herat. Corpus is designed first for women in Afghan cities such as Kabul and Herat." -->
           <div class="figure__frame ratio-4x5" data-reveal="end">
-            <img src="/assets/img/kiosk-mic.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Render of the kiosk’s gooseneck microphone in front of the touchscreen.">
+            <img src="/assets/photos/herat-friday-mosque-tilework-960.webp" srcset="/assets/photos/herat-friday-mosque-tilework-960.webp 960w, /assets/photos/herat-friday-mosque-tilework.webp 1635w" sizes="(min-width: 56rem) 30vw, 100vw" width="960" height="640" loading="lazy" decoding="async" alt="Looking up into a tiled arch of the Friday Mosque of Herat: blue, turquoise and green mosaic in a star pattern." style="object-position:50% 50%">
           </div>
-          <figcaption>Render of the microphone. She can speak her answer if she would rather not tap.</figcaption>
+          <figcaption>Herat, the Friday Mosque. Corpus is designed first for women in Afghan cities such as Kabul and Herat. <span class="credit">Photo: Todd Huffman, <a href="/credits.html#photos">CC BY 2.0</a></span></figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- 8. Cost and the kiosk -->
-  <section class="band band--flush-bottom" data-theme="dark" aria-labelledby="cost-title" style="border-block-start:1px solid var(--color-border)">
+  <!-- 9. Cost (black) -->
+  <section class="band" data-theme="dark" aria-labelledby="cost-title" style="border-block-start:1px solid var(--color-border)">
     <div class="wrap">
       <div class="grid">
         <div class="col-1-5 stack">
           <h2 class="h2" id="cost-title">$930 in parts, then only electricity</h2>
           <p class="muted">One kiosk costs about $930: the computer, a 10-inch touchscreen, a speakerphone, a camera, backup power for power cuts, and basic clinical tools. It needs no internet plan, no cloud bill and no phone signal. Clinics and NGOs can buy it the way they buy other equipment, and women use it for free.</p>
+          <figure class="figure figure--bare ho-bare ho-screen">
+            <div class="figure__frame ratio-4x3" data-reveal>
+              <img src="/assets/renders/screen.webp" srcset="/assets/renders/screen-800.webp 800w, /assets/renders/screen.webp 1600w" sizes="(min-width: 56rem) 34vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Close-up render of the kiosk screen on black: a fever question in Dari and English above large yes, no and not sure buttons.">
+            </div>
+            <figcaption>Render of the 10-inch touchscreen, the second most expensive part at $90.</figcaption>
+          </figure>
           <p><a class="btn btn--line" href="/next-steps.html">See the roadmap <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
         <figure class="chart col-7-12 only-wide">
-          <div class="chart__scroll" data-scroll-x role="group" aria-label="Chart. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 638" role="img" aria-labelledby="kiosk-cost-dk-t kiosk-cost-dk-d" class="cc"><title id="kiosk-cost-dk-t">What one kiosk costs</title><desc id="kiosk-cost-dk-d">Bar chart of parts cost per kiosk, $930 in all. Kiosk hardware $740: Jetson Orin Nano computer $300, touchscreen $90, speakerphone $80, backup power $80, webcam $60, screen stand $30, SSD $25, case $25, ring light $20, DisplayPort to HDMI adapter $15, USB stick $10, plug adapter $5. Setup and clinical tools $110: blood pressure cuff $40, keyboard, mouse and memory card for setup $30, private headset $25, thermometer $15. Spare parts and shipping $80.</desc><style>
+          <div class="chart__scroll" data-scroll-x role="group" aria-label="Chart. Scrolls sideways on small screens."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 638" role="img" aria-labelledby="kiosk-cost-dk-t-home kiosk-cost-dk-d-home" class="cc"><title id="kiosk-cost-dk-t-home">What one kiosk costs</title><desc id="kiosk-cost-dk-d-home">Bar chart of parts cost per kiosk, $930 in all. Kiosk hardware $740: Jetson Orin Nano computer $300, touchscreen $90, speakerphone $80, backup power $80, webcam $60, screen stand $30, SSD $25, case $25, ring light $20, DisplayPort to HDMI adapter $15, USB stick $10, plug adapter $5. Setup and clinical tools $110: blood pressure cuff $40, keyboard, mouse and memory card for setup $30, private headset $25, thermometer $15. Spare parts and shipping $80.</desc><style>
 .cc text{font-family:var(--f-sans,'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif);fill:var(--chart-ink,#F4EFE7)}
 .cc .m{fill:var(--chart-muted,#ABA69E)}
 .cc .b{font-weight:700}
@@ -397,6 +440,7 @@
 .cc .oa{fill:var(--chart-on-accent,#121414)!important}
 .cc .ox{fill:var(--chart-on-context,#FFFFFF)!important}
 </style><g transform="translate(0,4)"><text x="0.0" y="22.0" font-size="16" class="b">Kiosk hardware</text><text x="634.0" y="22.0" font-size="16" text-anchor="end" class="b tn">$740</text><line x1="0.0" y1="30.0" x2="640.0" y2="30.0" class="g"/><text x="228.0" y="51.0" font-size="14" text-anchor="end">Jetson Orin Nano computer</text><path d="M240.0,38.0h346.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-346.0z" class="a"/><text x="598.0" y="51.0" font-size="14" class="b tn">$300</text><text x="228.0" y="77.0" font-size="14" text-anchor="end">10.1-inch touchscreen</text><path d="M240.0,64.0h101.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-101.0z" class="a"/><text x="353.0" y="77.0" font-size="14" class="b tn">$90</text><text x="228.0" y="103.0" font-size="14" text-anchor="end">Speakerphone</text><path d="M240.0,90.0h89.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-89.3z" class="a"/><text x="341.3" y="103.0" font-size="14" class="b tn">$80</text><text x="228.0" y="129.0" font-size="14" text-anchor="end">Backup power (UPS)</text><path d="M240.0,116.0h89.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-89.3z" class="a"/><text x="341.3" y="129.0" font-size="14" class="b tn">$80</text><text x="228.0" y="155.0" font-size="14" text-anchor="end">Webcam</text><path d="M240.0,142.0h66.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-66.0z" class="a"/><text x="318.0" y="155.0" font-size="14" class="b tn">$60</text><text x="228.0" y="181.0" font-size="14" text-anchor="end">Screen stand</text><path d="M240.0,168.0h31.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-31.0z" class="a"/><text x="283.0" y="181.0" font-size="14" class="b tn">$30</text><text x="228.0" y="207.0" font-size="14" text-anchor="end">SSD storage</text><path d="M240.0,194.0h25.2a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-25.2z" class="a"/><text x="277.2" y="207.0" font-size="14" class="b tn">$25</text><text x="228.0" y="233.0" font-size="14" text-anchor="end">Case</text><path d="M240.0,220.0h25.2a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-25.2z" class="a"/><text x="277.2" y="233.0" font-size="14" class="b tn">$25</text><text x="228.0" y="259.0" font-size="14" text-anchor="end">Ring light</text><path d="M240.0,246.0h19.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-19.3z" class="a"/><text x="271.3" y="259.0" font-size="14" class="b tn">$20</text><text x="228.0" y="285.0" font-size="14" text-anchor="end">DisplayPort to HDMI adapter</text><path d="M240.0,272.0h13.5a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-13.5z" class="a"/><text x="265.5" y="285.0" font-size="14" class="b tn">$15</text><text x="228.0" y="311.0" font-size="14" text-anchor="end">USB stick</text><path d="M240.0,298.0h7.7a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-7.7z" class="a"/><text x="259.7" y="311.0" font-size="14" class="b tn">$10</text><text x="228.0" y="337.0" font-size="14" text-anchor="end">Plug adapter</text><path d="M240.0,324.0h1.8a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-1.8z" class="a"/><text x="253.8" y="337.0" font-size="14" class="b tn">$5</text><text x="0.0" y="382.0" font-size="16" class="b">Setup and clinical tools</text><text x="634.0" y="382.0" font-size="16" text-anchor="end" class="b tn">$110</text><line x1="0.0" y1="390.0" x2="640.0" y2="390.0" class="g"/><text x="228.0" y="411.0" font-size="14" text-anchor="end">Blood pressure cuff</text><path d="M240.0,398.0h42.7a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-42.7z" class="a"/><text x="294.7" y="411.0" font-size="14" class="b tn">$40</text><text x="228.0" y="437.0" font-size="14" text-anchor="end">Keyboard, mouse, memory card</text><path d="M240.0,424.0h31.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-31.0z" class="a"/><text x="283.0" y="437.0" font-size="14" class="b tn">$30</text><text x="228.0" y="463.0" font-size="14" text-anchor="end">Private headset</text><path d="M240.0,450.0h25.2a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-25.2z" class="a"/><text x="277.2" y="463.0" font-size="14" class="b tn">$25</text><text x="228.0" y="489.0" font-size="14" text-anchor="end">Thermometer</text><path d="M240.0,476.0h13.5a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-13.5z" class="a"/><text x="265.5" y="489.0" font-size="14" class="b tn">$15</text><text x="0.0" y="534.0" font-size="16" class="b">Spares and shipping</text><text x="634.0" y="534.0" font-size="16" text-anchor="end" class="b tn">$80</text><line x1="0.0" y1="542.0" x2="640.0" y2="542.0" class="g"/><text x="228.0" y="563.0" font-size="14" text-anchor="end">Spare parts and shipping</text><path d="M240.0,550.0h89.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-89.3z" class="a"/><text x="341.3" y="563.0" font-size="14" class="b tn">$80</text><line x1="0.0" y1="592.0" x2="640.0" y2="592.0" class="g"/><text x="0.0" y="618.0" font-size="17" class="b">Total per kiosk</text><text x="634.0" y="618.0" font-size="22" text-anchor="end" class="b">$930</text></g></svg></div>
+          <figcaption>Estimated prices from the parts list. The computer is a third of the cost. Source: Corpus kiosk parts list and grant budget.</figcaption>
         </figure>
         <dl class="ledger only-narrow">
           <div class="ledger__row ledger__row--pair"><dt class="ledger__key">Kiosk hardware</dt><dd class="ledger__value">$740</dd><dd class="ledger__note">Computer, touchscreen, speakerphone, camera, backup power, stand and case.</dd></div>
@@ -406,19 +450,17 @@
         </dl>
       </div>
     </div>
-    <!-- TODO(assets): swap these plates for the new close-up renders from /assets/renders/ when they land. -->
-    <div class="gallery" data-scroll-x role="group" aria-label="Renders of the kiosk’s parts. Scroll sideways for more." style="margin-block-start:var(--space-8)">
-      <figure class="figure"><div class="figure__frame ratio-3x2"><img src="/assets/img/kiosk-side.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Render of the kiosk from the side: the screen on its stand, tilted toward a seated user."></div><figcaption>The screen tilts toward a seated woman.</figcaption></figure>
-      <figure class="figure"><div class="figure__frame ratio-3x2"><img src="/assets/img/kiosk-camera.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Render of the camera inside a ring light, held by a printed pink bracket above the screen."></div><figcaption>Camera and ring light on a printed bracket.</figcaption></figure>
-      <figure class="figure"><div class="figure__frame ratio-3x2"><img src="/assets/img/kiosk-speaker.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Render of the round speakerphone in its printed pink cradle on the base board."></div><figcaption>The speakerphone reads each question aloud.</figcaption></figure>
-      <figure class="figure"><div class="figure__frame ratio-3x2"><img src="/assets/img/kiosk-rear.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Render of the kiosk from behind, showing the backup power unit and cables on the base board."></div><figcaption>Backup power keeps it running through power cuts.</figcaption></figure>
-      <figure class="figure"><div class="figure__frame ratio-3x2"><img src="/assets/img/kiosk-joint.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Render of the printed pink ball joint that holds the camera above the screen."></div><figcaption>Arsalan designed and 3D-printed the joints and brackets.</figcaption></figure>
-    </div>
   </section>
 
-  <!-- 9. Roadmap -->
-  <section class="band" data-theme="dark" aria-labelledby="road-title">
-    <div class="wrap stack stack-lg">
+  <!-- 10. Roadmap (black) -->
+  <section class="band band--flush-top" data-theme="dark" aria-labelledby="road-title">
+    <figure class="photo-band">
+      <div class="photo-band__frame" data-reveal>
+        <img src="/assets/photos/hindu-kush-ridges-1600.webp" srcset="/assets/photos/hindu-kush-ridges-1600.webp 1600w, /assets/photos/hindu-kush-ridges.webp 1920w" sizes="100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Snow-capped peaks of the Hindu Kush catch the evening light above a shadowed valley." style="object-position:50% 35%">
+      </div>
+      <div class="wrap"><figcaption class="figcaption">The Hindu Kush. Later, Corpus aims for district health posts in places like these, where no female doctor works. <span class="credit">Photo: Hans Birger Nilsen, <a href="/credits.html#photos">CC BY-SA 2.0</a></span></figcaption></div>
+    </figure>
+    <div class="wrap stack stack-lg" style="margin-block-start:var(--space-8)">
       <h2 class="h2" id="road-title">One room first</h2>
       <ol class="timeline timeline--across">
         <li class="timeline__stop" data-state="done"><span class="timeline__when">Built</span><span class="timeline__what">Software and kiosk design, tested on simulated patients.</span></li>
@@ -426,23 +468,30 @@
         <li class="timeline__stop"><span class="timeline__when">Then</span><span class="timeline__what">NGO clinics that serve women and buy equipment with donor funding.</span></li>
         <li class="timeline__stop"><span class="timeline__when">Later</span><span class="timeline__what">District health posts with no female doctor.</span></li>
       </ol>
+      <p><a class="link-arrow" href="/next-steps.html">Read the full roadmap <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
   </section>
 
-  <!-- 10. Who builds it -->
-  <section class="band band--flush-top" data-theme="dark" aria-labelledby="who-title">
+  <!-- 11. Who builds it (black) -->
+  <section class="band" data-theme="dark" aria-labelledby="who-title" style="border-block-start:1px solid var(--color-border)">
     <div class="wrap">
-      <div class="grid">
-        <h2 class="h2 col-1-6" id="who-title">Started by a student after the December 2024 ban</h2>
-        <div class="col-8-12 stack">
-          <p class="muted">Arsalan Amiri started Corpus Medtech after watching his grandmother react to the news that Afghan women could no longer train as nurses and midwives. He taught himself to retrain speech and language models, wrote the diagnosis engine and all 2,208 questions, and designed the kiosk and its 3D-printed parts. He has funded the work himself, with money from a job.</p>
+      <div class="grid" style="align-items:center">
+        <div class="col-1-6 stack">
+          <h2 class="h2" id="who-title">Started by a student after the December 2024 ban</h2>
+          <p class="muted">Arsalan Amiri started Corpus Medtech after watching his grandmother react to the news that Afghan women could no longer train as nurses and midwives. He taught himself to retrain speech and language models. He wrote the diagnosis engine and all 2,208 questions, and designed the kiosk and its 3D-printed parts. He has funded the work himself, with money from a job.</p>
           <p><a class="link-arrow" href="/notes.html">Read the build notes <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
+        <figure class="figure figure--bare ho-bare ho-screen col-8-12">
+          <div class="figure__frame ratio-4x3" data-reveal="end">
+            <img src="/assets/renders/camera.webp" srcset="/assets/renders/camera-800.webp 800w, /assets/renders/camera.webp 1600w" sizes="(min-width: 56rem) 40vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Close-up render of the webcam inside its ring light on the pink pan-tilt mount, glowing against black.">
+          </div>
+          <figcaption>Render of the webcam and ring light on the pan-tilt mount he designed and printed.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 11. Final call to action -->
+  <!-- 12. Final call to action -->
   <div class="weave weave--small" data-theme="dark" aria-hidden="true" style="--weave-to:var(--madder-600)">
     <div class="weave__row" style="--i:0;--n:2"></div>
     <div class="weave__row" style="--i:1;--n:4"></div>
@@ -455,7 +504,7 @@
           <p class="cta-band__body">$930 builds one kiosk. Your gift pays for real parts, listed by price on the donate page, and for the review that must come before any woman uses it.</p>
           <div class="cluster">
             <a class="btn btn--solid" href="/donate.html">Support the project <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--line" href="/faq.html">Read all questions</a>
+            <a class="btn btn--line" href="/donate.html#contact">Contact the founder</a>
           </div>
           <p class="cta-band__fine">Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
         </div>
@@ -493,7 +542,7 @@
           <li><a href="/next-steps.html">Roadmap</a></li>
           <li><a href="/donate.html">Donate</a></li>
           <li><a href="/faq.html">FAQ</a></li>
-          <li><a href="/faq.html#contact">Contact</a></li>
+          <li><a href="/donate.html#contact">Contact</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="foot-read">

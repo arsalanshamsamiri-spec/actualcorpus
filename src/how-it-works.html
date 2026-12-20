@@ -1,1 +1,361 @@
-<!doctype html> <html lang='en'> <head> <meta charset='utf-8'> <meta name='viewport' content='width=device-width, initial-scale=1'> <title>How it works · Corpus Medtech</title> <meta name='description' content='How the Corpus Medtech health check asks, checks for danger and advises.'> <link rel='icon' href='/assets/favicon.svg' type='image/svg+xml'> <link rel='stylesheet' href='https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,900&amp;f[]=clash-display@600&amp;display=swap'> <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Shrikhand&amp;display=swap'> <link rel='stylesheet' href='/css/site.css'> <link rel='stylesheet' href='/css/page.css'> </head> <body class='pg'> <header id='nav' class='nav--pg'> <a class='logo' href='/'>CORPUS<span class='etoile'></span></a> <nav aria-label='Main'><a href='/about.html'>About</a><a href='/how-it-works.html' aria-current='page'>How it works</a><a href='/results.html'>What we built</a><a href='/language.html'>Her language</a><a href='/next-steps.html'>Next steps</a><a href='/notes.html'>Notes</a><a class='btn btn--sm' href='mailto:[your email]'>Contact us<span class='btn__arrow' aria-hidden='true'>&rarr;</span></a></nav> </header> <main> <section class='phero'> <a class='crumb' href='/'>&larr; Back to the start</a> <h1>How it <em class='baila'>works</em><span class='etoile'></span></h1> <p class='pintro'>Four steps, from the first tap to clear advice. Everything happens on the device.</p> </section> <section class='prow' id='s01'><div><div class='pslot ph--citron' style='height:420px'><span>Screenshot: choose your language</span></div></div><div><p class='label orange'>01 &middot; She answers</p><h2>Tap / Speak / Type</h2><p>She picks Dari, Pashto or English and answers with big buttons or in her own words. She does not need to read.</p></div></section><section class='prow' id='s02'><div><div class='pslot ph--saumon' style='height:420px'><span>Screenshot: a question with answer buttons</span></div></div><div><p class='label orange'>02 &middot; It asks</p><h2>2,208 questions / 1 to 10 scale</h2><p>It chooses the next question that tells it the most, and asks how bad each symptom is.</p></div></section><section class='prow' id='s03'><div><div class='pslot ph--vert' style='height:420px'><span>Screenshot: the danger alert</span></div></div><div><p class='label orange'>03 &middot; It checks for danger</p><h2>51 fixed rules / every answer</h2><p>Emergencies are caught by rules written in advance. The AI never decides an emergency on its own.</p></div></section><section class='prow' id='s04'><div><div class='pslot ph--lavande' style='height:420px'><span>Screenshot: the home care result</span></div></div><div><p class='label orange'>04 &middot; It advises</p><h2>Home care / See a health worker / Go now</h2><p>She gets clear next steps in her language. Her answers never leave the device.</p></div></section> <a class='pnext' href='/results.html'><span class='label'>Next page</span><span class='pnext__t'>What we built<span class='arr'>&rarr;</span></span></a> </main> <footer class='pfoot'> <nav aria-label='Pages'><a href='/'>Home</a><a href='/about.html'>About</a><a href='/how-it-works.html'>How it works</a><a href='/results.html'>What we built</a><a href='/language.html'>Her language</a><a href='/next-steps.html'>Next steps</a><a href='/notes.html'>Notes</a><a href='/faq.html'>Questions</a></nav> <p><a href='mailto:[your email]'>[your email]</a><span>&copy; 2026 Corpus Medtech</span></p> </footer> </body> </html>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the Corpus health check works</title>
+<meta name="description" content="She answers by tapping or speaking. It asks what matters most, checks 51 danger rules, and tells her: care at home, see a health worker, or go now.">
+<meta name="theme-color" content="#fdfcfa">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How the Corpus health check works">
+<meta property="og:description" content="She answers by tapping or speaking. It asks what matters most, checks 51 danger rules, and tells her: care at home, see a health worker, or go now.">
+<meta property="og:image" content="https://corpus-medtech.vercel.app/assets/renders/og-image.jpg">
+<meta property="og:url" content="https://corpus-medtech.vercel.app/how-it-works.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://corpus-medtech.vercel.app/how-it-works.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/pages-opus.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 14 14"><path d="M6 0h2v2H6zM4 2h6v2H4zM2 4h10v2H2zM0 6h6v2H0zM8 6h6v2H8zM2 8h10v2H2zM4 10h6v2H4zM6 12h2v2H6z"/></symbol>
+</svg>
+<header class="site-header" data-theme="light">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="/" aria-label="Corpus Medtech home">
+      <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="brand__name">Corpus<span class="brand__rest"> Medtech</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="/about.html">About</a></li>
+        <li><a class="nav__link" href="/how-it-works.html" aria-current="page">How it works</a></li>
+        <li><a class="nav__link" href="/results.html">What we built</a></li>
+        <li><a class="nav__link" href="/language.html">Her language</a></li>
+        <li><a class="nav__link" href="/next-steps.html">Roadmap</a></li>
+        <li><a class="nav__link" href="/notes.html">Notes</a></li>
+        <li><a class="nav__link" href="/faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--solid btn--sm" href="/donate.html">Donate</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+      <span class="menu-toggle__label">Menu</span>
+    </button>
+  </div>
+  <div class="site-menu" id="site-menu" data-theme="light" hidden>
+    <nav aria-label="All pages">
+      <ul class="site-menu__list">
+        <li><a class="site-menu__link" href="/">Home</a></li>
+        <li><a class="site-menu__link" href="/about.html">About</a></li>
+        <li><a class="site-menu__link" href="/how-it-works.html" aria-current="page">How it works</a></li>
+        <li><a class="site-menu__link" href="/results.html">What we built</a></li>
+        <li><a class="site-menu__link" href="/language.html">Her language</a></li>
+        <li><a class="site-menu__link" href="/next-steps.html">Roadmap</a></li>
+        <li><a class="site-menu__link" href="/notes.html">Notes</a></li>
+        <li><a class="site-menu__link" href="/faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="site-menu__foot">
+      <a class="btn btn--solid btn--block" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+  <section class="band page-hero" data-theme="light" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="grid" style="align-items:center;row-gap:var(--space-6)">
+        <div class="col-1-6 stack">
+          <h1 class="display" id="page-title">From first tap to clear advice</h1>
+          <p class="lead" style="max-width:32em">Four steps, and every one happens on the kiosk. Nothing she says goes to the internet, because the kiosk never connects to it.</p>
+          <nav aria-label="The four steps">
+            <ol class="toc" style="list-style:none">
+              <li><a href="#step-1">1. She answers <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a href="#step-2">2. It asks <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a href="#step-3">3. It checks for danger <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a href="#step-4">4. It advises <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="col-7-12">
+          <figure class="figure figure--render ">
+          <div class="figure__frame ">
+            <img class="render render--white" src="/assets/renders/patient-eye.webp" srcset="/assets/renders/patient-eye-800.webp 800w, /assets/renders/patient-eye.webp 1600w" sizes="(min-width: 56rem) 50vw, 100vw" width="1600" height="1200" fetchpriority="high" decoding="async" alt="Render from where the patient sits: the screen asks in Dari and English if she has a fever, with three large buttons for yes, no and not sure.">
+          </div>
+          <figcaption>Render from where she sits. The kiosk asks if she has a fever, with buttons for yes, no and not sure.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--flush-top" data-theme="light" aria-label="Kabul market">
+    <figure class="photo-band">
+      <div class="photo-band__frame" data-reveal>
+        <img src="/assets/photos/kabul-market-umbrellas.webp" width="1635" height="1226" loading="lazy" decoding="async" alt="A crowded Kabul market seen from above, hundreds of bright umbrellas shading stalls between the traffic.">
+      </div>
+      <div class="wrap"><figcaption class="figcaption">A Kabul market from above. Corpus is designed for women in Afghan cities, in Dari, Pashto or English. <span class="credit">Photo: Hogai Aryoubi, <a href="/credits.html">Public domain</a></span></figcaption></div>
+    </figure>
+  </section>
+
+  <section class="band" data-theme="light" id="step-1" aria-labelledby="s1-title">
+    <div class="wrap">
+      <div class="grid" style="align-items:center">
+        <div class="col-1-5 stack">
+          <h2 class="h2" id="s1-title"><span class="step-no">1</span>She answers</h2>
+          <p class="lead-line">Tap, speak or type.</p>
+          <div class="prose">
+            <p>She picks Dari, Pashto or English, then answers with big picture buttons or in her own words. She does not need to read.</p>
+            <p>Female staff can show her how it works the first time, and the spoken questions help women who cannot read the screen.</p>
+          </div>
+        </div>
+        <figure class="col-6-12 stage">
+          <div class="device"><img src="/assets/photos/kiosk-screen-language-choice.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Screenshot: the first screen asks her to choose Dari, Pashto or English."></div>
+          <figcaption>Screenshot from the kiosk app. The first screen, in all three languages.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-theme="light" id="step-2" aria-labelledby="s2-title">
+    <div class="wrap">
+      <div class="grid chart-block" style="align-items:center">
+        <figure class="col-1-7 stage">
+          <div class="stage__inner"><div class="device"><img src="/assets/photos/kiosk-screen-question-dari.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Screenshot: two yes, no or not sure questions in Dari, about bleeding and sharp pain on one side of the belly."></div>
+          <div class="stage__sat"><div class="device"><img src="/assets/photos/kiosk-screen-severity-scale.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Screenshot: a 1 to 10 scale asks how bad the symptom is, in Dari."></div></div></div>
+          <figcaption>Screenshots from the kiosk app: yes or no questions in Dari, and the 1 to 10 scale for how bad it is. Dari wording is a draft awaiting native-speaker review.</figcaption>
+        </figure>
+        <div class="col-8-12 stack">
+          <h2 class="h2" id="s2-title"><span class="step-no">2</span>It asks the question that tells it most</h2>
+          <p class="lead-line">2,208 questions. A 1 to 10 scale for how bad it is.</p>
+          <div class="prose">
+            <p>First it asks what kind of problem she has, her age, and whether she is pregnant, has just given birth or is breastfeeding.</p>
+            <p>After every answer, the engine recalculates how likely each of its 50 conditions is and picks the next question that best separates the leading ones. It asks how bad each symptom is on a scale of 1 to 10.</p>
+            <p>It stops when one condition is clear, or after 25 questions. If nothing is clear by then, it tells her so and sends her to a health worker.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="weave" data-weave data-theme="light" aria-hidden="true">
+    <div class="weave__pick"></div>
+    <div class="weave__row" style="--i:0;--n:1"></div>
+    <div class="weave__row" style="--i:1;--n:3"></div>
+    <div class="weave__row" style="--i:2;--n:5"></div>
+    <div class="weave__row" style="--i:3;--n:7"></div>
+    <div class="weave__row" style="--i:4;--n:9"></div>
+    <div class="weave__row" style="--i:5;--n:11"></div>
+    <div class="weave__row weave__row--full" style="--i:6"></div>
+  </div>
+
+  <section class="band" data-theme="dark" id="step-3" aria-labelledby="s3-title">
+    <div class="wrap stack stack-lg">
+      <div class="grid" style="align-items:center">
+        <div class="col-1-5 stack">
+          <h2 class="h2" id="s3-title"><span class="step-no">3</span>It checks for danger on every answer</h2>
+          <p class="lead-line">51 fixed rules. Every answer.</p>
+          <div class="prose">
+            <p>Danger questions come early and the kiosk asks them whenever they apply: bleeding in pregnancy, signs of pre-eclampsia, bleeding or fever after childbirth, a sudden severe headache, stroke signs, thoughts of suicide.</p>
+            <p>If a danger rule fires, the interview stops. She gets first aid and a plain instruction to go now.</p>
+            <p>The rules are written in plain code. The AI cannot lower them, skip them or argue with them.</p>
+          </div>
+        </div>
+        <figure class="col-6-12 stage">
+          <div class="stage__inner"><div class="device"><img src="/assets/photos/kiosk-screen-alert-dari.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Screenshot: an emergency alert in Dari tells her to go to a health worker now."></div>
+          <div class="stage__sat"><div class="device"><img src="/assets/photos/kiosk-screen-alert-english.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Screenshot: the same alert in English: I advise you to find a health worker and get help now. This could be dangerous."></div></div></div>
+          <figcaption>Screenshots from the kiosk app: the danger alert in Dari, and the same alert in English.</figcaption>
+        </figure>
+      </div>
+      <figure class="flow chart-block">
+        <h3 class="chart__t">The rules decide before any advice</h3>
+        <p class="chart__k">Every answer passes the 51 danger rules first. The AI only turns her words into yes, no or unclear.</p>
+        <div class="only-wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-labelledby="flow-t flow-d"><title id="flow-t">How the kiosk decides</title><desc id="flow-d">Her answer goes to the AI listener, which reads it as yes, no or unclear. The answer then passes through 51 danger rules. If a rule fires, the kiosk says go now and gives first aid. If no rule fires, the engine scores 50 conditions and gives one of three results: care at home, see a health worker, or go now. The AI only listens. Plain-code rules make every decision.</desc><rect x="186" y="104" width="202" height="176" class="f-zone"/><text x="194" y="96" class="f-zone-t">AI: listens, never decides</text><rect x="410" y="104" width="436" height="292" class="f-zone"/><text x="418" y="96" class="f-zone-t">Plain-code rules: decide</text><rect x="0" y="150" width="160" height="84" class="f-node"/><text x="16" y="188.0" font-size="17" font-weight="700" class="">Her answer</text><text x="16" y="209.0" font-size="14" class="f-sub">tap, voice or text</text><path d="M160,192 H192" class="f-edge"/><path d="M192,187 L200,192 L192,197 Z" class="f-head"/><rect x="200" y="150" width="174" height="84" class="f-node"/><text x="216" y="188.0" font-size="17" font-weight="700" class="">AI listener</text><text x="216" y="209.0" font-size="14" class="f-sub">reads yes, no, unclear</text><path d="M374,192 H416" class="f-edge"/><path d="M416,187 L424,192 L416,197 Z" class="f-head"/><rect x="424" y="150" width="180" height="84" class="f-gate"/><text x="440" y="188.0" font-size="17" font-weight="700" class="f-gate-t">51 danger rules</text><text x="440" y="209.0" font-size="14" class="f-gate-t">checked on every answer</text><path d="M604,175 H628 V72 H656" class="f-edge"/><path d="M656,67 L664,72 L656,77 Z" class="f-head"/><text x="636" y="132" font-size="14" class="f-sub">A rule fires</text><rect x="664" y="30" width="200" height="84" class="f-stop"/><text x="680" y="68.0" font-size="17" font-weight="700" class="f-on">Go now</text><text x="680" y="89.0" font-size="14" class="f-on">with first aid</text><path d="M604,209 H628 V320 H648" class="f-edge"/><path d="M648,315 L656,320 L648,325 Z" class="f-head"/><text x="636" y="256" font-size="14" class="f-sub">No rule fires</text><rect x="656" y="278" width="168" height="84" class="f-node"/><text x="672" y="316.0" font-size="17" font-weight="700" class="">Engine</text><text x="672" y="337.0" font-size="14" class="f-sub">scores 50 conditions</text><path d="M824,320 H846 V268 H862" class="f-edge"/><path d="M862,263 L870,268 L862,273 Z" class="f-head"/><path d="M846,320 H862" class="f-edge"/><path d="M862,315 L870,320 L862,325 Z" class="f-head"/><path d="M846,320 V372 H862" class="f-edge"/><path d="M862,367 L870,372 L862,377 Z" class="f-head"/><rect x="870" y="248" width="130" height="40" class="f-go"/><text x="886" y="274.0" font-size="16" font-weight="700" class="f-on">Care at home</text><rect x="870" y="300" width="130" height="40" class="f-teal"/><text x="886" y="326.0" font-size="16" font-weight="700" class="f-on">Health worker</text><rect x="870" y="352" width="130" height="40" class="f-stop"/><text x="886" y="378.0" font-size="16" font-weight="700" class="f-on">Go now</text></svg></div>
+        <ol class="flow-list only-narrow" aria-label="How the kiosk decides">
+          <li><b>Her answer</b> <span>Tap, voice or text.</span></li>
+          <li><b>AI listener</b> <span>Reads it as yes, no or unclear. It listens and never decides.</span></li>
+          <li><b>51 danger rules, on every answer</b> <span>Plain code. If a rule fires: go now, with first aid.</span></li>
+          <li><b>Engine scores 50 conditions</b> <span>Plain code. One of three results:</span>
+            <ul>
+              <li style="--chip:var(--app-go)">Care at home</li>
+              <li style="--chip:var(--app-teal)">See a health worker</li>
+              <li style="--chip:var(--app-stop)">Go now</li>
+            </ul>
+          </li>
+        </ol>
+        <figcaption>Colours match the kiosk’s own result screens: green for care at home, teal for a health worker, red for go now.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band--flush-top" data-theme="dark" id="step-4" aria-labelledby="s4-title">
+    <div class="wrap">
+      <div class="grid chart-block" style="align-items:center">
+        <figure class="col-1-7 stage">
+          <div class="device"><img src="/assets/photos/kiosk-screen-home-care-dari.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Screenshot: a care-at-home result in Dari, naming constipation as the likely cause, with three self-care tips."></div>
+          <figcaption>Screenshot from the kiosk app: a care-at-home result in Dari, with three self-care steps.</figcaption>
+        </figure>
+        <div class="col-8-12 stack">
+          <h2 class="h2" id="s4-title"><span class="step-no">4</span>It advises</h2>
+          <p class="lead-line">Care at home. See a health worker. Go now.</p>
+          <div class="prose">
+            <p>She gets clear next steps in her language, taken from a fixed library of advice. The kiosk names no medicines and no doses.</p>
+            <p>When she is pregnant or breastfeeding, it drops any advice that is unsafe for her. Where it matters, the advice also tells her which signs mean she should get help.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--flush-top" data-theme="dark" id="inside" aria-labelledby="inside-title">
+    <div class="wrap stack stack-lg">
+      <div class="section-head chart-block">
+        <h2 class="h2" id="inside-title">Three pieces of software, one small computer</h2>
+        <p class="lead">All three run on an NVIDIA Jetson Orin Nano with no internet. A battery backup keeps an interview running through a power cut.</p>
+      </div>
+      <div class="parts">
+        <figure class="figure figure--bare" style="margin:0">
+          <div class="parts__img">
+            <img class="render" src="/assets/renders/hero-dark-alpha-1200.webp" srcset="/assets/renders/hero-dark-alpha-1200.webp 1200w, /assets/renders/hero-dark-alpha.webp 2400w" sizes="(min-width: 56rem) 70vw, 170vw" width="1200" height="750" loading="lazy" decoding="async" alt="Render of the Corpus kiosk lit for a dark background, with a transparent background.">
+            <span class="parts__pin" style="--x:50%;--y:14.5%" aria-hidden="true">1</span>
+            <span class="parts__pin" style="--x:50%;--y:42%" aria-hidden="true">2</span>
+            <span class="parts__pin" style="--x:26.5%;--y:39%" aria-hidden="true">3</span>
+            <span class="parts__pin" style="--x:62.5%;--y:85.5%" aria-hidden="true">4</span>
+            <span class="parts__pin" style="--x:73.5%;--y:80.5%" aria-hidden="true">5</span>
+          </div>
+          <figcaption>Render of the Jasmine kiosk design, with its main parts numbered.</figcaption>
+        </figure>
+        <ol class="parts__list" aria-label="Numbered parts">
+          <li>Camera and ring light</li>
+          <li>Touchscreen, 10.1 inch</li>
+          <li>Microphone, aimed at her</li>
+          <li>Speakerphone</li>
+          <li>Jetson Orin Nano in a printed case</li>
+        </ol>
+      </div>
+      <dl class="ledger">
+        <div class="ledger__row"><dt class="ledger__key">Speech recognition <span class="muted" style="display:block;font-weight:450">Whisper, retrained</span></dt><dd class="muted">Turns her spoken Dari or Pashto into text.</dd></div>
+        <div class="ledger__row"><dt class="ledger__key">On-device AI <span class="muted" style="display:block;font-weight:450">Qwen3-4B, fine-tuned</span></dt><dd class="muted">Reads each answer, even a figurative one, as yes, no or unclear. Takes about 2 to 5 seconds per answer on the kiosk.</dd></div>
+        <div class="ledger__row"><dt class="ledger__key">Diagnosis engine and danger rules <span class="muted" style="display:block;font-weight:450">Plain code</span></dt><dd class="muted">Scores 50 conditions, runs 51 danger rules, and picks the advice.</dd></div>
+      </dl>
+    </div>
+    <div class="gallery" data-scroll-x role="group" aria-label="Renders of the kiosk parts. Scroll sideways for more." style="margin-block-start:var(--space-8)">
+      <figure class="figure figure--plate ">
+          <div class="figure__frame ratio-4x3">
+            <img class="render" src="/assets/renders/jetson-exploded.webp" srcset="/assets/renders/jetson-exploded-800.webp 800w, /assets/renders/jetson-exploded.webp 1600w" sizes="34rem" width="1600" height="1200" loading="lazy" decoding="async" alt="Exploded render of the printed Jetson case: cream lid, fan, heatsink and the Jetson Orin Nano board lifted out of the pink vented base.">
+          </div>
+          <figcaption>The Jetson Orin Nano in its printed case, opened up.</figcaption>
+        </figure>
+      <figure class="figure figure--render ">
+          <div class="figure__frame ratio-4x3">
+            <img class="render render--black" src="/assets/renders/camera.webp" srcset="/assets/renders/camera-800.webp 800w, /assets/renders/camera.webp 1600w" sizes="34rem" width="1600" height="1200" loading="lazy" decoding="async" alt="Close-up render of the webcam inside its ring light on the pink pan-tilt mount, glowing against black.">
+          </div>
+          <figcaption>The webcam inside its ring light, on a pan-tilt mount.</figcaption>
+        </figure>
+      <figure class="figure figure--render ">
+          <div class="figure__frame ratio-4x3">
+            <img class="render render--black" src="/assets/renders/screen.webp" srcset="/assets/renders/screen-800.webp 800w, /assets/renders/screen.webp 1600w" sizes="34rem" width="1600" height="1200" loading="lazy" decoding="async" alt="Close-up render of the kiosk screen on black: a fever question in Dari and English above large yes, no and not sure buttons.">
+          </div>
+          <figcaption>The 10.1-inch touchscreen, asking about fever in Dari and English.</figcaption>
+        </figure>
+      <figure class="figure figure--plate ">
+          <div class="figure__frame ratio-4x3">
+            <img class="render" src="/assets/renders/microphone.webp" srcset="/assets/renders/microphone-600.webp 600w, /assets/renders/microphone.webp 1200w" sizes="34rem" width="1200" height="1600" loading="lazy" decoding="async" alt="Close-up render of the gooseneck microphone in its printed dock, with a red ring lit while it listens.">
+          </div>
+          <figcaption>The gooseneck microphone, its red ring lit while it listens.</figcaption>
+        </figure>
+    </div>
+    <div class="wrap">
+      <p class="fine" style="margin-block-start:var(--space-4)">Renders of the Jasmine kiosk design. No kiosk is in a clinic yet.</p>
+      <p style="margin-block-start:var(--space-7)"><a class="btn btn--line" href="/results.html">Read the test results <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </section>
+
+  <section class="band band--tight" data-theme="dark" aria-label="Next page">
+    <div class="wrap">
+      <a class="next-page" href="/results.html"><span>Next: What we built</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+
+  <div class="weave weave--small" data-theme="dark" aria-hidden="true" style="--weave-to:var(--madder-600)">
+    <div class="weave__row" style="--i:0;--n:2"></div>
+    <div class="weave__row" style="--i:1;--n:4"></div>
+  </div>
+  <section class="band cta-band" data-theme="madder" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="grid" style="align-items:end">
+        <h2 class="cta-band__title col-1-7" id="cta-title">Help us put the first kiosk in a clinic</h2>
+        <div class="col-8-12 stack">
+          <p class="cta-band__body">Corpus Medtech is raising money for its first pilot kiosk and the clinical review that must come before it. If you fund health work in Afghanistan, run a women’s clinic, or speak Dari or Pashto and want to review the wording, we want to hear from you.</p>
+          <div class="cluster">
+            <a class="btn btn--solid" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--line" href="/donate.html#contact">Contact the founder</a>
+          </div>
+          <p class="cta-band__fine">Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="weave weave--small" data-theme="madder" aria-hidden="true" style="--weave-to:var(--wool-950)">
+    <div class="weave__row" style="--i:0;--n:2"></div>
+    <div class="weave__row" style="--i:1;--n:4"></div>
+  </div>
+
+
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <a class="brand" href="/" aria-label="Corpus Medtech home">
+          <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
+          Corpus Medtech
+        </a>
+        <p>An offline women’s health check for Afghanistan, in Dari, Pashto and English.</p>
+      </div>
+      <nav aria-labelledby="foot-project">
+        <h2 class="site-footer__title" id="foot-project">The project</h2>
+        <ul class="site-footer__links">
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/how-it-works.html">How it works</a></li>
+          <li><a href="/results.html">What we built</a></li>
+          <li><a href="/language.html">Her language</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-involved">
+        <h2 class="site-footer__title" id="foot-involved">Get involved</h2>
+        <ul class="site-footer__links">
+          <li><a href="/next-steps.html">Roadmap</a></li>
+          <li><a href="/donate.html">Donate</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/donate.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-read">
+        <h2 class="site-footer__title" id="foot-read">Read</h2>
+        <ul class="site-footer__links">
+          <li><a href="/notes.html">Notes from the build</a></li>
+          <li><a href="/credits.html">Credits</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__legal">
+      <p>© <span data-year>2026</span> Corpus Medtech</p>
+      <p>Corpus is a research prototype. It is not for patient use until a doctor or midwife has reviewed its rules and advice.</p>
+      <p>Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
+    </div>
+    <p class="site-footer__wordmark" aria-hidden="true">Corpus</p>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

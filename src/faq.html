@@ -1,1 +1,447 @@
-<!doctype html> <html lang='en'> <head> <meta charset='utf-8'> <meta name='viewport' content='width=device-width, initial-scale=1'> <title>Questions · Corpus Medtech</title> <meta name='description' content='Common questions about the Corpus Medtech offline women&#39;s health check.'> <link rel='icon' href='/assets/favicon.svg' type='image/svg+xml'> <link rel='stylesheet' href='https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,900&amp;f[]=clash-display@600&amp;display=swap'> <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Shrikhand&amp;display=swap'> <link rel='stylesheet' href='/css/site.css'> <link rel='stylesheet' href='/css/page.css'> </head> <body class='pg'> <header id='nav' class='nav--pg'> <a class='logo' href='/'>CORPUS<span class='etoile'></span></a> <nav aria-label='Main'><a href='/about.html'>About</a><a href='/how-it-works.html'>How it works</a><a href='/results.html'>What we built</a><a href='/language.html'>Her language</a><a href='/next-steps.html'>Next steps</a><a href='/notes.html'>Notes</a><a class='btn btn--sm' href='mailto:[your email]'>Contact us<span class='btn__arrow' aria-hidden='true'>&rarr;</span></a></nav> </header> <main> <section class='phero'> <a class='crumb' href='/'>&larr; Back to the start</a> <h1>Got <em class='baila'>questions</em><span class='etoile'></span></h1> <p class='pintro'>Common questions about the health check.</p> </section> <section class='pfaq'><details><summary>Does it need the internet?<i>+</i></summary><p>No. The speech recognition, the AI model and the diagnosis engine all run on the device, an NVIDIA Jetson Orin Nano. It only needs electricity.</p></details><details><summary>What happens to a woman&#39;s answers?<i>+</i></summary><p>They stay on the device. Finished checks are saved without names, and nothing is sent anywhere.</p></details><details><summary>Which languages does it speak?<i>+</i></summary><p>Dari, Pashto and English. A woman can tap big buttons, type, or speak. The Dari and Pashto wording is a draft until native speakers review it.</p></details><details><summary>Does the AI decide if something is an emergency?<i>+</i></summary><p>No. 51 fixed danger rules catch emergencies. The AI only helps read answers that a woman gives in her own words.</p></details><details><summary>Is it a replacement for a doctor?<i>+</i></summary><p>No. It tells a woman whether she can care for a problem at home, should see a health worker, or needs to go for help now. It is not for patient use until a doctor or midwife has reviewed the rules and the advice.</p></details><details><summary>How much does one kiosk cost?<i>+</i></summary><p>About $930 in parts, including the computer, touchscreen, microphone, backup power and basic clinical tools.</p></details><details><summary>Where will it be tested first?<i>+</i></summary><p>In a women&#39;s private room at a health facility, starting in December 2026.</p></details></section> <a class='pnext' href='/about.html'><span class='label'>Next page</span><span class='pnext__t'>About<span class='arr'>&rarr;</span></span></a> </main> <footer class='pfoot'> <nav aria-label='Pages'><a href='/'>Home</a><a href='/about.html'>About</a><a href='/how-it-works.html'>How it works</a><a href='/results.html'>What we built</a><a href='/language.html'>Her language</a><a href='/next-steps.html'>Next steps</a><a href='/notes.html'>Notes</a><a href='/faq.html'>Questions</a></nav> <p><a href='mailto:[your email]'>[your email]</a><span>&copy; 2026 Corpus Medtech</span></p> </footer> </body> </html>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questions about Corpus Medtech: safety, cost, privacy</title>
+<meta name="description" content="Answers for investors and donors: who checks the medical content, why it runs offline, what a kiosk costs, and what your money pays for.">
+<link rel="canonical" href="https://corpus-medtech.vercel.app/faq.html">
+<meta name="theme-color" content="#fdfcfa">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Corpus Medtech">
+<meta property="og:url" content="https://corpus-medtech.vercel.app/faq.html">
+<meta property="og:title" content="Questions about Corpus Medtech: safety, cost, privacy">
+<meta property="og:description" content="Answers for investors and donors: who checks the medical content, why it runs offline, what a kiosk costs, and what your money pays for.">
+<meta property="og:image" content="https://corpus-medtech.vercel.app/assets/renders/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Corpus kiosk beside the words: Corpus Medtech, an offline health check for Afghan women, in Dari, Pashto and English.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://corpus-medtech.vercel.app/assets/renders/og-image.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/donate-fable.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 14 14"><path d="M6 0h2v2H6zM4 2h6v2H4zM2 4h10v2H2zM0 6h6v2H0zM8 6h6v2H8zM2 8h10v2H2zM4 10h6v2H4zM6 12h2v2H6z"/></symbol>
+</svg>
+<header class="site-header" data-theme="light">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="/" aria-label="Corpus Medtech home">
+      <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="brand__name">Corpus<span class="brand__rest"> Medtech</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="/about.html">About</a></li>
+        <li><a class="nav__link" href="/how-it-works.html">How it works</a></li>
+        <li><a class="nav__link" href="/results.html">What we built</a></li>
+        <li><a class="nav__link" href="/language.html">Her language</a></li>
+        <li><a class="nav__link" href="/next-steps.html">Roadmap</a></li>
+        <li><a class="nav__link" href="/notes.html">Notes</a></li>
+        <li><a class="nav__link" href="/faq.html" aria-current="page">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--solid btn--sm" href="/donate.html">Donate</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+      <span class="menu-toggle__label">Menu</span>
+    </button>
+  </div>
+  <div class="site-menu" id="site-menu" data-theme="light" hidden>
+    <nav aria-label="All pages">
+      <ul class="site-menu__list">
+        <li><a class="site-menu__link" href="/">Home</a></li>
+        <li><a class="site-menu__link" href="/about.html">About</a></li>
+        <li><a class="site-menu__link" href="/how-it-works.html">How it works</a></li>
+        <li><a class="site-menu__link" href="/results.html">What we built</a></li>
+        <li><a class="site-menu__link" href="/language.html">Her language</a></li>
+        <li><a class="site-menu__link" href="/next-steps.html">Roadmap</a></li>
+        <li><a class="site-menu__link" href="/notes.html">Notes</a></li>
+        <li><a class="site-menu__link" href="/faq.html" aria-current="page">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="site-menu__foot">
+      <a class="btn btn--solid btn--block" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+  <section class="band page-hero" data-theme="light" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1 class="display" id="page-title" style="max-width:16em">Questions we get asked</h1>
+      <p class="lead" style="max-width:38em">Investors ask about safety and cost. Clinicians ask who checks the medicine. Each answer below states its limits plainly.</p>
+    </div>
+  </section>
+
+  <section class="band band--flush-top band--tight" data-theme="light" aria-label="On this page">
+    <figure class="photo-band">
+      <div class="photo-band__frame">
+        <img src="/assets/photos/bamyan-cliffs-dusk-1600.webp" srcset="/assets/photos/bamyan-cliffs-dusk-880.webp 880w, /assets/photos/bamyan-cliffs-dusk-1600.webp 1600w" sizes="100vw" width="1600" height="900" decoding="async" fetchpriority="high" alt="Bamyan at dusk: sandstone cliffs above the town and its trees, under a pink-streaked sky.">
+      </div>
+      <div class="wrap"><figcaption class="figcaption">Bamyan at dusk, in Afghanistan’s central highlands. Corpus is built for clinics with no internet. <span class="credit">Photo: Danial, <a href="/credits.html#photos">CC BY-SA 3.0</a></span></figcaption></div>
+    </figure>
+    <div class="wrap" style="margin-block-start:var(--space-7)">
+      <nav class="jump" aria-label="Jump to a group of questions">
+        <a href="#group-safety">Safety <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#group-privacy">Privacy and design <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#group-money">Money and cost <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#contact">Ask your own <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="jump__tools"><button class="text-btn" type="button" data-toggle-all hidden>Open all answers</button></span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="band" data-theme="light" id="group-safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <div class="grid faq-group">
+        <div class="col-1-5 faq-group__head stack">
+          <h2 class="h2" id="safety-title">Safety</h2>
+          <p class="muted">51 danger rules make the emergency calls, and a clinician reviews them before any patient uses the kiosk.</p>
+        </div>
+        <div class="faq col-7-12">
+          <details class="faq__item" id="emergencies" open>
+            <summary class="faq__q">Does the AI decide whether something is an emergency?</summary>
+            <div class="faq__a"><p>No. 51 danger rules, written in plain code, catch emergencies. The AI cannot override them.</p><p>The on-device AI has one narrow job. It reads answers a woman gives in her own words and marks each one yes, no or unclear. The danger rules and the diagnosis engine make every medical call from there. The advice she gets comes from a fixed library: no medicine names, no doses, and nothing that is unsafe in pregnancy or while breastfeeding.</p><p><a class="link-arrow" href="/how-it-works.html">See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+          </details>
+          <details class="faq__item" id="doctor">
+            <summary class="faq__q">Is it a replacement for a doctor?</summary>
+            <div class="faq__a"><p>No. The health check tells a woman one of three things: she can care at home, she should see a health worker, or she should go now. Its job is to get her to the right level of care sooner.</p><p>The engine says so when it is not confident. If it has not reached 90% certainty after 25 questions, it tells her it is not sure and that she should see a health worker.</p></div>
+          </details>
+          <details class="faq__item" id="review">
+            <summary class="faq__q">Who reviews the medical content?</summary>
+            <div class="faq__a"><p>A physician advisor has already checked the danger rules and their thresholds. That is a start, and it is not enough on its own.</p><p>Before any woman uses the kiosk, an Afghan doctor or midwife will review every danger rule and every piece of advice. Native Dari and Pashto speakers will review the wording, which is a draft today. Both reviews come before the pilot.</p><p><a class="link-arrow" href="/donate.html#contact" data-contact data-subject="Clinical review">Offer clinical review <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+          </details>
+          <details class="faq__item" id="regulation">
+            <summary class="faq__q">Has a regulator approved it?</summary>
+            <div class="faq__a"><p>No. Corpus is a research prototype, and we do not claim any regulatory approval. Every result on this site comes from simulated patients and public speech datasets. No real patient has used it.</p><p>Four steps come before patient use. A clinician signs off on the rules and advice. Native speakers review the language. Any testing with recorded speech goes through ethics (IRB) review. Then a supervised pilot runs in a women’s private room at a health facility in Kabul, planned for February 2027, with nurses and medical staff overseeing it.</p><p><a class="link-arrow" href="/next-steps.html">See the roadmap <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+          </details>
+          <details class="faq__item" id="accuracy">
+            <summary class="faq__q">How accurate is it?</summary>
+            <div class="faq__a"><p>On 10,000 simulated patients, the engine ranked the right condition first 86.7% of the time. It sent 96% of serious cases to the right level of urgency. It got all 50 of 50 hand-written test patients right and read 97 of 97 severity answers correctly.</p><p>One limit matters. The same person wrote the rules, the test patients and the simulator’s tables, so these numbers show the system follows its own design. Clinical review and real patients will show whether the design is right.</p><p><a class="link-arrow" href="/results.html">See the full results <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+          </details>
+        </div>
+        <figure class="figure col-1-5 faq-group__figure">
+          <div class="figure__frame ratio-3x2 plate--multiply">
+            <img src="/assets/renders/patient-eye-800.webp" srcset="/assets/renders/patient-eye-800.webp 800w, /assets/renders/patient-eye.webp 1600w" sizes="(min-width:56rem) 40vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Render from where the patient sits: the screen asks in Dari and English if she has a fever, with three large buttons.">
+          </div>
+          <figcaption>Render from where she sits. The kiosk asks one question at a time, and the rules behind it decide what counts as an emergency.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--flush-top" data-theme="light" id="group-privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="grid faq-group">
+        <div class="col-1-5 faq-group__head stack">
+          <h2 class="h2" id="privacy-title">Privacy and design</h2>
+          <p class="muted">Her answers stay on one small computer in the room, and she can use it in her own language.</p>
+        </div>
+        <div class="faq col-7-12">
+          <details class="faq__item" id="privacy" open>
+            <summary class="faq__q">What happens to a woman’s answers?</summary>
+            <div class="faq__a"><p>They stay on the kiosk. Finished checks are saved without names, and nothing is sent anywhere.</p></div>
+          </details>
+          <details class="faq__item" id="offline">
+            <summary class="faq__q">Why does it work offline?</summary>
+            <div class="faq__a"><p>Two reasons. The kiosk works the same whether or not the clinic has internet, and a woman’s answers never leave the room.</p><p>Speech recognition (Whisper), the on-device AI and the diagnosis engine all run on one NVIDIA Jetson Orin Nano. The kiosk needs electricity and nothing else. A backup battery (UPS) keeps it running through power cuts.</p></div>
+          </details>
+          <details class="faq__item" id="languages">
+            <summary class="faq__q">Which languages does it speak?</summary>
+            <div class="faq__a"><p>Dari, Pashto and English. A woman can tap large buttons, type or speak.</p><p>We retrained speech recognition (Whisper) for Pashto and Dari. Pashto word errors fell from 96% to 42% on the same test set, and to 22% on recordings it never trained on. Dari word errors fell from 55% to 17%.</p><p>Dari and Pashto text exists for 1,289 of the 2,208 questions so far. Those translations are drafts, and native speakers review them next.</p><p><a class="link-arrow" href="/language.html">Hear how it listens <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+          </details>
+        </div>
+        <figure class="figure col-1-5 faq-group__figure">
+          <div class="figure__frame ratio-3x2" data-reveal>
+            <img src="/assets/photos/kabul-city-from-hill-880.webp" srcset="/assets/photos/kabul-city-from-hill-880.webp 880w, /assets/photos/kabul-city-from-hill.webp 1400w" sizes="(min-width:56rem) 40vw, 100vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Kabul seen from a wooded hill, the city spreading across the valley toward hazy mountains.">
+          </div>
+          <figcaption>Kabul, seen from a hillside. The supervised pilot is planned for a women’s room at a health facility here in February 2027. <span class="credit">Photo: BellalKhan, <a href="/credits.html#photos">CC BY-SA 4.0</a></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- The weave: the ground turns to black here, once. -->
+  <div class="weave" data-weave data-theme="light" aria-hidden="true">
+    <div class="weave__pick"></div>
+    <div class="weave__row" style="--i:0;--n:1"></div>
+    <div class="weave__row" style="--i:1;--n:3"></div>
+    <div class="weave__row" style="--i:2;--n:5"></div>
+    <div class="weave__row" style="--i:3;--n:7"></div>
+    <div class="weave__row" style="--i:4;--n:9"></div>
+    <div class="weave__row" style="--i:5;--n:11"></div>
+    <div class="weave__row weave__row--full" style="--i:6"></div>
+  </div>
+
+  <section class="band" data-theme="dark" id="group-money" aria-labelledby="money-title">
+    <div class="wrap">
+      <div class="grid faq-group">
+        <div class="col-1-5 faq-group__head stack">
+          <h2 class="h2" id="money-title">Money and cost</h2>
+          <p class="muted">One kiosk costs about $930 in parts. After that, it runs on electricity.</p>
+        </div>
+        <div class="faq col-7-12">
+          <details class="faq__item" id="cost" open>
+            <summary class="faq__q">How much does one kiosk cost?</summary>
+            <div class="faq__a"><p>About $930 in parts. $740 is the kiosk itself: the NVIDIA Jetson Orin Nano, a touchscreen, a speakerphone, a webcam, backup power, a stand and a case. $110 covers setup and basic clinical tools: a blood pressure cuff, a thermometer and a headset. $80 covers shipping and spare parts.</p><p>After that, it runs on electricity.</p><p><a class="link-arrow" href="/next-steps.html#cost">See the full parts list <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+          </details>
+          <details class="faq__item" id="money">
+            <summary class="faq__q">What does my money buy?</summary>
+            <div class="faq__a"><p>The first complete kiosk for the pilot. Today the software runs on a desk. The hardware turns it into something an Afghan clinician and native speakers can review and test before it reaches a patient.</p><p>Gifts are tied to real parts. $40 buys the blood pressure cuff. $300 buys the NVIDIA Jetson Orin Nano that runs everything.</p><p><a class="link-arrow" href="/donate.html#gifts">See what a gift buys <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+          </details>
+          <details class="faq__item" id="model">
+            <summary class="faq__q">How will Corpus pay for itself?</summary>
+            <div class="faq__a"><p>Clinics and NGOs buy the kiosk. Women use it free. Donors and grants fund the first kiosks. A yearly support plan for clinics could come later.</p><p>The pilot sets the pace. These are targets, and real clinic results will decide how fast more kiosks follow.</p><p><a class="link-arrow" href="/next-steps.html">See the roadmap <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+          </details>
+          <details class="faq__item" id="donations">
+            <summary class="faq__q">How are donations handled?</summary>
+            <div class="faq__a"><p>Corpus plans to take donations through HCB, Hack Club’s fiscal sponsorship platform (hcb.hackclub.com). Setup is in progress, and the donate page shows the current way to give.</p><p>We will not call a gift tax-deductible unless HCB confirms it for this project.</p><p><a class="link-arrow" href="/donate.html">Go to the donate page <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+          </details>
+        </div>
+        <figure class="figure col-1-5 faq-group__figure">
+          <div class="figure__frame ratio-3x2" data-reveal>
+            <img src="/assets/renders/hero-dark-alpha-1200.webp" srcset="/assets/renders/hero-dark-alpha-1200.webp 1200w, /assets/renders/hero-dark-alpha.webp 2400w" sizes="(min-width:56rem) 60vw, 150vw" width="2400" height="1500" loading="lazy" decoding="async" alt="Render of the Corpus kiosk lit against a dark ground, its ring light and screen glowing.">
+          </div>
+          <figcaption>Render of the first kiosk. Its parts list comes to $930.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--flush-top band--flush-bottom" data-theme="dark">
+    <figure class="photo-band">
+      <div class="photo-band__frame" data-reveal>
+        <img src="/assets/photos/hindu-kush-ridges-1600.webp" srcset="/assets/photos/hindu-kush-ridges-880.webp 880w, /assets/photos/hindu-kush-ridges-1600.webp 1600w" sizes="100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="The Hindu Kush: snow-capped peaks catch the evening light above a shadowed valley.">
+      </div>
+      <div class="wrap"><figcaption class="figcaption">The Hindu Kush. For a woman in a remote valley, the trip to a doctor can take a day. <span class="credit">Photo: Hans Birger Nilsen, <a href="/credits.html#photos">CC BY-SA 2.0</a></span></figcaption></div>
+    </figure>
+  </section>
+
+  <section class="band band--tight" data-theme="dark">
+    <div class="wrap">
+      <a class="next-page" href="/about.html"><span>Next: About the project</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Contact band. The footer's Contact link on every page points here (/faq.html#contact). -->
+  <div class="weave weave--small" data-theme="dark" aria-hidden="true" style="--weave-to:var(--madder-600)">
+    <div class="weave__row" style="--i:0;--n:2"></div>
+    <div class="weave__row" style="--i:1;--n:4"></div>
+  </div>
+  <section class="band cta-band" data-theme="madder" id="contact" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="grid" style="align-items:end">
+        <h2 class="cta-band__title col-1-7" id="cta-title">Still have a question?</h2>
+        <div class="col-8-12 stack">
+          <div class="stack" data-if="email" hidden>
+            <p class="cta-band__body">Write to the founder. Say who you are and what you need to know.</p>
+            <div class="cluster">
+              <a class="btn btn--solid" href="/donate.html#contact" data-contact data-subject="Question about Corpus">Email the founder <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--line" href="/donate.html">Donate to the pilot</a>
+            </div>
+          </div>
+          <div class="stack" data-if="no-email">
+            <p class="cta-band__body">A contact address is on its way, and this page will list it as soon as it exists. Until then, the donate page covers gifts, larger funding and review help.</p>
+            <div class="cluster">
+              <a class="btn btn--solid" href="/donate.html">Donate to the pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--line" href="/donate.html#contact">Larger gifts and partnerships</a>
+            </div>
+          </div>
+          <p class="cta-band__fine" data-hcb-status>Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="weave weave--small" data-theme="madder" aria-hidden="true" style="--weave-to:var(--wool-950)">
+    <div class="weave__row" style="--i:0;--n:2"></div>
+    <div class="weave__row" style="--i:1;--n:4"></div>
+  </div>
+
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <a class="brand" href="/" aria-label="Corpus Medtech home">
+          <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"/></svg>
+          Corpus Medtech
+        </a>
+        <p>An offline women’s health check for Afghanistan, in Dari, Pashto and English.</p>
+      </div>
+      <nav aria-labelledby="foot-project">
+        <h2 class="site-footer__title" id="foot-project">The project</h2>
+        <ul class="site-footer__links">
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/how-it-works.html">How it works</a></li>
+          <li><a href="/results.html">What we built</a></li>
+          <li><a href="/language.html">Her language</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-involved">
+        <h2 class="site-footer__title" id="foot-involved">Get involved</h2>
+        <ul class="site-footer__links">
+          <li><a href="/next-steps.html">Roadmap</a></li>
+          <li><a href="/donate.html">Donate</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/faq.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-read">
+        <h2 class="site-footer__title" id="foot-read">Read</h2>
+        <ul class="site-footer__links">
+          <li><a href="/notes.html">Notes from the build</a></li>
+          <li><a href="/credits.html">Credits</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__legal">
+      <p>© <span data-year>2026</span> Corpus Medtech</p>
+      <p>Corpus is a research prototype. It is not for patient use until a doctor or midwife has reviewed its rules and advice.</p>
+      <p data-hcb-status>Donations will be handled through HCB, Hack Club’s fiscal sponsorship platform. Setup is in progress.</p>
+    </div>
+    <p class="site-footer__wordmark" aria-hidden="true">Corpus</p>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does the AI decide whether something is an emergency?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. 51 danger rules, written in plain code, catch emergencies. The AI cannot override them. The on-device AI has one narrow job. It reads answers a woman gives in her own words and marks each one yes, no or unclear. The danger rules and the diagnosis engine make every medical call from there. The advice she gets comes from a fixed library: no medicine names, no doses, and nothing that is unsafe in pregnancy or while breastfeeding."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it a replacement for a doctor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The health check tells a woman one of three things: she can care at home, she should see a health worker, or she should go now. Its job is to get her to the right level of care sooner. The engine says so when it is not confident. If it has not reached 90% certainty after 25 questions, it tells her it is not sure and that she should see a health worker."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who reviews the medical content?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A physician advisor has already checked the danger rules and their thresholds. That is a start, and it is not enough on its own. Before any woman uses the kiosk, an Afghan doctor or midwife will review every danger rule and every piece of advice. Native Dari and Pashto speakers will review the wording, which is a draft today. Both reviews come before the pilot."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Has a regulator approved it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Corpus is a research prototype, and we do not claim any regulatory approval. Every result on this site comes from simulated patients and public speech datasets. No real patient has used it. Four steps come before patient use. A clinician signs off on the rules and advice. Native speakers review the language. Any testing with recorded speech goes through ethics (IRB) review. Then a supervised pilot runs in a women’s private room at a health facility in Kabul, planned for February 2027, with nurses and medical staff overseeing it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How accurate is it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On 10,000 simulated patients, the engine ranked the right condition first 86.7% of the time. It sent 96% of serious cases to the right level of urgency. It got all 50 of 50 hand-written test patients right and read 97 of 97 severity answers correctly. One limit matters. The same person wrote the rules, the test patients and the simulator’s tables, so these numbers show the system follows its own design. Clinical review and real patients will show whether the design is right."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens to a woman’s answers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They stay on the kiosk. Finished checks are saved without names, and nothing is sent anywhere."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does it work offline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Two reasons. The kiosk works the same whether or not the clinic has internet, and a woman’s answers never leave the room. Speech recognition (Whisper), the on-device AI and the diagnosis engine all run on one NVIDIA Jetson Orin Nano. The kiosk needs electricity and nothing else. A backup battery (UPS) keeps it running through power cuts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which languages does it speak?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dari, Pashto and English. A woman can tap large buttons, type or speak. We retrained speech recognition (Whisper) for Pashto and Dari. Pashto word errors fell from 96% to 42% on the same test set, and to 22% on recordings it never trained on. Dari word errors fell from 55% to 17%. Dari and Pashto text exists for 1,289 of the 2,208 questions so far. Those translations are drafts, and native speakers review them next."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does one kiosk cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "About $930 in parts. $740 is the kiosk itself: the NVIDIA Jetson Orin Nano, a touchscreen, a speakerphone, a webcam, backup power, a stand and a case. $110 covers setup and basic clinical tools: a blood pressure cuff, a thermometer and a headset. $80 covers shipping and spare parts. After that, it runs on electricity."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does my money buy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The first complete kiosk for the pilot. Today the software runs on a desk. The hardware turns it into something an Afghan clinician and native speakers can review and test before it reaches a patient. Gifts are tied to real parts. $40 buys the blood pressure cuff. $300 buys the NVIDIA Jetson Orin Nano that runs everything."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How will Corpus pay for itself?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Clinics and NGOs buy the kiosk. Women use it free. Donors and grants fund the first kiosks. A yearly support plan for clinics could come later. The pilot sets the pace. These are targets, and real clinic results will decide how fast more kiosks follow."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are donations handled?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Corpus plans to take donations through HCB, Hack Club’s fiscal sponsorship platform (hcb.hackclub.com). Setup is in progress, and the donate page shows the current way to give. We will not call a gift tax-deductible unless HCB confirms it for this project."
+   }
+  }
+ ]
+}
+</script>
+<script>
+/* Open the answer a link points at, and offer one switch for all answers. The page reads without this. */
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.faq__item'));
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    var item = el && el.closest('.faq__item');
+    if (item) item.open = true;
+  }
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
+  var all = document.querySelector('[data-toggle-all]');
+  if (!all || !items.length) return;
+  var everyOpen = function () { return items.every(function (d) { return d.open; }); };
+  var label = function () { all.textContent = everyOpen() ? 'Close all answers' : 'Open all answers'; };
+  all.hidden = false;
+  all.addEventListener('click', function () {
+    var open = !everyOpen();
+    items.forEach(function (d) { d.open = open; });
+    label();
+  });
+  items.forEach(function (d) { d.addEventListener('toggle', label); });
+  label();
+})();
+</script>
+</body>
+</html>

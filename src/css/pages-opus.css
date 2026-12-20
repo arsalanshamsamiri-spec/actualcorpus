@@ -1,0 +1,151 @@
+/* pages-opus.css: styles for results.html, how-it-works.html, next-steps.html and notes.html.
+   Builds on /css/site.css (band cloth). Uses only its tokens; no new colours except pure white plates for renders shot on white. */
+
+/* ---------- On-this-page links ---------- */
+.toc{display:flex;flex-wrap:wrap;gap:0 var(--space-5);border-block-start:1px solid var(--color-border)}
+.toc a{display:inline-flex;align-items:center;gap:.4rem;min-block-size:2.75rem;font-weight:600;font-size:var(--text-small);color:var(--color-text);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.25em;transition:text-decoration-color var(--dur-control) var(--ease-out),color var(--dur-control) var(--ease-out)}
+.toc a .icon{inline-size:.9em;block-size:.9em;transform:rotate(90deg);color:var(--color-accent-text)}
+@media (hover:hover) and (pointer:fine){.toc a:hover{text-decoration-color:currentColor;color:var(--color-accent-text)}}
+.toc a:active{opacity:.7}
+
+/* ---------- Headings and reading text ---------- */
+.h2,.h3,.display,.chart__t{text-wrap:balance}
+.lead,.prose p,.chart__k,figcaption{text-wrap:pretty}
+.step-no{display:inline-block;margin-inline-end:.3em;color:var(--color-accent-text);font-variant-numeric:tabular-nums}
+.lead-line{font-size:var(--text-lead);line-height:1.4;font-weight:600}
+.fine{font-size:var(--text-small);line-height:1.5;color:var(--color-text-secondary);max-width:62ch}
+
+/* ---------- Chart captions (title, takeaway, note, source) ---------- */
+.chart__t{font-size:var(--text-h3);line-height:1.2;font-weight:700;font-stretch:88%;letter-spacing:-.01em;margin:0 0 var(--space-2)}
+.chart__k{margin:0 0 var(--space-5);max-width:62ch;color:var(--color-text-secondary)}
+.chart__s{display:block;margin-block-start:var(--space-2);font-size:.75rem}
+.chart-pair{display:grid;gap:var(--space-8) var(--gap)}
+@media (min-width:64rem){.chart-pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.chart-block{padding-block-start:var(--space-6);border-block-start:1px solid var(--color-border)}
+
+/* ---------- Renders: no white or black box on the off-white or near-black ground ---------- */
+.figure--render .figure__frame{background:transparent}
+.figure--render .figure__frame::after{content:none}
+.render{display:block;inline-size:100%;block-size:auto}
+[data-theme="light"] .render--white,[data-theme="blush"] .render--white{mix-blend-mode:multiply}
+[data-theme="dark"] .render--black{mix-blend-mode:screen}
+/* A render shot on white, shown on the dark ground as a white print */
+.figure--plate .figure__frame{background:#fff}
+.figure--plate .figure__frame::after{content:none}
+
+/* ---------- Kiosk app screenshots in a device frame ---------- */
+.device{position:relative;padding:clamp(7px,1.5%,16px);background:#11100f;border-radius:clamp(10px,1.3vw,18px);box-shadow:0 1px 2px rgb(0 0 0 / .18),0 18px 40px -18px rgb(0 0 0 / .45)}
+[data-theme="dark"] .device{box-shadow:0 0 0 1px var(--wool-800),0 24px 48px -20px rgb(0 0 0 / .8)}
+.device img{display:block;inline-size:100%;block-size:auto;aspect-ratio:16 / 10;border-radius:3px;background:var(--app-paper)}
+.stage{position:relative}
+.stage__inner{position:relative;padding-block-end:clamp(3.5rem,17%,8.5rem)}
+.stage__sat{position:absolute;inset-block-end:0;inset-inline-end:clamp(-1rem,-3%,0rem);inline-size:46%}
+@media (max-width:39.99rem){.stage__sat{inline-size:58%;inset-inline-end:0}}
+.stage figcaption{margin-block-start:var(--space-4)}
+
+/* ---------- Dot grids: n of n ---------- */
+.dotgrids{display:grid;gap:var(--space-6) var(--gap)}
+@media (min-width:48rem){.dotgrids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dotgrid{display:grid;gap:var(--space-3);align-content:start}
+.dotgrid__value{font-size:var(--text-h2);line-height:1;font-weight:720;font-stretch:80%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dotgrid__label{color:var(--color-text-secondary);max-width:26em}
+.dots{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-inline-size:26rem}
+.dots i{display:block;aspect-ratio:1;background:var(--chart-accent)}
+
+/* ---------- Honest limit: a ruled note at reading size ---------- */
+.limit{padding-block:var(--space-5);border-block:1px solid var(--color-border-strong);max-width:62ch}
+.limit p + p{margin-block-start:var(--space-3)}
+.limit strong{font-weight:700}
+
+/* ---------- Status table: done and next ---------- */
+.status{inline-size:100%;border-collapse:collapse;border-block-start:1px solid var(--color-border-strong);font-variant-numeric:tabular-nums}
+.status caption{text-align:start;font-size:var(--text-caption);color:var(--color-text-secondary);caption-side:bottom;padding-block-start:var(--space-3)}
+.status th,.status td{text-align:start;vertical-align:top;padding:var(--space-4) var(--space-4) var(--space-4) 0;border-block-end:1px solid var(--color-border);line-height:1.45}
+.status td + td,.status th + th{padding-inline-start:var(--space-4);border-inline-start:1px solid var(--color-border)}
+.status thead th{font-size:var(--text-h3);font-weight:720;font-stretch:88%;padding-block:var(--space-4)}
+.status thead th span{display:inline-block;inline-size:.6em;block-size:.6em;margin-inline-end:.5em;vertical-align:.08em;border:1.5px solid var(--color-text)}
+.status thead th:first-child span{background:var(--color-text)}
+.status thead th:last-child span{border-color:var(--color-accent-solid);background:var(--color-accent-solid)}
+
+/* ---------- Flow diagram: rules before advice ---------- */
+.flow{margin:0}
+.flow svg{display:block;inline-size:100%;block-size:auto}
+.flow svg text{font-family:var(--font-sans);fill:var(--color-text)}
+.flow .f-node{fill:var(--color-bg-raised);stroke:var(--color-border-strong);stroke-width:1.5}
+.flow .f-gate{fill:var(--color-text);stroke:none}
+.flow .f-gate-t{fill:var(--color-bg)}
+.flow .f-sub{fill:var(--color-text-secondary)}
+.flow .f-edge{fill:none;stroke:var(--color-text-secondary);stroke-width:1.5}
+.flow .f-head{fill:var(--color-text-secondary)}
+.flow .f-zone{fill:none;stroke:var(--color-text-secondary);stroke-width:1.5;stroke-dasharray:5 5}
+.flow .f-zone-t{fill:var(--color-text-secondary);font-size:13px;font-weight:600}
+.flow .f-go{fill:var(--app-go)}.flow .f-teal{fill:var(--app-teal)}.flow .f-stop{fill:var(--app-stop)}
+.flow .f-on{fill:var(--wool-0)}
+.flow figcaption{margin-block-start:var(--space-4)}
+.flow-list{display:grid;gap:0;border-block-start:1px solid var(--color-border-strong);counter-reset:flow}
+.flow-list > li{position:relative;padding:var(--space-4) 0 var(--space-4) 2.25rem;border-block-end:1px solid var(--color-border);counter-increment:flow}
+.flow-list > li::before{content:counter(flow);position:absolute;inset-inline-start:0;inset-block-start:var(--space-4);inline-size:1.5rem;block-size:1.5rem;display:grid;place-items:center;font-size:.8125rem;font-weight:700;background:var(--color-text);color:var(--color-bg)}
+.flow-list b{display:block;font-weight:700}
+.flow-list span{color:var(--color-text-secondary)}
+.flow-list ul{display:grid;gap:var(--space-2);margin-block-start:var(--space-3)}
+.flow-list ul li{display:flex;align-items:center;gap:.6rem}
+.flow-list ul li::before{content:"";inline-size:.85rem;block-size:.85rem;flex:none;background:var(--chip)}
+
+/* ---------- Render with numbered parts ---------- */
+.parts{display:grid;gap:var(--space-6) var(--gap);align-items:center}
+@media (min-width:56rem){.parts{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.parts__img{position:relative;aspect-ratio:720 / 750;overflow:hidden;max-inline-size:40rem;margin-inline:auto;inline-size:100%}
+.parts__img img{position:absolute;inset-block-start:0;inset-inline-start:-33.333%;inline-size:166.667%;max-inline-size:none;block-size:auto}
+.parts__pin{position:absolute;inset-inline-start:var(--x);inset-block-start:var(--y);translate:-50% -50%;display:grid;place-items:center;inline-size:1.75rem;block-size:1.75rem;font-size:.8125rem;font-weight:720;font-variant-numeric:tabular-nums;background:var(--wool-0);color:var(--wool-950);box-shadow:0 0 0 3px rgb(0 0 0 / .55)}
+@media (max-width:39.99rem){.parts__pin{inline-size:1.4rem;block-size:1.4rem;font-size:.75rem}}
+.parts__list{display:grid;border-block-start:1px solid var(--color-border-strong);counter-reset:part}
+.parts__list li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:var(--space-3);align-items:baseline;padding-block:var(--space-3);border-block-end:1px solid var(--color-border);counter-increment:part;font-weight:600}
+.parts__list li::before{content:counter(part);display:grid;place-items:center;inline-size:1.5rem;block-size:1.5rem;font-size:.75rem;font-weight:720;background:var(--color-text);color:var(--color-bg)}
+
+/* ---------- Ruled columns (business model, the ask, advisors) ---------- */
+.ruled{display:grid;gap:0 var(--gap);border-block-start:1px solid var(--color-border-strong)}
+.ruled__item{display:grid;gap:var(--space-3);align-content:start;padding-block:var(--space-5) var(--space-6);border-block-end:1px solid var(--color-border)}
+.ruled__item .btn,.ruled__item .link-arrow{justify-self:start;margin-block-start:var(--space-3)}
+@media (min-width:56rem){
+  .ruled--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ruled--3 .ruled__item{border-block-end:0}
+  .ruled--3 .ruled__item + .ruled__item{padding-inline-start:var(--gap);border-inline-start:1px solid var(--color-border)}
+  .ruled--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ruled--2 .ruled__item{border-block-end:0}
+  .ruled--2 .ruled__item + .ruled__item{padding-inline-start:var(--gap);border-inline-start:1px solid var(--color-border)}
+}
+
+/* ---------- Roadmap timeline with pictures ---------- */
+.road{display:grid;gap:var(--space-7) var(--gap)}
+@media (min-width:56rem){.road{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}.road__media{position:sticky;inset-block-start:calc(var(--header-h) + var(--space-6))}}
+.road .timeline__stop h3{font-size:var(--text-h3);line-height:1.2;font-weight:700;font-stretch:88%}
+.road .timeline__what{color:var(--color-text-secondary);max-width:40em}
+.pill{display:inline-flex;justify-self:start;align-items:center;min-block-size:1.5rem;padding-inline:.5rem;font-size:var(--text-label);font-weight:650;letter-spacing:.07em;text-transform:uppercase;border:1.5px solid var(--color-border);color:var(--color-text-secondary)}
+.timeline__stop[data-state="done"] .pill{background:var(--color-text);border-color:var(--color-text);color:var(--color-bg)}
+.timeline__stop[data-state="next"] .pill{border-color:var(--color-accent-solid);color:var(--color-accent-text)}
+
+/* ---------- Itemised cost table ---------- */
+.costs .ledger__row--sub{border-block-end-color:var(--color-border-strong)}
+.costs .ledger__row--sub .ledger__key,.costs .ledger__row--sub .ledger__value{font-weight:740}
+.costs .ledger__row:not(.ledger__row--sub):not(.ledger__row--total) .ledger__key{font-weight:450}
+.costs .ledger__row{padding-block:var(--space-3)}
+
+/* ---------- City strip and notes ---------- */
+.gallery--cities{grid-auto-columns:min(78vw,26rem)}
+.note{display:grid;gap:var(--space-6) var(--gap);padding-block-start:var(--space-7);border-block-start:1px solid var(--color-border-strong)}
+.note + .note{margin-block-start:var(--space-9)}
+@media (min-width:56rem){.note{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.note--flip > :first-child{order:2}}
+
+/* ---------- Founder ---------- */
+.founder{display:grid;gap:var(--space-6) var(--gap)}
+@media (min-width:56rem){.founder{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+.plain-list{display:grid;gap:var(--space-3)}
+.plain-list li{padding-inline-start:1.1rem;position:relative}
+.plain-list li::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:.6em;inline-size:.4rem;block-size:.4rem;background:var(--color-text-secondary)}
+
+/* ---------- Browser surfaces ---------- */
+.status,.costs,.dotgrid__value,.meter__value{font-variant-numeric:tabular-nums}
+.ratio-4x3{aspect-ratio:4 / 3}
+.figure--render .figure__frame img,.figure--plate .figure__frame img{object-fit:contain}
+.note > *,.parts > *,.founder > *,.road > *,.chart-pair > *,.dotgrids > *{min-inline-size:0}
+.chart--solo{max-inline-size:46rem}
