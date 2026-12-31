@@ -107,6 +107,31 @@
     }
   }
 
+  /* Hero device fade-in ------------------------------------------------------ */
+  $$('.hero-device').forEach(function (h) {
+    var img = $('img', h);
+    var go = function () { requestAnimationFrame(function () { h.classList.add('is-in'); }); };
+    if (img && !img.complete) { img.addEventListener('load', go); img.addEventListener('error', go); } else go();
+  });
+
+  /* Story: switch the sticky view to the step in the middle of the screen ---- */
+  $$('[data-story]').forEach(function (story) {
+    var steps = $$('[data-story-step]', story);
+    var imgs = $$('.story__img', story);
+    var current = 0;
+    var show = function (n) {
+      if (n < 0 || n === current) return;
+      current = n;
+      steps.forEach(function (s, i) { s.classList.toggle('is-on', i === n); });
+      imgs.forEach(function (im, i) { im.classList.toggle('is-on', i === n); });
+    };
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) show(steps.indexOf(e.target)); });
+    }, { rootMargin: '-48% 0px -48% 0px' });
+    steps.forEach(function (s) { io.observe(s); });
+  });
+
   /* Hero film -------------------------------------------------------------- */
   $$('[data-film]').forEach(function (film) {
     var video = $('video', film);
