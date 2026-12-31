@@ -58,7 +58,7 @@
     sev_high: { en: 'the worst', fa: 'بدترین', ps: 'تر ټولو بد' },
     alert: { en: 'I advise you to find a health worker and get help now. This could be dangerous.', fa: 'به شما توصیه می‌کنم همین حالا نزد کارمند صحی بروید و کمک بگیرید. این می‌تواند خطرناک باشد.', ps: 'تاسو ته سپارښتنه کوم چې همدا اوس روغتیايي کارکوونکي ته ورشئ او مرسته ترلاسه کړئ. دا ښايي خطرناک وي.' },
     continue_q: { en: 'Do you still want to continue with the questions?', fa: 'آیا هنوز هم می‌خواهید سوال‌ها را ادامه بدهید؟', ps: 'ایا لا هم غواړئ پوښتنې ته دوام ورکړئ؟' },
-    aid: { en: 'If she is pregnant, have her lie on her left side while you get help.' },
+    aid: { en: 'If the patient is pregnant, have them lie on their left side while you get help.' },
     possible: { en: 'Possible cause', fa: 'علت احتمالی', ps: 'احتمالي لامل' },
     advice: { en: 'What to do', fa: 'چه باید کرد', ps: 'څه وکړئ' },
     draft: { en: 'DRAFT - not for patient use. A health worker should confirm this.', fa: 'پیش‌نویس - برای مریض استفاده نشود. کارمند صحی باید این را تایید کند.', ps: 'مسوده - د ناروغ لپاره نه. روغتیايي کارکوونکی باید دا تایید کړي.' },
@@ -90,8 +90,8 @@
       banner: { en: 'Go to a health worker or hospital now.', fa: 'همین حالا نزد کارمند صحی یا شفاخانه بروید.', ps: 'همدا اوس روغتیايي کارکوونکي یا روغتون ته ورشئ.' },
       cause: { en: 'Pre-eclampsia (high blood pressure of pregnancy)', fa: 'پره‌اکلامپسی (فشار خون بالای بارداری)', ps: 'پری اکلامپسیا (د امیندوارۍ لوړ فشار)' },
       advice: [
-        { en: 'These can be signs of high blood pressure of pregnancy, which can cause fits. She needs her blood pressure checked at a hospital now.' },
-        { en: 'If she is pregnant, have her lie on her left side while you get help.' }
+        { en: 'These can be signs of high blood pressure of pregnancy, which can cause fits. The patient needs a blood pressure check at a hospital now.' },
+        { en: 'If the patient is pregnant, have them lie on their left side while you get help.' }
       ]
     }
   };
@@ -387,14 +387,14 @@
   /* The order a visit runs in, with the words the website puts under each screen. */
   var FLOW = [
     { id: 'start', title: 'Start', caption: 'One button starts the visit. Jasmine needs no account and no internet connection.' },
-    { id: 'language', title: 'Language', caption: 'She picks Dari, Pashto or English. Every screen after this one follows her choice.' },
-    { id: 'voice', title: 'In her own words', caption: 'She says what is wrong, out loud or by typing. Jasmine listens on the device.',
+    { id: 'language', title: 'Language', caption: 'The patient picks Dari, Pashto or English. Every screen after this one follows that choice.' },
+    { id: 'voice', title: 'In their own words', caption: 'The patient says what is wrong, out loud or by typing. Jasmine listens on the device.',
       gloss: { fa: 'Dari on screen: \u201cWhat is wrong today? Tell me in your own words.\u201d', ps: 'Pashto on screen: \u201cWhat is wrong today? Tell me in your own words.\u201d' } },
     { id: 'question', title: 'One question at a time', caption: 'Each screen asks one thing. Three big boxes answer it: yes, no, not sure.',
       gloss: { fa: 'Dari on screen: \u201cIs this the worst headache you have ever had?\u201d', ps: 'Pashto on screen: \u201cIs this the worst headache you have ever had?\u201d' } },
-    { id: 'severity', title: 'How bad is it', caption: 'She taps a number from 1 to 10. The colours run from green to red, so the scale works without reading.',
+    { id: 'severity', title: 'How bad is it', caption: 'The patient taps a number from 1 to 10. The colours run from green to red, so the scale works without reading.',
       gloss: { fa: 'Dari on screen: \u201cHow bad is it? Tap a number from 1 (very little) to 10 (the worst).\u201d', ps: 'Pashto on screen: \u201cHow bad is it? Tap a number from 1 (very little) to 10 (the worst).\u201d' } },
-    { id: 'danger', title: 'Danger check', caption: 'Jasmine checks for danger signs as the answers come in. When a danger rule fires, the screen turns red and tells her to get help now.',
+    { id: 'danger', title: 'Danger check', caption: 'Jasmine checks for danger signs as the answers come in. When a danger rule fires, the screen turns red and tells the patient to get help now.',
       gloss: { fa: 'Dari on screen: \u201cI advise you to find a health worker and get help now. This could be dangerous.\u201d', ps: 'Pashto on screen: \u201cI advise you to find a health worker and get help now. This could be dangerous.\u201d' } },
     { id: 'result', title: 'Result', caption: 'The visit ends with one of three answers: look after it at home, see a health worker, or go now.',
       gloss: { fa: 'Dari on screen: \u201cGo to a health worker or hospital now.\u201d', ps: 'Pashto on screen: \u201cGo to a health worker or hospital now.\u201d' } }
