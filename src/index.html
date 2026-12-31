@@ -24,7 +24,7 @@
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/renders5/hero-poster.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/renders5/hero-tight-alpha-900.webp" imagesrcset="/assets/renders5/hero-tight-alpha-900.webp 900w, /assets/renders5/hero-tight-alpha.webp 1800w" imagesizes="(min-width: 60rem) 70vw, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/ui/ui3-screens.css">
 <link rel="stylesheet" href="/assets/ui/showcase.css">
 <link rel="stylesheet" href="/css/site.css">
@@ -81,8 +81,16 @@
 </div>
 <main id="main">
 
-<!-- ===== Hero: headline, two-sentence sub, two actions, then the film ===== -->
-<section class="hero" aria-labelledby="hero-title">
+<!-- ===== Hero: just the device ===== -->
+<section class="hero-device" aria-label="Jasmine, the finished device">
+  <figure class="hero-device__stage">
+    <img src="/assets/renders5/hero-tight-alpha-900.webp" srcset="/assets/renders5/hero-tight-alpha-900.webp 900w, /assets/renders5/hero-tight-alpha.webp 1800w" sizes="(min-width: 60rem) 70vw, 100vw" width="1800" height="1500" fetchpriority="high" decoding="async" alt="Render of the finished Jasmine: a white screen housing with a camera above the screen, standing on a red base with a dark lid.">
+  </figure>
+  <a class="hero-device__cue" href="#intro" aria-label="Scroll to read more"><span></span></a>
+</section>
+
+<!-- ===== Headline ===== -->
+<section class="hero" id="intro" aria-labelledby="hero-title">
   <div class="wrap hero__text">
     <h1 class="display hero__title" id="hero-title" data-words>The future of equal healthcare.</h1>
     <p class="lead hero__sub">In <a class="src" href="/credits.html#sources">2023<sup aria-hidden="true">1</sup><span class="visually-hidden"> (source: WHO)</span></a>, a woman died from pregnancy or childbirth almost every two minutes, mostly from causes that could have been prevented. Jasmine is a private health check in Dari, Pashto and English that needs no internet.</p>
@@ -90,27 +98,6 @@
       <a class="btn btn--primary btn--lg" href="/donate.html">Support Jasmine</a>
       <a class="btn btn--ghost btn--lg" href="/how-it-works.html">See how it works<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-  </div>
-
-  <div class="film" data-film data-film-length="12.5">
-    <div class="film__stage">
-      <img class="film__poster" src="/assets/renders5/hero-poster.webp" width="1600" height="1000" fetchpriority="high" decoding="async" alt="Render of the finished Jasmine: a white screen housing with a camera above the screen, standing on a red base with a dark lid.">
-      <video class="film__video" muted loop playsinline preload="none" width="1600" height="1000" aria-hidden="true" tabindex="-1" disablepictureinpicture
-        data-webm="/assets/renders5/hero-loop.webm" data-mp4="/assets/renders5/hero-loop.mp4"
-        data-webm-sm="/assets/renders5/hero-loop-960.webm" data-mp4-sm="/assets/renders5/hero-loop-960.mp4"></video>
-    </div>
-    <div class="film__ui">
-      <button class="film__toggle" type="button" data-film-toggle aria-label="Play the film">
-        <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
-        <span class="visually-hidden">Play the film</span>
-      </button>
-      <div class="film__chapters" role="group" aria-label="Parts of the film">
-        <button class="film__chapter" type="button" data-film-chapter="0" data-caption="The first printed case. A tablet and a camera on top, the computer in the base."><i></i>The case</button>
-        <button class="film__chapter" type="button" data-film-chapter="2.4" data-caption="Lift the parts apart: the screen housing, the lid, and the base that holds the computer."><i></i>How it comes apart</button>
-        <button class="film__chapter" type="button" data-film-chapter="9.6" data-caption="On the screen, a health check runs from the first tap to the answer."><i></i>On the screen</button>
-      </div>
-    </div>
-    <p class="caption film__caption" data-film-caption>The first printed case. A tablet and a camera on top, the computer in the base.</p>
   </div>
 </section>
 
@@ -190,32 +177,40 @@
   </div>
 </section>
 
-<!-- ===== What Jasmine is ===== -->
-<section class="section" aria-labelledby="box-title">
-  <div class="wrap">
-    <div class="section-head section-head--center" data-reveal>
-      <h2 id="box-title">We printed it</h2>
-      <p class="lead">This is Jasmine as a finished unit, in a 3D printed case. A tablet sits in the top half with a camera above it. The computer sits in the base underneath. Nothing hangs off the outside, and there are no wires to trip over.</p>
+<!-- ===== The device, one view at a time (sticky stage, steps scroll past) ===== -->
+<section class="section story" aria-labelledby="box-title" data-story>
+  <div class="wrap story__grid">
+    <div class="story__stage" aria-hidden="true">
+      <img class="story__img is-on" src="/assets/renders5/front-tight-alpha-900.webp" srcset="/assets/renders5/front-tight-alpha-900.webp 900w, /assets/renders5/front-tight-alpha.webp 1800w" sizes="(min-width: 60rem) 48vw, 90vw" width="1800" height="1800" loading="lazy" decoding="async" alt="">
+      <img class="story__img" src="/assets/renders5/exploded-tight-alpha-800.webp" srcset="/assets/renders5/exploded-tight-alpha-800.webp 800w, /assets/renders5/exploded-tight-alpha.webp 1600w" sizes="(min-width: 60rem) 48vw, 90vw" width="1600" height="2000" loading="lazy" decoding="async" alt="">
+      <img class="story__img" src="/assets/renders5/inside-tight-alpha-800.webp" srcset="/assets/renders5/inside-tight-alpha-800.webp 800w, /assets/renders5/inside-tight-alpha.webp 1600w" sizes="(min-width: 60rem) 48vw, 90vw" width="1600" height="1600" loading="lazy" decoding="async" alt="">
+      <img class="story__img" src="/assets/renders5/front-question-alpha-900.webp" srcset="/assets/renders5/front-question-alpha-900.webp 900w, /assets/renders5/front-question-alpha.webp 1800w" sizes="(min-width: 60rem) 48vw, 90vw" width="1600" height="1200" loading="lazy" decoding="async" alt="">
     </div>
-    <div style="max-width:40rem;margin-inline:auto">
-      <figure class="render" data-reveal style="--i:1">
-        <img src="/assets/renders5/front-alpha-900.webp" srcset="/assets/renders5/front-alpha-900.webp 900w, /assets/renders5/front-alpha.webp 1800w" sizes="(min-width: 60rem) 55vw, 100vw" width="1800" height="1800" loading="lazy" decoding="async" alt="Render of the printed Jasmine from the front: a white screen housing with a camera above the screen, standing on a red base with a dark lid marked Corpus Medtech.">
-      </figure>
-    </div>
-
-    <div class="bento mt-8">
-      <figure class="tile tile--bleed span-2" data-reveal>
-        <div class="tile__media"><img src="/assets/renders5/camera-alpha-600.webp" srcset="/assets/renders5/camera-alpha-600.webp 600w, /assets/renders5/camera-alpha.webp 1200w" sizes="(min-width: 48rem) 30vw, 100vw" width="1200" height="1200" loading="lazy" decoding="async" alt="Close-up render of the webcam set into the band above the screen."></div>
-        <figcaption class="tile__body"><h3>The camera sits above the screen</h3><p>A Logitech webcam, held in its own band. Its built-in microphones pick up spoken answers.</p></figcaption>
-      </figure>
-      <figure class="tile tile--bleed span-2" data-reveal style="--i:1">
-        <div class="tile__media"><img src="/assets/renders5/side-alpha-600.webp" srcset="/assets/renders5/side-alpha-600.webp 600w, /assets/renders5/side-alpha.webp 1200w" sizes="(min-width: 48rem) 30vw, 100vw" width="1200" height="1200" loading="lazy" decoding="async" alt="Render of the printed Jasmine from the side, showing the screen leaning back on the base."></div>
-        <figcaption class="tile__body"><h3>The screen leans back</h3><p>It tilts 9 degrees, so it is easy to read and tap from a chair.</p></figcaption>
-      </figure>
-      <figure class="tile tile--bleed span-2" data-reveal style="--i:2">
-        <div class="tile__media"><img src="/assets/renders5/rear-alpha-800.webp" srcset="/assets/renders5/rear-alpha-800.webp 800w, /assets/renders5/rear-alpha.webp 1600w" sizes="(min-width: 48rem) 30vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Render of the printed Jasmine from behind: a plain white back cover over the screen housing, and the base below."></div>
-        <figcaption class="tile__body"><h3>The back screws shut</h3><p>Four screws hold the back cover on. Behind it are the battery packs and the cables.</p></figcaption>
-      </figure>
+    <div class="story__steps">
+      <div class="story__step is-on" data-story-step="0">
+        <p class="eyebrow">01</p>
+        <h2 id="box-title">One finished box</h2>
+        <p class="lead">A tablet sits in the top half with a camera above it. The computer sits in the base underneath. Nothing hangs off the outside, and there are no wires to trip over.</p>
+        <img class="story__inline" src="/assets/renders5/front-alpha-900.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="Render of Jasmine from the front: the screen, the camera above it, and the red base marked Corpus Medtech.">
+      </div>
+      <div class="story__step" data-story-step="1">
+        <p class="eyebrow">02</p>
+        <h3 class="h2">Everything lives inside</h3>
+        <p class="lead">Lift the parts apart and the base is full: the NVIDIA Jetson computer with its fan, a microcontroller and a sensor board, and the wiring between them.</p>
+        <img class="story__inline" src="/assets/renders5/exploded-tight-alpha-800.webp" width="1600" height="1800" loading="lazy" decoding="async" alt="Render of Jasmine pulled apart: the screen housing, the dark lid, and the red base with the computer, boards and wires inside.">
+      </div>
+      <div class="story__step" data-story-step="2">
+        <p class="eyebrow">03</p>
+        <h3 class="h2">Power behind the screen</h3>
+        <p class="lead">Take the back cover off and the batteries are right there, strapped in place, so a health check keeps going through a power cut.</p>
+        <img class="story__inline" src="/assets/renders5/inside-tight-alpha-800.webp" width="1600" height="1800" loading="lazy" decoding="async" alt="Render of Jasmine from behind with the back cover off: a battery pack and six AA cells behind the screen.">
+      </div>
+      <div class="story__step" data-story-step="3">
+        <p class="eyebrow">04</p>
+        <h3 class="h2">Big, simple questions</h3>
+        <p class="lead">One question at a time, with large Yes, No and Not sure buttons. Patients can tap, or say the answer in Dari, Pashto or English.</p>
+        <img class="story__inline" src="/assets/renders5/front-question-alpha-900.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="Render of Jasmine's screen asking whether this is the worst headache the patient has ever had, with Yes, No and Not sure buttons.">
+      </div>
     </div>
   </div>
 </section>

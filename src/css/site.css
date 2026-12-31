@@ -655,12 +655,12 @@ a.card:active{transform:scale(.99)}
 
 /* 18 Motion, print, utilities ------------------------------------------- */
 /* Scroll reveal: opt in with data-reveal. Content is visible without script. */
-.js [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease-reveal),transform .7s var(--ease-reveal);transition-delay:calc(var(--i,0)*70ms)}
+.js [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity 1s var(--ease-reveal),transform 1.2s var(--ease-reveal);transition-delay:calc(var(--i,0)*90ms)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 
 /* Staggered word reveal for one headline per page: add data-words to the element. */
-.js [data-words] .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity var(--t-slow) var(--ease-reveal),transform var(--t-slow) var(--ease-reveal),filter var(--t-slow) var(--ease-reveal);transition-delay:calc(var(--i)*70ms)}
-.js [data-words].is-in .w{opacity:1;transform:none;filter:none}
+.js [data-words] .w{display:inline-block;opacity:0;transform:translate3d(0,.4em,0);transition:opacity .9s var(--ease-reveal),transform 1.1s var(--ease-reveal);transition-delay:calc(var(--i,0)*45ms)}
+.js [data-words].is-in .w{opacity:1;transform:none}
 
 /* Bars and meters grow once when their chart scrolls into view. */
 .js [data-grow] .meter__fill,.js [data-grow] .bar__fill{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease-reveal);transition-delay:calc(var(--i,0)*90ms)}
@@ -670,10 +670,40 @@ a.card:active{transform:scale(.99)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;scroll-behavior:auto !important}
-  .js [data-reveal],.js [data-words] .w{opacity:1;transform:none;filter:none}
+  .js [data-reveal],.js [data-words] .w{display:inline-block;opacity:0;transform:translate3d(0,.4em,0);transition:opacity .9s var(--ease-reveal),transform 1.1s var(--ease-reveal);transition-delay:calc(var(--i,0)*45ms)}
   .js [data-grow] .meter__fill,.js [data-grow] .bar__fill{transform:none}
   .photo-band.is-running .photo-band__track{animation:none}
 }
+
+/* Hero: the device alone, full screen ----------------------------------- */
+.hero-device{position:relative;display:grid;place-items:center;min-height:calc(100svh - 4.5rem);padding-block:clamp(1rem,3vh,2.5rem) clamp(3.5rem,8vh,5rem);overflow:clip}
+.hero-device__stage{margin:0;width:min(100%,calc((100svh - 10rem)*1.2),78rem)}
+.hero-device__stage img{display:block;width:100%;height:auto}
+.js .hero-device__stage img{opacity:0;transform:translate3d(0,28px,0) scale(.985);transition:opacity 1.6s cubic-bezier(.16,1,.3,1),transform 2s cubic-bezier(.16,1,.3,1)}
+.js .hero-device.is-in .hero-device__stage img{opacity:1;transform:none}
+.hero-device__cue{position:absolute;left:50%;bottom:clamp(1.25rem,3vh,2rem);width:1.6rem;height:2.6rem;margin-left:-.8rem;border:1.5px solid var(--line-strong);border-radius:1rem}
+.hero-device__cue span{position:absolute;left:50%;top:.5rem;width:3px;height:.55rem;margin-left:-1.5px;border-radius:2px;background:var(--ink);animation:cue 2.4s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes cue{0%{opacity:0;transform:translate3d(0,0,0)}30%{opacity:1}70%{opacity:1;transform:translate3d(0,.7rem,0)}100%{opacity:0;transform:translate3d(0,.7rem,0)}}
+.hero{padding-block:clamp(3rem,2rem + 4vw,6rem) clamp(1rem,1vw,2rem)}
+
+/* Story: a sticky stage that changes view as the steps scroll past ------- */
+.eyebrow{font-size:var(--fs-caption);font-weight:650;letter-spacing:.08em;color:var(--ink-2);margin:0 0 var(--s-3)}
+.story__stage{display:none}
+.story__step{padding-block:var(--s-6)}
+.story__step .lead{margin-block-start:var(--s-4)}
+.story__inline{display:block;width:min(100%,34rem);height:auto;margin:var(--s-5) auto 0}
+@media (min-width:60rem){
+  .story__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,4vw,5rem)}
+  .story__stage{display:block;position:sticky;top:calc(50svh - min(48vw,76svh)/2 + 2rem);height:min(48vw,76svh);order:2}
+  .story__steps{order:1}
+  .story__step{min-height:80svh;display:flex;flex-direction:column;justify-content:center;max-width:32rem;opacity:.25;transition:opacity .9s cubic-bezier(.65,0,.35,1)}
+  .story__step.is-on{opacity:1}
+  .story__inline{display:none}
+  .story__img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translate3d(0,24px,0) scale(.97);transition:opacity 1.1s cubic-bezier(.65,0,.35,1),transform 1.4s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
+  .story__img.is-on{opacity:1;transform:none}
+  .story__img--screen{border-radius:var(--r-lg)}
+}
+@media (prefers-reduced-motion:reduce){ .js .hero-device__stage img{opacity:1;transform:none} .hero-device__cue span{animation:none} }
 
 .text-center{text-align:center}
 .mx-auto{margin-inline:auto}
@@ -688,6 +718,6 @@ a.card:active{transform:scale(.99)}
 @media print{
   .site-header,.site-menu,.film__ui,.photo-band__controls,.skip-link{display:none !important}
   .site-footer{background:none;color:#000}
-  .js [data-reveal],.js [data-words] .w{opacity:1 !important;transform:none !important;filter:none !important}
+  .js [data-reveal],.js [data-words] .w{display:inline-block;opacity:0;transform:translate3d(0,.4em,0);transition:opacity .9s var(--ease-reveal),transform 1.1s var(--ease-reveal);transition-delay:calc(var(--i,0)*45ms)}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em}
 }
