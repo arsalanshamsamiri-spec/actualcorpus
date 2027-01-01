@@ -24,7 +24,7 @@
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/renders5/hero-tight-alpha-900.webp" imagesrcset="/assets/renders5/hero-tight-alpha-900.webp 900w, /assets/renders5/hero-tight-alpha.webp 1800w" imagesizes="(min-width: 60rem) 70vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/renders5/hero-film-poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/ui/ui3-screens.css">
 <link rel="stylesheet" href="/assets/ui/showcase.css">
 <link rel="stylesheet" href="/css/site.css">
@@ -91,10 +91,26 @@
       <a class="btn btn--ghost btn--lg" href="/how-it-works.html">See how it works<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
-  <figure class="hero-device__stage">
-    <img src="/assets/renders5/hero-tight-alpha-900.webp" srcset="/assets/renders5/hero-tight-alpha-900.webp 900w, /assets/renders5/hero-tight-alpha.webp 1800w" sizes="(min-width: 60rem) 60vw, 100vw" width="1800" height="1500" fetchpriority="high" decoding="async" alt="Render of the Jasmine design: a black glass screen with a camera above it, in a white housing on a red base.">
-    <figcaption class="caption">Render of the Jasmine design. The working prototype is 3D printed.</figcaption>
-  </figure>
+  <div class="film hero-film" data-film data-film-length="12.5">
+    <div class="film__stage">
+      <img class="film__poster" src="/assets/renders5/hero-film-poster.webp" width="1280" height="800" fetchpriority="high" decoding="async" alt="Render of the Jasmine design: a black glass screen with a camera above it, in a white housing on a red base.">
+      <video class="film__video" muted loop playsinline preload="none" width="1280" height="800" aria-hidden="true" tabindex="-1" disablepictureinpicture
+        data-mp4="/assets/renders5/hero-film.mp4"
+        data-mp4-sm="/assets/renders5/hero-film-960.mp4"></video>
+    </div>
+    <div class="film__ui">
+      <button class="film__toggle" type="button" data-film-toggle aria-label="Pause the film">
+        <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
+        <span class="visually-hidden">Pause the film</span>
+      </button>
+      <div class="film__chapters" role="group" aria-label="Parts of the film">
+        <button class="film__chapter" type="button" data-film-chapter="0" data-caption="One closed box: a touchscreen behind black glass, with a camera above it."><i></i>One box</button>
+        <button class="film__chapter" type="button" data-film-chapter="2.5" data-caption="Lift it apart and the computer, control boards and wiring sit in the red base."><i></i>What is inside</button>
+        <button class="film__chapter" type="button" data-film-chapter="10" data-caption="On the screen, a health check runs from the first tap to the answer."><i></i>On the screen</button>
+      </div>
+    </div>
+    <p class="caption film__caption" data-film-caption>One closed box: a touchscreen behind black glass, with a camera above it.</p>
+  </div>
 </section>
 
 <!-- ===== Three proof points. Exactly three: accuracy, power, no internet ===== -->
