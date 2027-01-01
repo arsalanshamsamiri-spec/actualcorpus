@@ -722,3 +722,6 @@ a.card:active{transform:scale(.99)}
   .js [data-reveal],.js [data-words] .w{display:inline-block;opacity:0;transform:translate3d(0,.4em,0);transition:opacity .9s var(--ease-reveal),transform 1.1s var(--ease-reveal);transition-delay:calc(var(--i,0)*45ms)}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em}
 }
+
+/* Hero film: soften the frame edges into the white page */
+.hero-film .film__stage{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
