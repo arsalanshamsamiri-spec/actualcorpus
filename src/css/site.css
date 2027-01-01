@@ -676,15 +676,16 @@ a.card:active{transform:scale(.99)}
 }
 
 /* Hero: the device alone, full screen ----------------------------------- */
-.hero-device{position:relative;display:grid;place-items:center;min-height:calc(100svh - 4.5rem);padding-block:clamp(1rem,3vh,2.5rem) clamp(3.5rem,8vh,5rem);overflow:clip}
-.hero-device__stage{margin:0;width:min(100%,calc((100svh - 10rem)*1.2),78rem)}
+.hero-device{overflow:clip}
+.hero-device__stage{margin:clamp(1rem,2vw,2rem) auto 0;width:min(100%,calc((100svh - 14rem)*1.2),64rem);text-align:center}
+.hero-device__stage .caption{margin-block-start:var(--s-2)}
 .hero-device__stage img{display:block;width:100%;height:auto}
 .js .hero-device__stage img{opacity:0;transform:translate3d(0,28px,0) scale(.985);transition:opacity 1.6s cubic-bezier(.16,1,.3,1),transform 2s cubic-bezier(.16,1,.3,1)}
 .js .hero-device.is-in .hero-device__stage img{opacity:1;transform:none}
 .hero-device__cue{position:absolute;left:50%;bottom:clamp(1.25rem,3vh,2rem);width:1.6rem;height:2.6rem;margin-left:-.8rem;border:1.5px solid var(--line-strong);border-radius:1rem}
 .hero-device__cue span{position:absolute;left:50%;top:.5rem;width:3px;height:.55rem;margin-left:-1.5px;border-radius:2px;background:var(--ink);animation:cue 2.4s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes cue{0%{opacity:0;transform:translate3d(0,0,0)}30%{opacity:1}70%{opacity:1;transform:translate3d(0,.7rem,0)}100%{opacity:0;transform:translate3d(0,.7rem,0)}}
-.hero{padding-block:clamp(3rem,2rem + 4vw,6rem) clamp(1rem,1vw,2rem)}
+.hero{padding-block:clamp(2.25rem,1rem + 4vw,4.5rem) clamp(1rem,1vw,2rem)}
 
 /* Story: a sticky stage that changes view as the steps scroll past ------- */
 .eyebrow{font-size:var(--fs-caption);font-weight:650;letter-spacing:.08em;color:var(--ink-2);margin:0 0 var(--s-3)}
